@@ -1,0 +1,503 @@
+# Diseño — Generador de proyectos Express + TypeScript
+
+> Estado: **borrador para revisión**
+> Basado en: `requirements.md` (aprobado)
+> Siguiente documento: `tasks.md`
+
+En este documento `<cli>` es el nombre provisional del paquete (decisión D1 de `requirements.md`).
+
+## 1. Visión general
+
+El CLI tiene dos partes que conviene separar desde el principio:
+
+1. **El CLI**: un paquete npm pequeño que recibe flags, hace preguntas, resuelve la configuración y escribe archivos.
+2. **Las plantillas**: archivos reales del proyecto generado (`templates/`), organizados en una **base** y en **piezas**.
+
+La idea central del diseño es que **crear un proyecto y agregar una pieza después (`add`) usan el mismo mecanismo**: una pieza sabe qué archivos crea, qué dependencias y scripts suma, qué variables de entorno necesita y en qué **puntos de anclaje** del código se inserta. Crear un proyecto es "aplicar la base y luego aplicar cada pieza elegida". Así se cumplen R12.1 y NF6 sin escribir el código dos veces.
+
+```mermaid
+flowchart LR
+    A[argv] --> B[Resolver configuración<br/>flags > preset > preguntas > defaults]
+    B --> C[Validar con Zod]
+    C --> D[Plan en memoria<br/>base + piezas]
+    D --> E[Escribir en carpeta temporal]
+    E --> F[Mover a destino]
+    F --> G[Pasos finales<br/>.env, git init, instalar]
+    E -- error --> X[Borrar temporal]
+```
+
+## 2. Tecnología del CLI
+
+| Necesidad | Decisión | Motivo |
+|---|---|---|
+| Lenguaje | TypeScript, ESM | Lo mismo que genera. |
+| Build | `tsdown`, un solo archivo `dist/index.js` | Arranque rápido con `npx` (NF5). |
+| Parseo de argumentos | `node:util` `parseArgs` | Viene con Node, cero dependencias. |
+| Preguntas | `@clack/prompts` | Interfaz clara, cancelación con Ctrl+C (R2.4). |
+| Colores | `picocolors` | Diminuto. |
+| Validación de configuración y presets | `zod` | Mensajes por campo (R5.7) y el mismo lenguaje que el proyecto generado. |
+| Copia de archivos, red, procesos | `node:fs/promises`, `fetch`, `node:child_process` | Sin dependencias extra. |
+| Tests | Vitest | Igual que el proyecto generado. |
+
+Total de dependencias en tiempo de ejecución: **3** (`@clack/prompts`, `picocolors`, `zod`).
+
+## 3. Estructura del repositorio del CLI
+
+```
+.
+├─ src/
+│  ├─ index.ts              # bin: lee argv y despacha al comando
+│  ├─ commands/
+│  │  ├─ create.ts          # R1–R4, R16
+│  │  ├─ generate.ts        # R11
+│  │  ├─ add.ts             # R12 (v1.1)
+│  │  └─ preset.ts          # R5.6: list | show | remove
+│  ├─ config/
+│  │  ├─ schema.ts          # Schema Zod de las respuestas (Answers)
+│  │  ├─ defaults.ts        # Valores por defecto (--yes)
+│  │  ├─ flags.ts           # argv → Partial<Answers>
+│  │  └─ resolve.ts         # flags > preset > preguntas > defaults
+│  ├─ prompts/create.ts     # R2
+│  ├─ engine/
+│  │  ├─ plan.ts            # Sistema de archivos virtual (Map<ruta, contenido>)
+│  │  ├─ render.ts          # Sustitución de {{variables}}
+│  │  ├─ anchors.ts         # Inserción en puntos de anclaje
+│  │  ├─ package-json.ts    # Fusión de dependencias y scripts
+│  │  ├─ env.ts             # .env.example / .env y secretos (R6.4, R15.3)
+│  │  └─ write.ts           # Carpeta temporal, rename y rollback (R16.1)
+│  ├─ pieces/
+│  │  ├─ types.ts           # Interfaz Piece
+│  │  ├─ registry.ts        # Lista de piezas y compatibilidades
+│  │  ├─ orm/{prisma,drizzle,sequelize,mongoose}.ts
+│  │  ├─ linter/{eslint-prettier,biome}.ts
+│  │  ├─ docker.ts
+│  │  ├─ ci.ts
+│  │  ├─ git-hooks.ts
+│  │  └─ openapi.ts
+│  ├─ presets/
+│  │  ├─ store.ts           # Carpeta de config por SO, leer/escribir/borrar
+│  │  └─ remote.ts          # Descarga por URL (R5.4)
+│  ├─ pm/
+│  │  ├─ detect.ts          # npm_config_user_agent (R4.1)
+│  │  └─ install.ts         # Instalar y reportar errores (R4.3)
+│  ├─ project/meta.ts       # Leer/escribir el archivo de metadatos del proyecto
+│  └─ i18n/{index,es,en}.ts # R14
+├─ templates/
+│  ├─ base/                 # Proyecto mínimo, siempre se aplica
+│  ├─ pieces/<id>/          # Archivos de cada pieza
+│  └─ module/<orm>/         # Plantillas para `generate module`
+├─ tests/
+│  ├─ unit/
+│  ├─ snapshots/
+│  └─ e2e/
+└─ specs/
+```
+
+## 4. Modelo de configuración
+
+### 4.1 Respuestas (`Answers`)
+
+```ts
+const Answers = z.object({
+  projectName: z.string(),                         // validado como nombre npm (R1.4)
+  orm: z.enum(['prisma', 'drizzle', 'sequelize', 'mongoose', 'none']),
+  linter: z.enum(['eslint-prettier', 'biome']),
+  docker: z.boolean(),
+  ci: z.boolean(),
+  gitHooks: z.boolean(),
+  openapi: z.boolean(),
+  git: z.boolean(),
+  install: z.boolean(),
+  packageManager: z.enum(['npm', 'pnpm', 'yarn', 'bun']),
+});
+```
+
+La base de datos **no** es una respuesta: se deriva del ORM (R7.2). Cuando lleguen MySQL y SQLite (v1.1) se añadirá `database` como respuesta opcional.
+
+### 4.2 Valores por defecto (`--yes`)
+
+| Campo | Defecto |
+|---|---|
+| orm | `none` |
+| linter | `eslint-prettier` |
+| docker, ci, gitHooks, git, install | `true` |
+| openapi | `false` |
+| packageManager | el detectado (R4.1), o `npm` |
+
+### 4.3 Orden de prioridad (R5.5)
+
+```
+flags  >  preset  >  respuestas interactivas  >  defaults
+```
+
+`resolve.ts` funciona así:
+1. Convierte los flags en `Partial<Answers>`.
+2. Si hay `--preset`, carga el preset y lo combina debajo de los flags.
+3. Si es terminal interactiva, pregunta **solo** lo que falte. Si no lo es (R3.5) y falta algo sin `--yes`, termina con error y lista los flags que faltan.
+4. Con `--yes`, rellena lo que falte con los defaults.
+5. Valida el resultado con `Answers.parse`.
+
+### 4.4 Flags
+
+| Flag | Valor |
+|---|---|
+| `[nombre]` | Posicional; `.` = carpeta actual |
+| `--orm` | `prisma \| drizzle \| sequelize \| mongoose \| none` |
+| `--linter` | `eslint-prettier \| biome` |
+| `--docker` / `--no-docker` | |
+| `--ci` / `--no-ci` | |
+| `--git-hooks` / `--no-git-hooks` | |
+| `--openapi` / `--no-openapi` | |
+| `--git` / `--no-git` | |
+| `--install` / `--no-install` | |
+| `--package-manager` | `npm \| pnpm \| yarn \| bun` |
+| `--preset` | nombre o URL https |
+| `--trust-preset` | No pedir confirmación de un preset por URL (§7.3) |
+| `--yes`, `-y` | |
+| `--force` | |
+| `--lang` | `es \| en` |
+| `--help`, `-h`, `--version`, `-v` | |
+
+## 5. Motor de generación
+
+### 5.1 Plan en memoria
+
+Toda la generación se hace primero en memoria, en un `Plan` (un `Map<rutaRelativa, contenido>` más la lista de dependencias, scripts y variables de entorno). Ventajas:
+- Los tests comparan el plan con snapshots sin tocar el disco (NF4).
+- Si algo falla, no se escribió nada.
+- `add` (v1.1) puede mostrar los archivos que creará o cambiará antes de escribir (R12.4).
+
+### 5.2 Interfaz `Piece`
+
+```ts
+interface Piece {
+  id: string;                                  // 'orm-prisma', 'docker', ...
+  appliesWhen(a: Answers): boolean;
+  files(ctx: Ctx): Record<string, string>;     // rutas → contenido (desde templates/pieces/<id>)
+  packageJson?(ctx: Ctx): PackageJsonPatch;    // dependencies, devDependencies, scripts
+  env?(ctx: Ctx): EnvVar[];                    // nombre, valor de ejemplo, comentario, ¿secreto?
+  anchors?(ctx: Ctx): AnchorInsert[];          // código a insertar en puntos de anclaje
+  agentsDoc?(ctx: Ctx): string;                // sección para AGENTS.md (R13)
+}
+```
+
+`Ctx` contiene las `Answers`, el nombre del proyecto y el gestor de paquetes (para los comandos del CI y de AGENTS.md).
+
+### 5.3 Puntos de anclaje
+
+Los archivos de la base tienen comentarios marcadores en los lugares donde las piezas o `generate module` agregan código:
+
+```ts
+// src/modules/index.ts
+import type { Router } from 'express';
+import { healthRouter } from './health/health.routes.js';
+// <cli>:module-imports
+
+export const modules: Array<[path: string, router: Router]> = [
+  ['/health', healthRouter],
+  // <cli>:module-routes
+];
+```
+
+Reglas:
+- El código se inserta **justo antes** de la línea del marcador, con la misma indentación.
+- Los marcadores **nunca** se borran, así `generate module` y `add` siguen funcionando más adelante.
+- Si un marcador no está (porque el usuario lo borró), el comando se detiene e indica qué línea agregar a mano. Nunca adivina.
+- La inserción es idempotente: si la línea ya existe, no se duplica.
+
+Marcadores previstos:
+
+| Archivo | Marcador | Quién lo usa |
+|---|---|---|
+| `src/modules/index.ts` | `module-imports`, `module-routes` | `generate module` |
+| `src/app.ts` | `app-imports`, `app-middlewares`, `app-routes` | openapi |
+| `src/config/env.ts` | `env-schema` | piezas ORM |
+| `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-start`, `lifecycle-stop`, `lifecycle-health` | piezas ORM |
+
+### 5.4 Plantillas y variables
+
+- Las plantillas son archivos reales con su extensión verdadera (`app.ts`, `tsconfig.json`), para poder abrirlos, revisarlos y lintearlos.
+- La única sintaxis es `{{variable}}` (por ejemplo `{{projectName}}`). **No hay condicionales en las plantillas**: lo opcional va en piezas.
+- Archivos con nombre especial, porque npm los quita o los interpreta al publicar: `_gitignore` → `.gitignore`, `_npmrc` → `.npmrc`, `_env.example` → `.env.example`.
+
+### 5.5 `package.json` y versiones
+
+- `templates/base/package.json` tiene lo mínimo y cada pieza agrega su parte con un *patch*.
+- Las dependencias se ordenan alfabéticamente al final.
+- Las versiones de todas las dependencias del proyecto generado viven en **un solo archivo**, `src/versions.ts`. El CI prueba exactamente esas versiones (NF4); actualizarlas es cambiar ese archivo.
+
+### 5.6 Escritura segura y rollback (R16.1)
+
+1. **Carpeta nueva:** se escribe en una carpeta temporal hermana (`.<nombre>-tmp-<random>`) y, al terminar, se renombra a `<nombre>`. Como está en el mismo disco, el renombrado es atómico. Si algo falla, se borra la temporal.
+2. **`.` o `--force` sobre carpeta existente:** se escribe directamente, pero se registra cada archivo creado; si algo falla, se borran **solo** esos archivos. La carpeta y los archivos que ya existían no se tocan. Con `--force`, los archivos sobrescritos se reportan al final.
+3. Ctrl+C durante la escritura dispara el mismo rollback (R2.4).
+
+### 5.7 Pasos finales
+
+En este orden; cada uno es independiente y un fallo no deshace el proyecto ya escrito:
+1. Crear `.env` desde `.env.example`, generando con `crypto.randomBytes` los valores de las variables marcadas como secreto (R15.3). El `.env` nunca se sobrescribe si ya existe.
+2. `git init` y, si hay git hooks, instalarlos (después de instalar dependencias).
+3. Instalar dependencias con el gestor elegido. Si falla, mostrar el error y el comando para reintentar (R4.3).
+4. Si hay ORM con paso de generación (Prisma: `prisma generate`), ejecutarlo tras la instalación.
+5. Mostrar los siguientes pasos (R1.6): `cd`, levantar la base de datos con Docker si aplica, y `dev`.
+
+No se hace commit inicial: el usuario decide.
+
+### 5.8 Metadatos del proyecto
+
+El proyecto generado incluye `.<cli>.json`:
+
+```json
+{
+  "$schema": "https://unpkg.com/<cli>@<versión>/schema/project.json",
+  "cliVersion": "1.0.0",
+  "answers": { "orm": "prisma", "linter": "biome", "docker": true, "...": "..." }
+}
+```
+
+Sirve para que `generate` y `add` sepan qué ORM y linter usa el proyecto (R11.3), y para detectar si se ejecutan fuera de un proyecto generado (R11.5).
+
+## 6. Proyecto generado
+
+### 6.1 Estructura
+
+Organización **por módulos** (cada funcionalidad tiene todas sus capas en su carpeta). Escala mejor que una estructura por capas y es la que permite `generate module`.
+
+```
+mi-api/
+├─ src/
+│  ├─ server.ts               # Punto de entrada: valida env, arranca, apagado ordenado
+│  ├─ app.ts                  # createApp(): middlewares, módulos, errores
+│  ├─ config/
+│  │  └─ env.ts               # Schema Zod de variables de entorno (R6.3)
+│  ├─ core/
+│  │  ├─ errors.ts            # AppError, NotFoundError, ValidationError...
+│  │  ├─ error-handler.ts     # Respuesta JSON uniforme (R6.5)
+│  │  ├─ validate.ts          # Middleware de validación con Zod (R6.6)
+│  │  ├─ logger.ts            # pino + pino-http (R6.7)
+│  │  ├─ security.ts          # helmet, cors, rate limit (R6.8)
+│  │  └─ lifecycle.ts         # start/stop/health de recursos (BD...)
+│  ├─ db/                     # Solo con ORM
+│  └─ modules/
+│     ├─ index.ts             # Registro de módulos (anclajes)
+│     └─ health/
+│        ├─ health.routes.ts
+│        └─ health.test.ts
+├─ .env.example
+├─ .gitignore
+├─ .<cli>.json
+├─ AGENTS.md
+├─ CLAUDE.md
+├─ package.json
+├─ tsconfig.json
+└─ vitest.config.ts
+```
+
+Un módulo generado (`generate module products`):
+
+```
+src/modules/products/
+├─ products.routes.ts       # Rutas + validate()
+├─ products.controller.ts   # req/res → servicio
+├─ products.service.ts      # Lógica de negocio
+├─ products.repository.ts   # Acceso a datos (único lugar con el ORM, R7.4)
+├─ products.schemas.ts      # Schemas Zod de entrada/salida
+└─ products.test.ts
+```
+
+### 6.2 TypeScript, ejecución y build
+
+| Aspecto | Decisión | Motivo |
+|---|---|---|
+| Módulos | ESM, `"module": "nodenext"` | Estándar de Node. |
+| Imports relativos | Con extensión `.js` | Es lo que exige `nodenext`; funciona igual en `tsx`, `tsc` y Vitest sin alias ni plugins. |
+| Desarrollo | `tsx watch src/server.ts` | Rápido, sin build. |
+| Build | `tsc -p tsconfig.build.json` → `dist/` | Sin bundler. `tsc` soporta decoradores con metadatos, así Sequelize no necesita un camino aparte. |
+| Producción | `node dist/server.js` | |
+| Typecheck | `tsc --noEmit` | |
+| Strict | `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` | R6.1. |
+
+### 6.3 Detalles de la base (R6)
+
+- **Variables de entorno:** `env.ts` define `NODE_ENV`, `PORT`, `LOG_LEVEL`, `CORS_ORIGIN`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`. Las piezas añaden las suyas en el anclaje `env-schema`. Si la validación falla, se imprime cada variable con su error y el proceso termina con código 1.
+- **Errores:** cada error de la API responde con `{ "error": { "code": "NOT_FOUND", "message": "...", "details"?: [...] } }`. En producción, los errores no controlados devuelven 500 con un mensaje genérico y el detalle solo va al log.
+- **Validación:** `validate({ body, params, query })`. En Express 5 `req.query` es de solo lectura, así que los datos validados se guardan en `res.locals.validated` y se leen con un helper tipado.
+- **Logs:** `pino-http` con `pino-pretty` solo en desarrollo; en producción, JSON. Cada petición lleva un `requestId`.
+- **Seguridad:** `helmet()`; `cors` con `CORS_ORIGIN` (lista separada por comas); `express-rate-limit` configurado por variables de entorno.
+- **Apagado ordenado:** ante SIGINT o SIGTERM: `server.close()`, `closeIdleConnections()`, esperar las peticiones en curso, `lifecycle.stop()` (cierra la BD) y salir. Si tarda más de 10 segundos, salida forzada con código 1.
+- **`/health`:** `{ "status": "ok", "uptime": 123, "checks": { "db": "ok" } }`. Si algún check falla, responde 503.
+
+### 6.4 Piezas ORM (R7)
+
+Todas las piezas ORM aportan lo mismo:
+- `DATABASE_URL` en el schema de env y en `.env.example`, con la URL que apunta al `docker-compose` si se eligió Docker.
+- Un cliente en `src/db/`, inscrito en `lifecycle` (conectar, cerrar, check de salud).
+- Scripts del ORM en `package.json`.
+- Plantillas de repositorio para `generate module` en `templates/module/<orm>/`.
+
+| ORM | Archivos | Scripts | Notas |
+|---|---|---|---|
+| Prisma | `prisma/schema.prisma`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | `prisma generate` en los pasos finales (§5.7). |
+| Drizzle | `drizzle.config.ts`, `src/db/schema.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | Driver `pg`. |
+| Sequelize | `src/db/client.ts`, `src/db/models/` | `db:migrate` (umzug) | `sequelize-typescript` sobre Sequelize 6. `experimentalDecorators` y `emitDecoratorMetadata` solo con esta pieza; las columnas siempre con tipo explícito (`@Column(DataType.STRING)`), porque `tsx` no emite metadatos (R7.5). |
+| Mongoose | `src/db/client.ts` | — | Sin migraciones. |
+
+`generate module` con ORM crea además el modelo o la tabla del módulo en el lugar que corresponde a cada ORM (por ejemplo, un `model` en `schema.prisma` mediante un anclaje `<cli>:models`).
+
+### 6.5 Otras piezas
+
+| Pieza | Qué aporta |
+|---|---|
+| ESLint + Prettier | `eslint.config.js` (flat config, `typescript-eslint`), `.prettierrc`, scripts `lint` y `format`. |
+| Biome | `biome.json`, scripts `lint` y `format`. |
+| Docker | `Dockerfile` multi-stage (deps → build → runtime con `node:<lts>-slim`, usuario `node`), `.dockerignore`, y `docker-compose.yml` con la BD si hay ORM (Postgres o MongoDB, con volumen y healthcheck). |
+| CI | `.github/workflows/ci.yml`: Node 22 y 24, caché del gestor de paquetes, `install → typecheck → lint → test → build`. Con ORM, un servicio de BD para los tests. |
+| Git hooks | `lefthook.yml` con `pre-commit` que ejecuta el linter sobre los archivos en stage. Lefthook es una sola dependencia, funciona en Windows y no necesita `lint-staged`. |
+| OpenAPI | `@asteasolutions/zod-to-openapi` + `swagger-ui-express` en `/docs`, activo si `NODE_ENV !== 'production'` o si `OPENAPI_ENABLED=true` (R10.2). Las rutas se registran desde sus schemas Zod. |
+
+### 6.6 AGENTS.md y CLAUDE.md (R13)
+
+`AGENTS.md` se arma juntando una sección base (arquitectura, convenciones, comandos) con la sección `agentsDoc` de cada pieza aplicada. Así describe exactamente el proyecto generado y no uno genérico. `CLAUDE.md` contiene solo `@AGENTS.md`.
+
+## 7. Presets (R5)
+
+### 7.1 Formato
+
+```json
+{
+  "$schema": "https://unpkg.com/<cli>@1/schema/preset.json",
+  "version": 1,
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+```
+
+- `answers` es `Answers` parcial, **sin** `projectName` (cada proyecto tiene el suyo).
+- Solo datos: no hay campos para scripts ni comandos (R5.8). El schema es estricto: cualquier campo desconocido es un error.
+- `version` permite migrar presets si el formato cambia; una versión mayor que la soportada da error (R5.7).
+
+### 7.2 Dónde se guardan
+
+| SO | Carpeta |
+|---|---|
+| Windows | `%APPDATA%\<cli>\presets\` |
+| macOS | `~/Library/Application Support/<cli>/presets/` |
+| Linux | `$XDG_CONFIG_HOME/<cli>/presets/` o `~/.config/<cli>/presets/` |
+
+Un archivo por preset: `<nombre>.json`. Nombres válidos: minúsculas, números y guiones.
+
+### 7.3 Presets por URL
+
+- Solo `https://`, máximo 64 KB, 10 segundos de timeout.
+- Antes de usarlo, se muestra su contenido y se pide confirmación (R5.4). Con `--yes` también se pide, salvo que se pase `--trust-preset`.
+- Ofrece guardarlo localmente para la próxima vez.
+
+## 8. `generate module` (R11)
+
+```bash
+pnpm g module products     # script "g" del proyecto generado
+```
+
+Pasos:
+1. Buscar `.<cli>.json` subiendo desde la carpeta actual; si no existe, error (R11.5).
+2. Validar el nombre (kebab-case) y derivar las variantes (`products`, `Products`, `product`).
+3. Si `src/modules/<nombre>/` existe, detenerse (R11.4).
+4. Armar el plan con `templates/module/<orm>/` y las inserciones en los anclajes.
+5. Escribir con la misma lógica de rollback (§5.6).
+
+### Decisión D2: cómo se ejecuta dentro del proyecto
+
+El proyecto generado incluye el CLI como `devDependency` con versión fija y un script:
+
+```json
+"scripts": { "g": "<cli> generate" }
+```
+
+Motivo: las plantillas de módulos tienen que corresponder a la versión del CLI que creó el proyecto. Con `npx <cli>@latest` un proyecto viejo podría recibir código de una plantilla nueva incompatible.
+
+## 9. `add` (v1.1, R12)
+
+Mismo flujo que §8, aplicando una `Piece` sobre el proyecto existente:
+1. Leer `.<cli>.json`; si la pieza ya está en `answers`, decirlo y salir (R12.2).
+2. Si `git status --porcelain` no está vacío, advertir y pedir confirmación (R12.3).
+3. Armar el plan y mostrar los archivos a crear y modificar (R12.4).
+4. Escribir, fusionar `package.json`, actualizar `.<cli>.json` y ofrecer instalar.
+
+## 10. Idioma (R14)
+
+- `i18n/es.ts` y `i18n/en.ts` exportan el mismo objeto de mensajes; TypeScript obliga a que tengan las mismas claves.
+- Detección: `--lang` > `LC_ALL` / `LC_MESSAGES` / `LANG` > `Intl.DateTimeFormat().resolvedOptions().locale` > `en`. Cualquier variante `es-*` usa español.
+
+## 11. Errores y códigos de salida (R16)
+
+| Código | Cuándo |
+|---|---|
+| 0 | Todo bien. |
+| 1 | Error de uso: flag inválido, nombre inválido, faltan flags sin terminal interactiva. |
+| 2 | La carpeta destino no está vacía (sin `--force`). |
+| 3 | Error durante la generación (ya se hizo rollback). |
+| 130 | Cancelado por el usuario (Ctrl+C). |
+
+La instalación fallida **no** cambia el código de salida a error, porque el proyecto sí quedó generado; se muestra como advertencia con el comando para reintentar.
+
+## 12. Estrategia de pruebas (NF4)
+
+| Nivel | Qué prueba | Cuándo corre |
+|---|---|---|
+| Unitarias | `resolve`, flags, anclajes, fusión de `package.json`, presets, detección del gestor | Cada push |
+| Snapshot | El plan generado (lista de archivos y contenido) para **todas** las combinaciones del MVP | Cada push |
+| E2E | Generar, instalar, `typecheck`, `lint`, `test` y `build` | Cada push (subconjunto) y diario (completo) |
+
+Combinaciones: 5 ORMs × 2 linters × 2⁴ (docker, ci, hooks, openapi) = 160. Las 160 se cubren con snapshot (barato). Para E2E se usan 11:
+- Las 10 combinaciones ORM × linter con todas las demás piezas activadas.
+- 1 proyecto mínimo (`none`, todo desactivado).
+
+Matriz del CI del CLI: Ubuntu, Windows y macOS × Node 22 y 24 para unitarias y snapshot; E2E completo en Ubuntu; E2E mínimo en Windows. Los E2E con base de datos usan servicios de GitHub Actions (Postgres, MongoDB) y además prueban `generate module`.
+
+## 13. Trazabilidad
+
+| Requisito | Sección |
+|---|---|
+| R1 Crear proyecto | §4.4, §5.6, §5.7 |
+| R2 Preguntas | §4.3, `prompts/create.ts` |
+| R3 No interactivo | §4.3, §4.4, §11 |
+| R4 Gestor de paquetes | §5.7, `pm/` |
+| R5 Presets | §7 |
+| R6 Base producción | §6.1–§6.3 |
+| R7 ORM | §6.4 |
+| R8 Docker | §6.5 |
+| R9 Calidad | §6.5 |
+| R10 OpenAPI | §6.5 |
+| R11 generate module | §8 |
+| R12 add | §9 |
+| R13 AGENTS.md | §6.6 |
+| R14 Idioma | §10 |
+| R15 Privacidad | §5.7, §7.3 |
+| R16 Robustez | §5.6, §11 |
+| NF1–NF7 | §2, §6.2, §12 |
+
+## 14. Riesgos
+
+| Riesgo | Mitigación |
+|---|---|
+| `sequelize-typescript` sin mantenimiento | Aislado en su pieza; plan de migrar a Sequelize 7 (D4). |
+| Actualizaciones de dependencias que rompen plantillas | Versiones fijas en `versions.ts`, probadas por E2E; actualización controlada. |
+| El usuario borra un marcador de anclaje | `generate`/`add` se detienen y explican qué línea falta; nunca editan a ciegas. |
+| Diferencias de rutas y fin de línea en Windows | Rutas con `node:path`, `.gitattributes` con `* text=auto eol=lf` en el proyecto generado y en el repositorio del CLI, CI en Windows. |
+| Tiempos largos de instalación en E2E | Caché del gestor en CI; E2E completo solo diario. |
+
+## 15. Decisiones que quedan abiertas
+
+| # | Decisión | Estado |
+|---|---|---|
+| D1 | Nombre del paquete | Pendiente del usuario. Bloquea publicar, no implementar. |
+| D2 | Cómo se ejecuta `generate` | Resuelta en §8: devDependency fija + script `g`. |
+| D3 | Runner de tests | Vitest (resuelta). |
+| D4 | Sequelize 7 | Cuando salga estable. |

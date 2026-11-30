@@ -17,7 +17,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "packageManager": "pnpm@11.5.1",
   "scripts": {
@@ -35,5 +35,8 @@
     "typescript": "^7.0.2",
     "unrun": "^0.3.1",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }

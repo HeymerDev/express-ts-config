@@ -1,0 +1,39 @@
+{
+  "name": "create-express-ts-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CLI to scaffold production-ready Express + TypeScript APIs in one command.",
+  "license": "MIT",
+  "author": "HeymerDev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeymerDev/express-ts-config.git"
+  },
+  "type": "module",
+  "bin": {
+    "create-express-ts-config": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.5.1",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.20.7",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "unrun": "^0.3.1",
+    "vitest": "^5.1.2"
+  }
+}

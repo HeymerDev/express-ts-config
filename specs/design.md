@@ -212,7 +212,10 @@ Marcadores previstos:
 | `src/modules/index.ts` | `module-imports`, `module-routes` | `generate module` |
 | `src/app.ts` | `app-imports`, `app-middlewares`, `app-routes` | openapi |
 | `src/config/env.ts` | `env-schema` | piezas ORM |
-| `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-start`, `lifecycle-stop`, `lifecycle-health` | piezas ORM |
+| `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-resources` | piezas ORM: cada una registra un `Resource` con `start`, `stop` y `check` |
+| `AGENTS.md` | `agents-sections` | sección `agentsDoc` de cada pieza (§6.6) |
+
+El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src/brand.ts`). En las plantillas se escribe `{{cliId}}`, así cambiar el nombre (D1) solo toca ese archivo.
 
 ### 5.4 Plantillas y variables
 

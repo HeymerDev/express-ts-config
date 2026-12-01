@@ -24,8 +24,72 @@ export const es: Messages = {
     help: 'Mostrar esta ayuda',
     version: 'Mostrar la versión',
   },
+  prompts: {
+    intro: 'Nuevo proyecto Express + TypeScript',
+    questions: {
+      projectName: 'Nombre del proyecto',
+      orm: '¿Qué ORM quieres usar?',
+      linter: '¿Qué linter y formateador?',
+      docker: '¿Agregar Docker (Dockerfile y docker-compose)?',
+      ci: '¿Agregar un workflow de CI con GitHub Actions?',
+      gitHooks: '¿Ejecutar el linter antes de cada commit (git hooks)?',
+      openapi: '¿Agregar documentación OpenAPI en /docs?',
+      git: '¿Inicializar un repositorio git?',
+      install: '¿Instalar las dependencias ahora?',
+    },
+    projectNamePlaceholder: 'mi-api',
+    ormLabels: {
+      prisma: 'Prisma (PostgreSQL)',
+      drizzle: 'Drizzle (PostgreSQL)',
+      sequelize: 'Sequelize (PostgreSQL)',
+      mongoose: 'Mongoose (MongoDB)',
+      none: 'Ninguno',
+    },
+    linterLabels: {
+      'eslint-prettier': 'ESLint + Prettier',
+      biome: 'Biome',
+    },
+    summaryTitle: 'Resumen',
+    summaryLabels: {
+      projectName: 'Nombre',
+      orm: 'ORM',
+      linter: 'Linter',
+      docker: 'Docker',
+      ci: 'CI',
+      gitHooks: 'Git hooks',
+      openapi: 'OpenAPI',
+      git: 'Git',
+      install: 'Instalar',
+      packageManager: 'Gestor de paquetes',
+    },
+    yes: 'sí',
+    no: 'no',
+    confirm: '¿Crear el proyecto?',
+    cancelled: 'Cancelado. No se creó ningún archivo.',
+  },
+  create: {
+    notEmpty: (dir) =>
+      `La carpeta "${dir}" no está vacía. Usa otro nombre, o --force para escribir en ella.`,
+    writing: (dir) => `Creando el proyecto en ${dir}`,
+    written: (count) => `${count} archivos creados`,
+    overwritten: (files) => `Sobrescritos (--force): ${files.join(', ')}`,
+    writeFailed: (message) =>
+      `No se pudo crear el proyecto; no quedó ningún archivo a medias.\n${message}`,
+    envCreated: '.env creado a partir de .env.example',
+    envExists: '.env ya existía; no se modificó',
+    gitInit: 'Repositorio git inicializado',
+    gitInsideRepo: 'La carpeta ya está dentro de un repositorio git; se omitió git init',
+    gitFailed: 'No se pudo inicializar git (¿está instalado?). Puedes ejecutar "git init" después.',
+    installing: (command) => `Instalando dependencias (${command})...`,
+    installFailed: (command) =>
+      `No se pudieron instalar las dependencias. El proyecto está listo; reintenta con:\n  ${command}`,
+    done: 'Proyecto creado',
+    nextSteps: 'Siguientes pasos',
+  },
   errors: {
     helpHint: 'Ejecuta con --help para ver las opciones disponibles.',
+    invalidAnswers: (issues) =>
+      ['Respuestas no válidas:', ...issues.map((i) => `  - ${i}`)].join('\n'),
     invalidValue: (flag, value, allowed) =>
       `Valor "${value}" no válido para ${flag}. Valores permitidos: ${allowed.join(', ')}.`,
     tooManyPositionals: (values) =>

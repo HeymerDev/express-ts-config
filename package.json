@@ -14,7 +14,8 @@
     "create-express-ts-config": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "templates"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -26,7 +27,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "tsdown && vitest run -c vitest.e2e.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
@@ -37,6 +39,8 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1",
     "zod": "^4.6.7"
   }
 }

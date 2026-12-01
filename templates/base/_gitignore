@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local environment (keep .env.example in git)
+.env
+.env.*
+!.env.example

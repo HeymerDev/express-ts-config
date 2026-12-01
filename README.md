@@ -22,14 +22,15 @@ pnpm build
 node dist/index.js --help
 ```
 
-| Script           | Description                          |
-| ---------------- | ------------------------------------ |
-| `pnpm build`     | Bundle the CLI into `dist/`          |
-| `pnpm dev`       | Rebuild on changes                   |
-| `pnpm typecheck` | Type-check with `tsc`                |
-| `pnpm lint`      | Lint and check formatting with Biome |
-| `pnpm format`    | Format with Biome                    |
-| `pnpm test`      | Run tests with Vitest                |
+| Script           | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `pnpm build`     | Bundle the CLI into `dist/`                      |
+| `pnpm dev`       | Rebuild on changes                               |
+| `pnpm typecheck` | Type-check with `tsc`                            |
+| `pnpm lint`      | Lint and check formatting with Biome             |
+| `pnpm format`    | Format with Biome                                |
+| `pnpm test`      | Run tests with Vitest                            |
+| `pnpm test:e2e`  | Build, generate a project and test it end to end |
 
 ## License
 

@@ -1,0 +1,57 @@
+import { CLI_ID } from './brand.js';
+import type { Answers } from './config/schema.js';
+import { insertAtAnchor } from './engine/anchors.js';
+import { applyPiece } from './engine/apply.js';
+import { materializePlan } from './engine/materialize.js';
+import { type EnvVar, Plan } from './engine/plan.js';
+import { basePiece } from './pieces/base.js';
+import { PIECES, piecesFor } from './pieces/registry.js';
+import type { Ctx, Piece } from './pieces/types.js';
+import { runPrefix } from './pm/commands.js';
+import { META_FILE, projectMeta, stringifyMeta } from './project/meta.js';
+
+export interface GeneratedProject {
+  files: Map<string, string>;
+  /** Variables used to create `.env` after writing. */
+  env: EnvVar[];
+}
+
+export function templateVars(answers: Answers): Record<string, string> {
+  return {
+    projectName: answers.projectName,
+    packageManager: answers.packageManager,
+    run: runPrefix(answers.packageManager),
+    cliId: CLI_ID,
+  };
+}
+
+/**
+ * Builds the whole project in memory: base, then each piece that applies, then the
+ * AGENTS.md sections and the metadata file (design §5).
+ */
+export async function generateProject(
+  answers: Answers,
+  options: { cliVersion: string; pieces?: readonly Piece[] },
+): Promise<GeneratedProject> {
+  const ctx: Ctx = { answers, vars: templateVars(answers) };
+  const plan = new Plan();
+  const pieces = [basePiece, ...piecesFor(answers, options.pieces ?? PIECES)];
+
+  for (const piece of pieces) {
+    await applyPiece(plan, piece, ctx);
+  }
+
+  const sections = pieces.flatMap((piece) => {
+    const doc = piece.agentsDoc?.(ctx)?.trim();
+    return doc ? [doc] : [];
+  });
+  if (sections.length > 0) {
+    plan.updateFile('AGENTS.md', (content) =>
+      insertAtAnchor(content, 'agents-sections', `${sections.join('\n\n')}\n`, 'AGENTS.md'),
+    );
+  }
+
+  plan.addFile(META_FILE, stringifyMeta(projectMeta(answers, options.cliVersion)));
+
+  return { files: materializePlan(plan), env: plan.env() };
+}

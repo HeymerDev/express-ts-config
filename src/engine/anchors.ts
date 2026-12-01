@@ -1,0 +1,87 @@
+import { CLI_ID } from '../brand.js';
+import type { Plan } from './plan.js';
+
+/** Code to insert right before an anchor marker (design §5.3). */
+export interface AnchorInsert {
+  file: string;
+  anchor: string;
+  /** Code without indentation; it gets the marker's indentation. */
+  content: string;
+}
+
+export class AnchorError extends Error {
+  constructor(
+    readonly file: string,
+    readonly anchor: string,
+    readonly reason: 'missing' | 'duplicate',
+  ) {
+    super(
+      reason === 'missing'
+        ? `Anchor "${anchor}" not found in ${file}. Add this line where new code should go:\n  // ${marker(anchor)}`
+        : `Anchor "${anchor}" appears more than once in ${file}`,
+    );
+    this.name = 'AnchorError';
+  }
+}
+
+/** Marker text, e.g. `express-ts-config:module-routes`. */
+export function marker(anchor: string): string {
+  return `${CLI_ID}:${anchor}`;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function markerLine(anchor: string): RegExp {
+  // A comment line (`//`, `#`, `/*` or `<!--`) holding exactly this marker.
+  return new RegExp(`^([ \\t]*)(?://|#|/\\*|<!--)[ \\t]*${escapeRegExp(marker(anchor))}(?![\\w-])`);
+}
+
+/**
+ * Inserts `snippet` right before the anchor marker, with the marker's indentation.
+ * The marker is kept so the anchor keeps working. Inserting the same snippet twice is a no-op.
+ */
+export function insertAtAnchor(
+  content: string,
+  anchor: string,
+  snippet: string,
+  file = 'file',
+): string {
+  const eol = content.includes('\r\n') ? '\r\n' : '\n';
+  const lines = content.split(/\r?\n/);
+  const pattern = markerLine(anchor);
+  const matches = lines.flatMap((line, index) => (pattern.test(line) ? [index] : []));
+
+  if (matches.length === 0) throw new AnchorError(file, anchor, 'missing');
+  if (matches.length > 1) throw new AnchorError(file, anchor, 'duplicate');
+
+  const index = matches[0] as number;
+  const indent = pattern.exec(lines[index] as string)?.[1] ?? '';
+  const block = snippet
+    .replace(/\r?\n$/, '')
+    .split(/\r?\n/)
+    .map((line) => (line.trim() === '' ? '' : indent + line));
+
+  if (containsBlock(lines, block)) return content;
+
+  return [...lines.slice(0, index), ...block, ...lines.slice(index)].join(eol);
+}
+
+function containsBlock(lines: readonly string[], block: readonly string[]): boolean {
+  if (block.length === 0) return true;
+  for (let start = 0; start + block.length <= lines.length; start++) {
+    if (block.every((line, offset) => lines[start + offset] === line)) return true;
+  }
+  return false;
+}
+
+/** Applies anchor inserts to files already in the plan. */
+export function applyAnchors(plan: Plan, inserts: readonly AnchorInsert[]): void {
+  for (const insert of inserts) {
+    if (!plan.hasFile(insert.file)) throw new AnchorError(insert.file, insert.anchor, 'missing');
+    plan.updateFile(insert.file, (content) =>
+      insertAtAnchor(content, insert.anchor, insert.content, insert.file),
+    );
+  }
+}

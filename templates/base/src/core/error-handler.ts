@@ -20,7 +20,7 @@ function clientStatus(error: unknown): number | undefined {
  * answered with a generic message so internal details never leak.
  */
 export function errorHandler({ isProduction }: { isProduction: boolean }): ErrorRequestHandler {
-  return (error, req, res, next) => {
+  return (error: unknown, req, res, next) => {
     if (res.headersSent) {
       next(error);
       return;

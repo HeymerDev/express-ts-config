@@ -36,21 +36,25 @@ function shutdown(signal: NodeJS.Signals): void {
   }, SHUTDOWN_TIMEOUT_MS);
   timeout.unref();
 
-  server.close(async (closeError) => {
-    let exitCode = closeError ? 1 : 0;
+  server.close((closeError) => {
     if (closeError) logger.error({ err: closeError }, 'Error closing the server');
-    try {
-      await stopResources();
-    } catch (error) {
-      logger.error({ err: error }, 'Error stopping resources');
-      exitCode = 1;
-    }
-    clearTimeout(timeout);
-    logger.info('Shutdown complete');
-    logger.flush();
-    process.exit(exitCode);
+    void finishShutdown(closeError ? 1 : 0, timeout);
   });
   server.closeIdleConnections();
+}
+
+async function finishShutdown(initialExitCode: number, timeout: NodeJS.Timeout): Promise<void> {
+  let exitCode = initialExitCode;
+  try {
+    await stopResources();
+  } catch (error) {
+    logger.error({ err: error }, 'Error stopping resources');
+    exitCode = 1;
+  }
+  clearTimeout(timeout);
+  logger.info('Shutdown complete');
+  logger.flush();
+  process.exit(exitCode);
 }
 
 process.on('SIGINT', shutdown);

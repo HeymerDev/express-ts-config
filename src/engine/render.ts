@@ -36,6 +36,8 @@ const SPECIAL_NAMES: Readonly<Record<string, string>> = {
   _gitignore: '.gitignore',
   _npmrc: '.npmrc',
   '_env.example': '.env.example',
+  // A biome.json inside the CLI repo would be read as a second root config by Biome.
+  '_biome.json': 'biome.json',
 };
 
 export function outputPath(templatePath: string): string {

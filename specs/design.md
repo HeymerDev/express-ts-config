@@ -221,7 +221,7 @@ El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src
 
 - Las plantillas son archivos reales con su extensión verdadera (`app.ts`, `tsconfig.json`), para poder abrirlos, revisarlos y lintearlos.
 - La única sintaxis es `{{variable}}` (por ejemplo `{{projectName}}`). **No hay condicionales en las plantillas**: lo opcional va en piezas.
-- Archivos con nombre especial, porque npm los quita o los interpreta al publicar: `_gitignore` → `.gitignore`, `_npmrc` → `.npmrc`, `_env.example` → `.env.example`.
+- Archivos con nombre especial, porque npm los quita o los interpreta al publicar: `_gitignore` → `.gitignore`, `_npmrc` → `.npmrc`, `_env.example` → `.env.example`. También `_biome.json` → `biome.json`, porque Biome trataría un `biome.json` dentro del repositorio del CLI como una segunda configuración raíz.
 
 ### 5.5 `package.json` y versiones
 
@@ -312,6 +312,7 @@ src/modules/products/
 
 | Aspecto | Decisión | Motivo |
 |---|---|---|
+| Versión de TypeScript | `~6.0.x` | `typescript-eslint` y otras herramientas que usan la API de TypeScript soportan `<6.1.0`; TypeScript 7 (nativo) aún no expone esa API. El CLI en sí puede usar TypeScript 7. |
 | Módulos | ESM, `"module": "nodenext"` | Estándar de Node. |
 | Imports relativos | Con extensión `.js` | Es lo que exige `nodenext`; funciona igual en `tsx`, `tsc` y Vitest sin alias ni plugins. |
 | Desarrollo | `tsx watch src/server.ts` | Rápido, sin build. |

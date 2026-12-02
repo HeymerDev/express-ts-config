@@ -32,6 +32,7 @@ describe('outputPath', () => {
     ['_gitignore', '.gitignore'],
     ['_npmrc', '.npmrc'],
     ['_env.example', '.env.example'],
+    ['_biome.json', 'biome.json'],
     ['sub/dir/_gitignore', 'sub/dir/.gitignore'],
     ['sub\\_gitignore', 'sub/.gitignore'],
     ['src/_internal.ts', 'src/_internal.ts'],

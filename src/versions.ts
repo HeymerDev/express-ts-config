@@ -20,8 +20,21 @@ export const VERSIONS = {
   'pino-pretty': '^13.2.0',
   supertest: '^7.3.2',
   tsx: '^4.23.15',
-  typescript: '^7.0.2',
+  // Pinned to 6.0.x: typescript-eslint and other tools that use the TypeScript API
+  // support `>=4.8.4 <6.1.0`. TypeScript 7 (native) does not expose that API yet.
+  typescript: '~6.0.3',
   vitest: '^5.1.2',
+
+  // Linter: ESLint + Prettier
+  '@eslint/js': '^10.0.1',
+  eslint: '^10.16.0',
+  'eslint-config-prettier': '^10.1.9',
+  globals: '^17.15.0',
+  prettier: '^3.10.1',
+  'typescript-eslint': '^8.74.0',
+
+  // Linter: Biome
+  '@biomejs/biome': '^2.6.9',
 } as const satisfies Record<string, string>;
 
 export type PackageName = keyof typeof VERSIONS;

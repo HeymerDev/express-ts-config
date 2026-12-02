@@ -4,13 +4,11 @@ REST API built with Express 5 and TypeScript (strict, ES modules).
 
 ## Commands
 
-| Command             | What it does                            |
-| ------------------- | --------------------------------------- |
-| `{{run}} dev`       | Start the server with reload on changes |
-| `{{run}} test`      | Run the tests (Vitest)                  |
-| `{{run}} typecheck` | Type-check with `tsc`                   |
-| `{{run}} build`     | Compile to `dist/`                      |
-| `{{run}} start`     | Run the compiled server                 |
+- `{{run}} dev`: start the server with reload on changes.
+- `{{run}} test`: run the tests (Vitest).
+- `{{run}} typecheck`: type-check with `tsc`.
+- `{{run}} build`: compile to `dist/`.
+- `{{run}} start`: run the compiled server.
 
 Run `{{run}} typecheck` and `{{run}} test` before considering a change done.
 
@@ -31,14 +29,12 @@ src/
 
 A module named `products` has these files:
 
-| File                     | Responsibility                                            |
-| ------------------------ | --------------------------------------------------------- |
-| `products.routes.ts`     | Routes and `validate()` middleware                        |
-| `products.controller.ts` | Reads the request, calls the service, writes the response |
-| `products.service.ts`    | Business logic                                            |
-| `products.repository.ts` | Data access; the only layer that talks to the database    |
-| `products.schemas.ts`    | Zod schemas for input and output                          |
-| `products.test.ts`       | Tests with Supertest                                      |
+- `products.routes.ts`: routes and `validate()` middleware.
+- `products.controller.ts`: reads the request, calls the service, writes the response.
+- `products.service.ts`: business logic.
+- `products.repository.ts`: data access; the only layer that talks to the database.
+- `products.schemas.ts`: Zod schemas for input and output.
+- `products.test.ts`: tests with Supertest.
 
 Register a new module in `src/modules/index.ts`.
 

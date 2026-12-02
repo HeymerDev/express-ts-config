@@ -24,7 +24,7 @@ describe('GET /health', () => {
   });
 
   it('answers 503 when a resource is not healthy', async () => {
-    resources.push({ name: 'fake-db', check: async () => false });
+    resources.push({ name: 'fake-db', check: () => Promise.resolve(false) });
 
     const response = await request(app).get('/health');
 

@@ -25,8 +25,11 @@ describe('generateProject (base)', async () => {
       '.express-ts-config.json',
       '.gitattributes',
       '.gitignore',
+      '.prettierignore',
+      '.prettierrc',
       'AGENTS.md',
       'CLAUDE.md',
+      'eslint.config.js',
       'package.json',
       'src/app.ts',
       'src/config/env.ts',
@@ -57,7 +60,15 @@ describe('generateProject (base)', async () => {
 
     expect(pkg.name).toBe('my-api');
     expect(pkg.type).toBe('module');
-    expect(Object.keys(pkg.scripts)).toEqual(['dev', 'build', 'start', 'typecheck', 'test']);
+    expect(Object.keys(pkg.scripts)).toEqual([
+      'dev',
+      'build',
+      'start',
+      'typecheck',
+      'test',
+      'lint',
+      'format',
+    ]);
     expect(pkg.dependencies.express).toMatch(/^\^5\./);
     expect(Object.keys(pkg.dependencies)).toEqual([
       'cors',
@@ -137,7 +148,7 @@ describe('generateProject with pieces', () => {
     });
 
     expect(project.files.get('AGENTS.md')).toContain(
-      '## Extra\n\nText.\n<!-- express-ts-config:agents-sections -->',
+      '## Extra\n\nText.\n\n<!-- express-ts-config:agents-sections -->',
     );
   });
 });

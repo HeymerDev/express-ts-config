@@ -48,6 +48,10 @@ describe('create: minimal project', () => {
     await execOk('pnpm', ['typecheck'], { cwd: project });
   });
 
+  it('passes ESLint and Prettier, the default linter (R9.1)', async () => {
+    await execOk('pnpm', ['lint'], { cwd: project });
+  });
+
   it('passes its own tests', async () => {
     const result = await execOk('pnpm', ['test'], { cwd: project });
     expect(result.stdout).toMatch(/Tests\s+3 passed/);

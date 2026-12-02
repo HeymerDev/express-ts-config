@@ -67,9 +67,13 @@ describe('versions', () => {
     expect(deps('express', 'zod')).toEqual({ express: VERSIONS.express, zod: VERSIONS.zod });
   });
 
-  it('uses caret ranges for every package', () => {
+  it('uses caret or tilde ranges for every package', () => {
     for (const version of Object.values(VERSIONS)) {
-      expect(version).toMatch(/^\^\d+\.\d+\.\d+$/);
+      expect(version).toMatch(/^[\^~]\d+\.\d+\.\d+$/);
     }
+  });
+
+  it('keeps TypeScript inside the range typescript-eslint supports', () => {
+    expect(VERSIONS.typescript).toMatch(/^~6\.0\./);
   });
 });

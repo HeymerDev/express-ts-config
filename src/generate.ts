@@ -47,7 +47,8 @@ export async function generateProject(
   });
   if (sections.length > 0) {
     plan.updateFile('AGENTS.md', (content) =>
-      insertAtAnchor(content, 'agents-sections', `${sections.join('\n\n')}\n`, 'AGENTS.md'),
+      // The trailing blank line keeps the marker separated, as Markdown formatters expect.
+      insertAtAnchor(content, 'agents-sections', `${sections.join('\n\n')}\n\n`, 'AGENTS.md'),
     );
   }
 

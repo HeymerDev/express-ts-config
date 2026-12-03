@@ -126,6 +126,45 @@ describe('create', () => {
     expect(cli.stderr()).toContain('retry with:\n  npm install');
   });
 
+  it('runs the post-install scripts of the pieces after installing (design §5.7)', async () => {
+    const cli = setup();
+
+    expect(await cli.exec(['my-api', '--yes', '--no-git', '--orm', 'prisma'])).toBe(EXIT_OK);
+
+    expect(cli.commands).toEqual(['npm install', 'npm run db:generate']);
+    expect(cli.stdout()).toContain('Running npm run db:generate');
+  });
+
+  it('warns and keeps going when a post-install script fails', async () => {
+    const cli = setup({ create: { run: async (_command, args) => (args[0] === 'run' ? 1 : 0) } });
+
+    expect(await cli.exec(['my-api', '--yes', '--no-git', '--orm', 'prisma'])).toBe(EXIT_OK);
+
+    expect(cli.stderr()).toContain('"npm run db:generate" failed');
+    expect(cli.stdout()).toContain('cd my-api\n  npm run dev');
+  });
+
+  it('lists the post-install scripts in the next steps when not installing', async () => {
+    const cli = setup();
+
+    await cli.exec(['my-api', ...quiet, '--orm', 'prisma']);
+
+    expect(cli.stdout()).toContain(
+      'cd my-api\n  npm install\n  npm run db:generate\n  npm run dev',
+    );
+  });
+
+  it('does not run post-install scripts when the install fails', async () => {
+    const cli = setup({
+      create: { run: async (_command, args) => (args[0] === 'install' ? 1 : 0) },
+    });
+
+    await cli.exec(['my-api', '--yes', '--no-git', '--orm', 'prisma']);
+
+    expect(cli.stdout()).not.toContain('db:generate...');
+    expect(cli.stdout()).toContain('npm install\n  npm run db:generate\n  npm run dev');
+  });
+
   it('fails listing the flags to pass when answers are missing (R3.5)', async () => {
     const cli = setup();
 

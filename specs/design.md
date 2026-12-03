@@ -177,9 +177,13 @@ interface Piece {
   packageJson?(ctx: Ctx): PackageJsonPatch;    // dependencies, devDependencies, scripts
   env?(ctx: Ctx): EnvVar[];                    // nombre, valor de ejemplo, comentario, ¿secreto?
   anchors?(ctx: Ctx): AnchorInsert[];          // código a insertar en puntos de anclaje
+  edits?(ctx: Ctx): FileEdit[];                // cambios en archivos sin anclaje (p. ej. tsconfig.json)
+  afterInstall?(ctx: Ctx): string[];           // scripts a ejecutar tras instalar (§5.7)
   agentsDoc?(ctx: Ctx): string;                // sección para AGENTS.md (R13)
 }
 ```
+
+`edits` es para archivos JSON, que no admiten comentarios marcadores: se parsean, se cambian y se vuelven a formatear con el estilo de Prettier y Biome (`formatJson`), para que el proyecto pase `lint` tal cual.
 
 `Ctx` contiene las `Answers`, el nombre del proyecto y el gestor de paquetes (para los comandos del CI y de AGENTS.md).
 
@@ -212,7 +216,14 @@ Marcadores previstos:
 | `src/modules/index.ts` | `module-imports`, `module-routes` | `generate module` |
 | `src/app.ts` | `app-imports`, `app-middlewares`, `app-routes` | openapi |
 | `src/config/env.ts` | `env-schema` | piezas ORM |
+| `src/test/app.ts` | `test-env` | piezas ORM: valor de prueba de `DATABASE_URL` |
 | `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-resources` | piezas ORM: cada una registra un `Resource` con `start`, `stop` y `check` |
+| `pnpm-workspace.yaml` | `allow-builds` | piezas con dependencias que ejecutan scripts al instalar |
+| `.gitignore` | `gitignore` | Prisma (cliente generado) |
+| `eslint.config.js` | `eslint-ignores` | Prisma (cliente generado) |
+| `prisma/schema.prisma` | `models` | `generate module` |
+| `src/db/schema.ts` (Drizzle) | `tables` | `generate module` |
+| `src/db/models/index.ts` (Sequelize) | `model-imports`, `models` | `generate module` |
 | `AGENTS.md` | `agents-sections` | sección `agentsDoc` de cada pieza (§6.6) |
 
 El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src/brand.ts`). En las plantillas se escribe `{{cliId}}`, así cambiar el nombre (D1) solo toca ese archivo.
@@ -227,6 +238,7 @@ El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src
 
 - `templates/base/package.json` tiene lo mínimo y cada pieza agrega su parte con un *patch*.
 - Las dependencias se ordenan alfabéticamente al final.
+- Con pnpm, el proyecto incluye `pnpm-workspace.yaml` con `allowBuilds`: pnpm 11 falla la instalación si una dependencia con scripts de instalación no está aprobada. Ese archivo aprueba `esbuild` (lo usa `tsx`) y cada pieza agrega las suyas con el anclaje `allow-builds` (Prisma: `prisma` y `@prisma/engines`).
 - Las versiones de todas las dependencias del proyecto generado viven en **un solo archivo**, `src/versions.ts`. El CI prueba exactamente esas versiones (NF4); actualizarlas es cambiar ese archivo.
 
 ### 5.6 Escritura segura y rollback (R16.1)
@@ -241,7 +253,7 @@ En este orden; cada uno es independiente y un fallo no deshace el proyecto ya es
 1. Crear `.env` desde `.env.example`, generando con `crypto.randomBytes` los valores de las variables marcadas como secreto (R15.3). El `.env` nunca se sobrescribe si ya existe.
 2. `git init` y, si hay git hooks, instalarlos (después de instalar dependencias).
 3. Instalar dependencias con el gestor elegido. Si falla, mostrar el error y el comando para reintentar (R4.3).
-4. Si hay ORM con paso de generación (Prisma: `prisma generate`), ejecutarlo tras la instalación.
+4. Si hay ORM con paso de generación (Prisma: `prisma generate`), ejecutarlo tras la instalación (scripts `afterInstall` de las piezas). Si no se instaló, esos scripts aparecen en los siguientes pasos.
 5. Mostrar los siguientes pasos (R1.6): `cd`, levantar la base de datos con Docker si aplica, y `dev`.
 
 No se hace commit inicial: el usuario decide.
@@ -334,17 +346,20 @@ src/modules/products/
 ### 6.4 Piezas ORM (R7)
 
 Todas las piezas ORM aportan lo mismo:
-- `DATABASE_URL` en el schema de env y en `.env.example`, con la URL que apunta al `docker-compose` si se eligió Docker.
-- Un cliente en `src/db/`, inscrito en `lifecycle` (conectar, cerrar, check de salud).
+- `DATABASE_URL` en el schema de env (`z.url()`), en `.env.example` y en el entorno de los tests (`src/test/app.ts`). Apunta a una base local llamada como el proyecto (`my-api` → `my_api`), la misma que usará el `docker-compose` si se eligió Docker.
+- Un cliente en `src/db/client.ts` que exporta el recurso `database` (nombre `db`), inscrito en `lifecycle`: se conecta en `start(env)`, se cierra en `stop()` y responde el check de salud. El cliente se crea en `start`, no al importar el módulo, para que los tests y los scripts puedan importar el código sin conectarse ni leer `.env`. Los repositorios lo obtienen con `db()`, que falla con un mensaje claro si la base aún no está conectada.
+- Si la base no responde al arrancar, el servidor registra el error y sale con código 1.
 - Scripts del ORM en `package.json`.
 - Plantillas de repositorio para `generate module` en `templates/module/<orm>/`.
 
 | ORM | Archivos | Scripts | Notas |
 |---|---|---|---|
-| Prisma | `prisma/schema.prisma`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | `prisma generate` en los pasos finales (§5.7). |
-| Drizzle | `drizzle.config.ts`, `src/db/schema.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | Driver `pg`. |
-| Sequelize | `src/db/client.ts`, `src/db/models/` | `db:migrate` (umzug) | `sequelize-typescript` sobre Sequelize 6. `experimentalDecorators` y `emitDecoratorMetadata` solo con esta pieza; las columnas siempre con tipo explícito (`@Column(DataType.STRING)`), porque `tsx` no emite metadatos (R7.5). |
-| Mongoose | `src/db/client.ts` | — | Sin migraciones. |
+| Prisma 7 | `prisma/schema.prisma`, `prisma.config.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:deploy`, `db:studio` | Generador `prisma-client` con salida en `src/generated/prisma/` (ignorada en git y en ESLint) y adaptador `@prisma/adapter-pg`. `prisma generate` en los pasos finales (§5.7). La URL va en `prisma.config.ts`, que carga `.env`. |
+| Drizzle | `drizzle.config.ts`, `src/db/schema.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | Driver `pg`; migraciones en `drizzle/`. |
+| Sequelize | `src/db/client.ts`, `src/db/models/index.ts`, `src/db/migrate.ts` | `db:migrate`, `db:migrate:undo` (umzug) | `sequelize-typescript` sobre Sequelize 6. Los modelos se registran en una lista explícita (cargar por ruta no funciona con ESM). Solo `experimentalDecorators`, y solo con esta pieza; sin `emitDecoratorMetadata`, porque `tsx` no emite metadatos y así desarrollo y producción se comportan igual. Por eso las columnas llevan siempre tipo explícito (`@Column(DataType.STRING)`, R7.5). Las migraciones se registran sin extensión, para que valgan igual desde `src/` (`.ts`) y desde `dist/` (`.js`). |
+| Mongoose | `src/db/client.ts` | — | Sin migraciones. `serverSelectionTimeoutMS` de 5 s, para no esperar 30 s si la base no responde. |
+
+Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json` base, así el typecheck y ESLint los cubren sin que cada pieza toque el `tsconfig`.
 
 `generate module` con ORM crea además el modelo o la tabla del módulo en el lugar que corresponde a cada ORM (por ejemplo, un `model` en `schema.prisma` mediante un anclaje `<cli>:models`).
 

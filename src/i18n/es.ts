@@ -83,6 +83,9 @@ export const es: Messages = {
     installing: (command) => `Instalando dependencias (${command})...`,
     installFailed: (command) =>
       `No se pudieron instalar las dependencias. El proyecto está listo; reintenta con:\n  ${command}`,
+    running: (command) => `Ejecutando ${command}...`,
+    scriptFailed: (command) =>
+      `"${command}" falló. El proyecto está listo; reintenta con:\n  ${command}`,
     done: 'Proyecto creado',
     nextSteps: 'Siguientes pasos',
   },

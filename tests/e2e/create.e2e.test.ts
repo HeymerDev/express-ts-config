@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CLI, cleanEnv, exec, execOk, freePort, startUntil } from './helpers.js';
+import { CLI, cleanEnv, createProject, exec, execOk, freePort, startUntil } from './helpers.js';
 
 /**
  * Task 4.7: generate a minimal project, install it and check that it type-checks,
@@ -18,10 +18,8 @@ describe('create: minimal project', () => {
     root = await mkdtemp(path.join(os.tmpdir(), 'e2e-create-'));
     project = path.join(root, 'my-api');
 
-    await execOk(
-      process.execPath,
+    await createProject(
       [
-        CLI,
         'my-api',
         '--yes',
         '--no-docker',
@@ -31,7 +29,7 @@ describe('create: minimal project', () => {
         '--package-manager',
         'pnpm',
       ],
-      { cwd: root },
+      root,
     );
   });
 

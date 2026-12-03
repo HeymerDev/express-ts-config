@@ -5,7 +5,6 @@ import { projectTarget, validateProjectName } from '../config/project-name.js';
 import { type AskFn, resolveAnswers } from '../config/resolve.js';
 import type { Answers } from '../config/schema.js';
 import { createEnvFile } from '../engine/env.js';
-import type { EnvVar } from '../engine/plan.js';
 import { WriteAbortedError, withInterruptSignal, writeFiles } from '../engine/write.js';
 import {
   EXIT_CANCELLED,
@@ -14,7 +13,7 @@ import {
   EXIT_OK,
   EXIT_USAGE,
 } from '../exit-codes.js';
-import { generateProject } from '../generate.js';
+import { type GeneratedProject, generateProject } from '../generate.js';
 import type { Messages } from '../i18n/index.js';
 import type { Io } from '../io.js';
 import { installCommand, runCommand } from '../pm/commands.js';
@@ -125,28 +124,34 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
     return EXIT_GENERATION;
   }
 
-  await finalSteps(answers, target.dir, project.env, deps);
+  const installed = await finalSteps(answers, target.dir, project, deps);
 
+  const pm = answers.packageManager;
   const steps = [
     ...(target.inPlace ? [] : [`cd ${quoteIfNeeded(shownDir)}`]),
-    ...(answers.install ? [] : [installCommand(answers.packageManager)]),
-    runCommand(answers.packageManager, 'dev'),
+    ...(installed
+      ? []
+      : [installCommand(pm), ...project.afterInstall.map((script) => runCommand(pm, script))]),
+    runCommand(pm, 'dev'),
   ];
   ui.note(steps.join('\n'), m.create.nextSteps);
   ui.outro(m.create.done);
   return EXIT_OK;
 }
 
-/** Steps after writing (design §5.7). A failure here never undoes the project. */
+/**
+ * Steps after writing (design §5.7). A failure here never undoes the project.
+ * Resolves to true when the dependencies were installed and the post-install scripts ran.
+ */
 async function finalSteps(
   answers: Answers,
   dir: string,
-  envVars: readonly EnvVar[],
+  project: GeneratedProject,
   deps: CreateDeps,
-): Promise<void> {
+): Promise<boolean> {
   const { m, ui } = deps;
 
-  const env = await createEnvFile(dir, envVars);
+  const env = await createEnvFile(dir, project.env);
   ui.success(env === 'created' ? m.create.envCreated : m.create.envExists);
 
   if (answers.git) {
@@ -164,13 +169,22 @@ async function finalSteps(
     }
   }
 
-  if (answers.install) {
-    const command = installCommand(answers.packageManager);
-    ui.step(m.create.installing(command));
-    const code = await deps.run(answers.packageManager, ['install'], {
-      cwd: dir,
-      stdio: 'inherit',
-    });
-    if (code !== 0) ui.warn(m.create.installFailed(command));
+  if (!answers.install) return false;
+
+  const pm = answers.packageManager;
+  const command = installCommand(pm);
+  ui.step(m.create.installing(command));
+  if ((await deps.run(pm, ['install'], { cwd: dir, stdio: 'inherit' })) !== 0) {
+    ui.warn(m.create.installFailed(command));
+    return false;
   }
+
+  for (const script of project.afterInstall) {
+    const scriptCommand = runCommand(pm, script);
+    ui.step(m.create.running(scriptCommand));
+    if ((await deps.run(pm, ['run', script], { cwd: dir, stdio: 'inherit' })) !== 0) {
+      ui.warn(m.create.scriptFailed(scriptCommand));
+    }
+  }
+  return true;
 }

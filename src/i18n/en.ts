@@ -83,6 +83,9 @@ export const en: Messages = {
     installing: (command) => `Installing dependencies (${command})...`,
     installFailed: (command) =>
       `Dependencies could not be installed. The project is ready; retry with:\n  ${command}`,
+    running: (command) => `Running ${command}...`,
+    scriptFailed: (command) =>
+      `"${command}" failed. The project is ready; retry with:\n  ${command}`,
     done: 'Project created',
     nextSteps: 'Next steps',
   },

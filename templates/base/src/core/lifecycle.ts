@@ -1,9 +1,10 @@
+import type { Env } from '../config/env.js';
 // {{cliId}}:lifecycle-imports
 
 /** Something the app connects to, like a database. */
 export interface Resource {
   name: string;
-  start?: () => Promise<void>;
+  start?: (env: Env) => Promise<void>;
   stop?: () => Promise<void>;
   /** Resolves to true when the resource is healthy. Used by `GET /health`. */
   check?: () => Promise<boolean>;
@@ -14,9 +15,9 @@ export const resources: Resource[] = [
 ];
 
 /** Starts every resource in order. */
-export async function startResources(): Promise<void> {
+export async function startResources(env: Env): Promise<void> {
   for (const resource of resources) {
-    await resource.start?.();
+    await resource.start?.(env);
   }
 }
 

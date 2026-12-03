@@ -1,0 +1,5 @@
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  # {{cliId}}:allow-builds

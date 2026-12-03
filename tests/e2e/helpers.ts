@@ -120,3 +120,16 @@ export function startUntil(
     });
   });
 }
+
+/**
+ * Runs the CLI in `cwd`. Fails when a final step only warned (install or a post-install
+ * script failed), because the CLI still exits with 0 in that case.
+ */
+export async function createProject(args: string[], cwd: string): Promise<ExecResult> {
+  const result = await execOk(process.execPath, [CLI, ...args, '--lang', 'en'], { cwd });
+  const output = result.stdout + result.stderr;
+  if (/could not be installed|failed\. The project is ready/.test(output)) {
+    throw new Error(`A final step failed:\n${output}`);
+  }
+  return result;
+}

@@ -8,7 +8,14 @@ const SHUTDOWN_TIMEOUT_MS = 10_000;
 const env = loadEnv();
 const logger = createLogger(env);
 
-await startResources();
+try {
+  await startResources(env);
+} catch (error) {
+  logger.fatal({ err: error }, 'Could not start the resources (database, ...)');
+  await stopResources().catch(() => undefined);
+  logger.flush();
+  process.exit(1);
+}
 
 const app = createApp({ env, logger });
 const server = app.listen(env.PORT, (error) => {

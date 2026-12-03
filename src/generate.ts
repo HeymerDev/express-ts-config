@@ -14,6 +14,8 @@ export interface GeneratedProject {
   files: Map<string, string>;
   /** Variables used to create `.env` after writing. */
   env: EnvVar[];
+  /** `package.json` scripts to run after installing dependencies, in order. */
+  afterInstall: string[];
 }
 
 export function templateVars(answers: Answers): Record<string, string> {
@@ -54,5 +56,9 @@ export async function generateProject(
 
   plan.addFile(META_FILE, stringifyMeta(projectMeta(answers, options.cliVersion)));
 
-  return { files: materializePlan(plan), env: plan.env() };
+  return {
+    files: materializePlan(plan),
+    env: plan.env(),
+    afterInstall: pieces.flatMap((piece) => piece.afterInstall?.(ctx) ?? []),
+  };
 }

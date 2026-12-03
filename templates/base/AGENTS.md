@@ -22,6 +22,7 @@ src/
 ├─ app.ts             # createApp(): middlewares, modules, error handling
 ├─ config/env.ts      # Environment variables, validated with Zod at startup
 ├─ core/              # Shared infrastructure (errors, validation, logging, security, lifecycle)
+├─ test/app.ts        # createTestApp() and testEnv for tests
 └─ modules/
    ├─ index.ts        # Registry of modules: [path, router]
    └─ <module>/       # One folder per feature

@@ -47,8 +47,21 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+    # Only Linux runners have Docker for the databases (service containers do not run on
+    # Windows). Without these URLs the ORM E2E tests are skipped.
+    env:
+      E2E_POSTGRES_URL: ${{ matrix.os == 'ubuntu-latest' && 'postgresql://postgres:postgres@localhost:5432/postgres' || '' }}
+      E2E_MONGO_URL: ${{ matrix.os == 'ubuntu-latest' && 'mongodb://localhost:27017/e2e' || '' }}
     steps:
       - uses: actions/checkout@v5
+
+      - name: Start the databases
+        if: runner.os == 'Linux'
+        run: |
+          docker run -d --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=postgres \
+            --health-cmd 'pg_isready -U postgres' --health-interval 2s postgres:17-alpine
+          docker run -d --name mongo -p 27017:27017 \
+            --health-cmd 'mongosh --quiet --eval "db.runCommand({ ping: 1 })"' --health-interval 2s mongo:8
 
       - uses: pnpm/action-setup@v4
 
@@ -58,4 +71,13 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      - name: Wait for the databases
+        if: runner.os == 'Linux'
+        timeout-minutes: 2
+        run: |
+          for name in postgres mongo; do
+            until [ "$(docker inspect -f '{{.State.Health.Status}}' "$name")" = healthy ]; do sleep 2; done
+          done
+
       - run: pnpm test:e2e

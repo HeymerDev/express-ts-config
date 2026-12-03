@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CLI, execOk } from './helpers.js';
+import { CLI, createProject, execOk } from './helpers.js';
 
 /**
  * Task 5.4: the base project passes `lint` with each linter. ESLint + Prettier is covered
@@ -18,10 +18,8 @@ describe('create: Biome', () => {
     root = await mkdtemp(path.join(os.tmpdir(), 'e2e-biome-'));
     project = path.join(root, 'biome-api');
 
-    await execOk(
-      process.execPath,
+    await createProject(
       [
-        CLI,
         'biome-api',
         '--yes',
         '--linter',
@@ -33,7 +31,7 @@ describe('create: Biome', () => {
         '--package-manager',
         'pnpm',
       ],
-      { cwd: root },
+      root,
     );
   });
 

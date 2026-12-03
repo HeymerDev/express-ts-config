@@ -31,6 +31,7 @@ describe('generateProject (base)', async () => {
       'CLAUDE.md',
       'eslint.config.js',
       'package.json',
+      'pnpm-workspace.yaml',
       'src/app.ts',
       'src/config/env.ts',
       'src/core/error-handler.ts',
@@ -43,6 +44,7 @@ describe('generateProject (base)', async () => {
       'src/modules/health/health.test.ts',
       'src/modules/index.ts',
       'src/server.ts',
+      'src/test/app.ts',
       'tsconfig.build.json',
       'tsconfig.json',
       'vitest.config.ts',
@@ -102,6 +104,9 @@ describe('generateProject (base)', async () => {
     expect(file('src/app.ts')).toContain('// express-ts-config:app-routes');
     expect(file('src/config/env.ts')).toContain('// express-ts-config:env-schema');
     expect(file('src/core/lifecycle.ts')).toContain('// express-ts-config:lifecycle-resources');
+    expect(file('src/test/app.ts')).toContain('  // express-ts-config:test-env');
+    expect(file('.gitignore')).toContain('# express-ts-config:gitignore');
+    expect(file('eslint.config.js')).toContain('      // express-ts-config:eslint-ignores');
     expect(file('AGENTS.md')).toContain('<!-- express-ts-config:agents-sections -->');
   });
 

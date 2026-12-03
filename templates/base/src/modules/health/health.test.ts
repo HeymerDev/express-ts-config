@@ -1,18 +1,20 @@
 import request from 'supertest';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp } from '../../app.js';
-import { parseEnv } from '../../config/env.js';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { resources } from '../../core/lifecycle.js';
-import { createLogger } from '../../core/logger.js';
+import { createTestApp } from '../../test/app.js';
 
-const env = parseEnv({ NODE_ENV: 'test', LOG_LEVEL: 'silent', CORS_ORIGIN: '*' });
-const app = createApp({ env, logger: createLogger(env) });
+const app = createTestApp();
 
 describe('GET /health', () => {
-  const initialResources = [...resources];
+  const registered = [...resources];
+
+  // These tests use their own resources, so they do not need a real database.
+  beforeEach(() => {
+    resources.splice(0, resources.length);
+  });
 
   afterEach(() => {
-    resources.splice(0, resources.length, ...initialResources);
+    resources.splice(0, resources.length, ...registered);
   });
 
   it('reports the service as healthy', async () => {

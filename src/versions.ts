@@ -35,6 +35,29 @@ export const VERSIONS = {
 
   // Linter: Biome
   '@biomejs/biome': '^2.6.9',
+
+  // ORM: Prisma. Kept on 7.x: npm's "latest" tag points to an 8.0 release candidate.
+  '@prisma/adapter-pg': '^7.10.1',
+  '@prisma/client': '^7.10.1',
+  prisma: '^7.10.1',
+
+  // ORM: Drizzle
+  'drizzle-kit': '^0.31.11',
+  'drizzle-orm': '^0.45.4',
+
+  // ORM: Sequelize 6, because sequelize-typescript does not support Sequelize 7 (D4)
+  'pg-hstore': '^2.3.4',
+  'reflect-metadata': '^0.2.2',
+  sequelize: '^6.37.8',
+  'sequelize-typescript': '^2.1.6',
+  umzug: '^3.8.3',
+
+  // ORM: Mongoose
+  mongoose: '^9.13.2',
+
+  // PostgreSQL driver (Prisma adapter, Drizzle and Sequelize)
+  '@types/pg': '^8.23.1',
+  pg: '^8.23.1',
 } as const satisfies Record<string, string>;
 
 export type PackageName = keyof typeof VERSIONS;

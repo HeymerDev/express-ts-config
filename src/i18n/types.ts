@@ -51,6 +51,8 @@ export interface Messages {
     gitFailed: string;
     installing: (command: string) => string;
     installFailed: (command: string) => string;
+    running: (command: string) => string;
+    scriptFailed: (command: string) => string;
     done: string;
     nextSteps: string;
   };

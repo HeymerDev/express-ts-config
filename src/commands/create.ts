@@ -132,6 +132,7 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
     ...(installed
       ? []
       : [installCommand(pm), ...project.afterInstall.map((script) => runCommand(pm, script))]),
+    ...project.nextSteps,
     runCommand(pm, 'dev'),
   ];
   ui.note(steps.join('\n'), m.create.nextSteps);

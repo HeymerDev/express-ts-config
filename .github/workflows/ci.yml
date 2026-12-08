@@ -47,11 +47,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-    # Only Linux runners have Docker for the databases (service containers do not run on
-    # Windows). Without these URLs the ORM E2E tests are skipped.
+    # Only Linux runners can run Linux containers, so the tests that need Docker (the
+    # databases and the generated image) are skipped on Windows when these are empty.
     env:
       E2E_POSTGRES_URL: ${{ matrix.os == 'ubuntu-latest' && 'postgresql://postgres:postgres@localhost:5432/postgres' || '' }}
       E2E_MONGO_URL: ${{ matrix.os == 'ubuntu-latest' && 'mongodb://localhost:27017/e2e' || '' }}
+      E2E_DOCKER: ${{ matrix.os == 'ubuntu-latest' && '1' || '' }}
     steps:
       - uses: actions/checkout@v5
 

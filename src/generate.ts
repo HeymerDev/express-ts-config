@@ -16,6 +16,8 @@ export interface GeneratedProject {
   env: EnvVar[];
   /** `package.json` scripts to run after installing dependencies, in order. */
   afterInstall: string[];
+  /** Extra commands for the next steps, shown before starting the dev server. */
+  nextSteps: string[];
 }
 
 export function templateVars(answers: Answers): Record<string, string> {
@@ -60,5 +62,6 @@ export async function generateProject(
     files: materializePlan(plan),
     env: plan.env(),
     afterInstall: pieces.flatMap((piece) => piece.afterInstall?.(ctx) ?? []),
+    nextSteps: pieces.flatMap((piece) => piece.nextSteps?.(ctx) ?? []),
   };
 }

@@ -179,6 +179,7 @@ interface Piece {
   anchors?(ctx: Ctx): AnchorInsert[];          // código a insertar en puntos de anclaje
   edits?(ctx: Ctx): FileEdit[];                // cambios en archivos sin anclaje (p. ej. tsconfig.json)
   afterInstall?(ctx: Ctx): string[];           // scripts a ejecutar tras instalar (§5.7)
+  nextSteps?(ctx: Ctx): string[];              // comandos extra en los siguientes pasos
   agentsDoc?(ctx: Ctx): string;                // sección para AGENTS.md (R13)
 }
 ```
@@ -220,6 +221,9 @@ Marcadores previstos:
 | `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-resources` | piezas ORM: cada una registra un `Resource` con `start`, `stop` y `check` |
 | `pnpm-workspace.yaml` | `allow-builds` | piezas con dependencias que ejecutan scripts al instalar |
 | `.gitignore` | `gitignore` | Prisma (cliente generado) |
+| `Dockerfile` | `docker-build` | Prisma (`db:generate` antes de compilar) |
+| `.dockerignore` | `dockerignore` | Prisma (cliente generado) |
+| `.github/workflows/ci.yml` | `ci-steps` | Prisma (`db:generate` tras instalar) |
 | `eslint.config.js` | `eslint-ignores` | Prisma (cliente generado) |
 | `prisma/schema.prisma` | `models` | `generate module` |
 | `src/db/schema.ts` (Drizzle) | `tables` | `generate module` |
@@ -238,7 +242,8 @@ El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src
 
 - `templates/base/package.json` tiene lo mínimo y cada pieza agrega su parte con un *patch*.
 - Las dependencias se ordenan alfabéticamente al final.
-- Con pnpm, el proyecto incluye `pnpm-workspace.yaml` con `allowBuilds`: pnpm 11 falla la instalación si una dependencia con scripts de instalación no está aprobada. Ese archivo aprueba `esbuild` (lo usa `tsx`) y cada pieza agrega las suyas con el anclaje `allow-builds` (Prisma: `prisma` y `@prisma/engines`).
+- Con pnpm, el proyecto incluye `pnpm-workspace.yaml` con `allowBuilds`: pnpm 11 falla la instalación si una dependencia con scripts de instalación no está aprobada. Ese archivo aprueba `esbuild` (lo usa `tsx`) y cada pieza agrega las suyas con el anclaje `allow-builds` (Prisma: `prisma` y `@prisma/engines`, Lefthook: `lefthook`).
+- Con Yarn, el proyecto incluye `.yarnrc.yml` con `nodeLinker: node-modules`: con Plug'n'Play no hay `node_modules` que copiar a la imagen de Docker y algunas herramientas no funcionan.
 - Las versiones de todas las dependencias del proyecto generado viven en **un solo archivo**, `src/versions.ts`. El CI prueba exactamente esas versiones (NF4); actualizarlas es cambiar ese archivo.
 
 ### 5.6 Escritura segura y rollback (R16.1)
@@ -369,9 +374,9 @@ Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json
 |---|---|
 | ESLint + Prettier | `eslint.config.js` (flat config, `typescript-eslint`), `.prettierrc`, scripts `lint` y `format`. |
 | Biome | `biome.json`, scripts `lint` y `format`. |
-| Docker | `Dockerfile` multi-stage (deps → build → runtime con `node:<lts>-slim`, usuario `node`), `.dockerignore`, y `docker-compose.yml` con la BD si hay ORM (Postgres o MongoDB, con volumen y healthcheck). |
-| CI | `.github/workflows/ci.yml`: Node 22 y 24, caché del gestor de paquetes, `install → typecheck → lint → test → build`. Con ORM, un servicio de BD para los tests. |
-| Git hooks | `lefthook.yml` con `pre-commit` que ejecuta el linter sobre los archivos en stage. Lefthook es una sola dependencia, funciona en Windows y no necesita `lint-staged`. |
+| Docker | `Dockerfile` multi-stage generado según el gestor de paquetes: `deps` (todas las dependencias) → `build` (compila; Prisma genera antes su cliente) y `prod-deps` (solo producción) → imagen final `node:26-slim` (la LTS más nueva) con `dist/` y las dependencias de producción, usuario `node`, `HEALTHCHECK` contra `/health` y `CMD ["node", "dist/server.js"]` (node recibe SIGTERM directamente, así funciona el apagado ordenado). pnpm, Yarn y Bun se instalan en la imagen (Node.js ya no trae Corepack). `.dockerignore` deja fuera `node_modules`, `dist`, `.git` y los `.env`. Con ORM, `docker-compose.yml` con la BD (`postgres:18-alpine` o `mongo:8`, volumen y healthcheck), con las mismas credenciales y nombre de base que `.env.example`; `docker compose up -d` aparece en los siguientes pasos. |
+| CI | `.github/workflows/ci.yml`: Node 22, 24 y 26 (todas las LTS), caché del gestor de paquetes, `install → typecheck → lint → test → build` con el gestor elegido. Con ORM, un servicio de BD llamado `test`, el mismo que usa `testEnv`, para los tests de integración. Prisma inserta `db:generate` tras la instalación con el anclaje `ci-steps`. |
+| Git hooks | `lefthook.yml` con `pre-commit` que **revisa** (no corrige) los archivos en stage con el linter elegido: corregir y volver a agregar los archivos metería en el commit partes que se dejaron fuera a propósito. Lefthook es una sola dependencia, funciona en Windows y no necesita `lint-staged`. Los hooks los instala el script de instalación de Lefthook (con pnpm, aprobado en `allowBuilds`); en CI y en Docker no hace nada. |
 | OpenAPI | `@asteasolutions/zod-to-openapi` + `swagger-ui-express` en `/docs`, activo si `NODE_ENV !== 'production'` o si `OPENAPI_ENABLED=true` (R10.2). Las rutas se registran desde sus schemas Zod. |
 
 ### 6.6 AGENTS.md y CLAUDE.md (R13)

@@ -28,6 +28,8 @@ export interface Piece {
   edits?(ctx: Ctx): FileEdit[];
   /** `package.json` scripts to run after installing dependencies (design §5.7). */
   afterInstall?(ctx: Ctx): string[];
+  /** Commands for the "next steps" message, shown before starting the dev server (R1.6). */
+  nextSteps?(ctx: Ctx): string[];
   /** Section appended to the generated AGENTS.md (R13). */
   agentsDoc?(ctx: Ctx): string;
 }

@@ -29,6 +29,26 @@ export const prismaPiece: Piece = {
     ...(ctx.answers.linter === 'eslint-prettier'
       ? [{ file: 'eslint.config.js', anchor: 'eslint-ignores', content: "'src/generated/'," }]
       : []),
+    // The image and CI generate the client before compiling, like a fresh clone must.
+    ...(ctx.answers.docker
+      ? [
+          {
+            file: 'Dockerfile',
+            anchor: 'docker-build',
+            content: `RUN ${ctx.vars.run} db:generate`,
+          },
+          { file: '.dockerignore', anchor: 'dockerignore', content: 'src/generated' },
+        ]
+      : []),
+    ...(ctx.answers.ci
+      ? [
+          {
+            file: '.github/workflows/ci.yml',
+            anchor: 'ci-steps',
+            content: `- run: ${ctx.vars.run} db:generate`,
+          },
+        ]
+      : []),
   ],
   afterInstall: () => ['db:generate'],
   agentsDoc: ({ vars }) =>

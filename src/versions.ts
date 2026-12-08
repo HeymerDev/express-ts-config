@@ -58,6 +58,9 @@ export const VERSIONS = {
   // PostgreSQL driver (Prisma adapter, Drizzle and Sequelize)
   '@types/pg': '^8.23.1',
   pg: '^8.23.1',
+
+  // Git hooks
+  lefthook: '^2.2.4',
 } as const satisfies Record<string, string>;
 
 export type PackageName = keyof typeof VERSIONS;
@@ -66,3 +69,19 @@ export type PackageName = keyof typeof VERSIONS;
 export function deps(...names: PackageName[]): Record<string, string> {
   return Object.fromEntries(names.map((name) => [name, VERSIONS[name]]));
 }
+
+/**
+ * Versions of tools that are not dependencies: the Node.js and database images used by
+ * Docker and CI, and the package managers installed there.
+ */
+export const TOOLS = {
+  /** Node.js major versions tested in CI: every supported LTS. */
+  ciNode: [22, 24, 26],
+  /** Node.js major version of the Docker image: the newest LTS. */
+  dockerNode: '26',
+  postgresImage: 'postgres:18-alpine',
+  mongoImage: 'mongo:8',
+  pnpm: '11',
+  yarn: '4',
+  bun: '1',
+} as const;

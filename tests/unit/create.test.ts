@@ -141,7 +141,7 @@ describe('create', () => {
     expect(await cli.exec(['my-api', '--yes', '--no-git', '--orm', 'prisma'])).toBe(EXIT_OK);
 
     expect(cli.stderr()).toContain('"npm run db:generate" failed');
-    expect(cli.stdout()).toContain('cd my-api\n  npm run dev');
+    expect(cli.stdout()).toContain('cd my-api\n  docker compose up -d\n  npm run dev');
   });
 
   it('lists the post-install scripts in the next steps when not installing', async () => {
@@ -150,7 +150,7 @@ describe('create', () => {
     await cli.exec(['my-api', ...quiet, '--orm', 'prisma']);
 
     expect(cli.stdout()).toContain(
-      'cd my-api\n  npm install\n  npm run db:generate\n  npm run dev',
+      'cd my-api\n  npm install\n  npm run db:generate\n  docker compose up -d\n  npm run dev',
     );
   });
 
@@ -162,7 +162,9 @@ describe('create', () => {
     await cli.exec(['my-api', '--yes', '--no-git', '--orm', 'prisma']);
 
     expect(cli.stdout()).not.toContain('db:generate...');
-    expect(cli.stdout()).toContain('npm install\n  npm run db:generate\n  npm run dev');
+    expect(cli.stdout()).toContain(
+      'npm install\n  npm run db:generate\n  docker compose up -d\n  npm run dev',
+    );
   });
 
   it('fails listing the flags to pass when answers are missing (R3.5)', async () => {

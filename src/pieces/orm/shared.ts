@@ -1,6 +1,22 @@
+import type { Orm } from '../../config/schema.js';
 import type { AnchorInsert } from '../../engine/anchors.js';
 import type { EnvVar } from '../../engine/plan.js';
 import type { Ctx } from '../types.js';
+
+export type Database = 'postgres' | 'mongodb';
+
+/** Database used by each ORM in the MVP (R7.2). */
+export function databaseOf(orm: Orm): Database | undefined {
+  if (orm === 'none') return undefined;
+  return orm === 'mongoose' ? 'mongodb' : 'postgres';
+}
+
+/** Local PostgreSQL user and password, shared by .env.example, docker-compose and CI. */
+export const POSTGRES_USER = 'postgres';
+export const POSTGRES_PASSWORD = 'postgres';
+
+/** Database name used by the tests' environment and by the CI database service. */
+export const TEST_DATABASE = 'test';
 
 /** Database name for local URLs: the project name without scope, as a safe identifier. */
 export function databaseName(projectName: string): string {
@@ -15,17 +31,21 @@ export interface DatabaseUrls {
   test: string;
 }
 
+function postgresUrl(database: string): string {
+  return `postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${database}`;
+}
+
 export function postgresUrls(ctx: Ctx): DatabaseUrls {
   return {
-    local: `postgresql://postgres:postgres@localhost:5432/${databaseName(ctx.answers.projectName)}`,
-    test: 'postgresql://postgres:postgres@localhost:5432/test',
+    local: postgresUrl(databaseName(ctx.answers.projectName)),
+    test: postgresUrl(TEST_DATABASE),
   };
 }
 
 export function mongoUrls(ctx: Ctx): DatabaseUrls {
   return {
     local: `mongodb://localhost:27017/${databaseName(ctx.answers.projectName)}`,
-    test: 'mongodb://localhost:27017/test',
+    test: `mongodb://localhost:27017/${TEST_DATABASE}`,
   };
 }
 

@@ -65,7 +65,79 @@ export function insertAtAnchor(
 
   if (containsBlock(lines, block)) return content;
 
+  if (block.every((line) => IMPORT_LINE.test(line))) {
+    return insertImports(lines, index, block).join(eol);
+  }
   return [...lines.slice(0, index), ...block, ...lines.slice(index)].join(eol);
+}
+
+/** A single-line `import ... from '...';` statement. */
+const IMPORT_LINE = /^\s*import\s.+\sfrom\s+(['"])(.+)\1;?\s*$/;
+
+/**
+ * Inserts import lines into the block of imports right above the marker, each at its
+ * sorted place, so tools that sort imports (Biome) accept the result. Existing lines
+ * are never moved.
+ */
+function insertImports(lines: readonly string[], markerIndex: number, imports: string[]): string[] {
+  const result = [...lines];
+  let end = markerIndex;
+  for (const line of imports) {
+    let start = end;
+    while (start > 0 && IMPORT_LINE.test(result[start - 1] as string)) start--;
+
+    let at = end;
+    for (let i = start; i < end; i++) {
+      if (compareImportSources(sourceOf(line), sourceOf(result[i] as string)) < 0) {
+        at = i;
+        break;
+      }
+    }
+    result.splice(at, 0, line);
+    end++;
+  }
+  return result;
+}
+
+function sourceOf(importLine: string): string {
+  return IMPORT_LINE.exec(importLine)?.[2] ?? '';
+}
+
+const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+/** Rank of a module specifier: protocols (`node:`), packages, then relative paths. */
+function importRank(source: string): number {
+  if (/^[a-z]+:/.test(source)) return 0;
+  if (!source.startsWith('.') && !source.startsWith('/')) return 1;
+  return 2;
+}
+
+/**
+ * Orders module specifiers like Biome's import sorting: protocols, packages, then
+ * relative paths from the farthest (`../../`) to the nearest (`./`), each compared by
+ * path segment, ignoring case and the extension, with numbers in natural order.
+ */
+export function compareImportSources(a: string, b: string): number {
+  const rank = importRank(a) - importRank(b);
+  if (rank !== 0) return rank;
+
+  const ups = (source: string) => source.match(/^(?:\.\.\/)*/)?.[0].length ?? 0;
+  const distance = ups(b) - ups(a);
+  if (distance !== 0) return distance;
+
+  const segments = (source: string) =>
+    source
+      .replace(/^(?:\.\.?\/)+/, '')
+      .replace(/\.[cm]?[jt]sx?$/, '')
+      .split('/');
+  const left = segments(a);
+  const right = segments(b);
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    const order = collator.compare(left[i] as string, right[i] as string);
+    if (order !== 0) return order;
+  }
+  // `./a/b.js` goes before `./a.js`.
+  return right.length - left.length;
 }
 
 function containsBlock(lines: readonly string[], block: readonly string[]): boolean {

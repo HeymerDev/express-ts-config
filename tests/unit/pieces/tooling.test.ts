@@ -196,3 +196,63 @@ describe('yarn piece', () => {
     expect(file('.yarnrc.yml')).toContain('nodeLinker: node-modules');
   });
 });
+
+describe('OpenAPI piece (R10, task 8.1)', () => {
+  it('is not generated without --openapi', async () => {
+    const { project, file, pkg } = await generate({ openapi: false });
+
+    expect(project.files.has('src/docs/openapi.ts')).toBe(false);
+    expect(project.files.has('src/modules/health/health.docs.ts')).toBe(false);
+    expect(file('src/app.ts')).not.toContain('docs');
+    expect(file('src/config/env.ts')).not.toContain('OPENAPI_ENABLED');
+    expect(pkg.dependencies['swagger-ui-express']).toBeUndefined();
+  });
+
+  it('documents /health from its Zod schema (R10.1)', async () => {
+    const { file, pkg } = await generate({ openapi: true });
+
+    expect(pkg.dependencies['@asteasolutions/zod-to-openapi']).toBeDefined();
+    expect(pkg.dependencies['swagger-ui-express']).toBeDefined();
+    expect(pkg.devDependencies['@types/swagger-ui-express']).toBeDefined();
+    expect(file('src/modules/health/health.docs.ts')).toContain(
+      "import { HealthResponseSchema } from './health.schemas.js';",
+    );
+    expect(file('src/docs/openapi.ts')).toContain("title: 'my-api'");
+    expect(file('src/docs/openapi.ts')).toContain('// express-ts-config:openapi-modules');
+    expect(file('src/docs/docs.test.ts')).toContain("'/health'");
+  });
+
+  it('serves /docs outside production or with OPENAPI_ENABLED (R10.2)', async () => {
+    const { file } = await generate({ openapi: true });
+    const app = file('src/app.ts');
+
+    expect(app).toContain("import { docsRouter } from './docs/docs.router.js';");
+    expect(app).toContain(
+      "  if (env.NODE_ENV !== 'production' || env.OPENAPI_ENABLED) {\n    app.use('/docs', docsRouter());\n  }\n  // express-ts-config:app-routes",
+    );
+    // The docs go before the 404 handler, so they are reachable.
+    expect(app.indexOf("app.use('/docs'")).toBeLessThan(app.indexOf('notFoundHandler)'));
+    expect(file('src/config/env.ts')).toContain('OPENAPI_ENABLED: z.stringbool().default(false),');
+    expect(file('.env.example')).toContain('OPENAPI_ENABLED=false');
+  });
+
+  it('documents the convention in AGENTS.md', async () => {
+    const { file } = await generate({ openapi: true });
+
+    expect(file('AGENTS.md')).toContain('## API docs (OpenAPI)');
+  });
+});
+
+describe('OpenAPI piece: Scarf analytics', () => {
+  it('blocks the Scarf install script with pnpm, without failing the install', async () => {
+    const { file } = await generate({ openapi: true });
+
+    expect(file('pnpm-workspace.yaml')).toContain("  '@scarf/scarf': false\n");
+  });
+
+  it('turns Scarf off in package.json for the other package managers', async () => {
+    const { pkg } = await generate({ openapi: true, packageManager: 'npm' });
+
+    expect(pkg.scarfSettings).toEqual({ enabled: false });
+  });
+});

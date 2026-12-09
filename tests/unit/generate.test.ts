@@ -41,6 +41,7 @@ describe('generateProject (base)', async () => {
       'src/core/security.ts',
       'src/core/validate.ts',
       'src/modules/health/health.routes.ts',
+      'src/modules/health/health.schemas.ts',
       'src/modules/health/health.test.ts',
       'src/modules/index.ts',
       'src/server.ts',
@@ -139,6 +140,7 @@ describe('generateProject (base)', async () => {
     const modules = [...project.files.keys()].filter((name) => name.startsWith('src/modules/'));
     expect(modules).toEqual([
       'src/modules/health/health.routes.ts',
+      'src/modules/health/health.schemas.ts',
       'src/modules/health/health.test.ts',
       'src/modules/index.ts',
     ]);

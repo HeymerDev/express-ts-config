@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { AnchorError, applyAnchors, insertAtAnchor } from '../../../src/engine/anchors.js';
+import {
+  AnchorError,
+  applyAnchors,
+  compareImportSources,
+  insertAtAnchor,
+} from '../../../src/engine/anchors.js';
 import { Plan } from '../../../src/engine/plan.js';
 
 const modules = [
@@ -115,5 +120,60 @@ describe('applyAnchors', () => {
     expect(() =>
       applyAnchors(new Plan(), [{ file: 'src/app.ts', anchor: 'app-routes', content: 'x' }]),
     ).toThrow(AnchorError);
+  });
+});
+
+describe('import anchors', () => {
+  it('sorts module specifiers like Biome', () => {
+    // The order Biome 2.6 produces for these specifiers.
+    const biomeOrder = [
+      'node:fs',
+      '@scope/x',
+      'express',
+      'zod',
+      '../../q.js',
+      '../a.js',
+      './a/b.js',
+      './a.js',
+      './a-b.js',
+      './a9.js',
+      './a10.js',
+      './B.js',
+      './c.js',
+      './z.js',
+    ];
+    const shuffled = [...biomeOrder].reverse();
+
+    expect(shuffled.sort(compareImportSources)).toEqual(biomeOrder);
+  });
+
+  it('puts an import at its sorted place in the block above the marker', () => {
+    const content = [
+      "import express from 'express';",
+      "import { a } from './core/a.js';",
+      "import { m } from './modules/index.js';",
+      '// express-ts-config:app-imports',
+      '',
+      'export const app = express();',
+    ].join('\n');
+
+    const result = insertAtAnchor(
+      content,
+      'app-imports',
+      "import { d } from './docs/docs.js';\nimport { z } from './zeta.js';",
+    );
+
+    expect(result.split('\n').slice(0, 6)).toEqual([
+      "import express from 'express';",
+      "import { a } from './core/a.js';",
+      "import { d } from './docs/docs.js';",
+      "import { m } from './modules/index.js';",
+      "import { z } from './zeta.js';",
+      '// express-ts-config:app-imports',
+    ]);
+    // Inserting again changes nothing.
+    expect(insertAtAnchor(result, 'app-imports', "import { d } from './docs/docs.js';")).toBe(
+      result,
+    );
   });
 });

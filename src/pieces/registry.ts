@@ -4,6 +4,7 @@ import { dockerPiece } from './docker.js';
 import { gitHooksPiece } from './git-hooks.js';
 import { biomePiece } from './linter/biome.js';
 import { eslintPrettierPiece } from './linter/eslint-prettier.js';
+import { openapiPiece } from './openapi.js';
 import { drizzlePiece } from './orm/drizzle.js';
 import { mongoosePiece } from './orm/mongoose.js';
 import { prismaPiece } from './orm/prisma.js';
@@ -24,6 +25,7 @@ export const PIECES: readonly Piece[] = [
   dockerPiece,
   ciPiece,
   gitHooksPiece,
+  openapiPiece,
   prismaPiece,
   drizzlePiece,
   sequelizePiece,

@@ -12,15 +12,18 @@ export const pnpmPiece: Piece = {
   files: pieceFiles('pnpm'),
 };
 
-/** Allows `packages` to run install scripts with pnpm. Other package managers need nothing. */
-export function allowBuilds(ctx: Ctx, packages: readonly string[]): AnchorInsert[] {
+/**
+ * Allows `packages` to run install scripts with pnpm, or with `allow: false` blocks them
+ * without failing the install. Other package managers need nothing.
+ */
+export function allowBuilds(ctx: Ctx, packages: readonly string[], allow = true): AnchorInsert[] {
   if (ctx.answers.packageManager !== 'pnpm') return [];
   return [
     {
       file: 'pnpm-workspace.yaml',
       anchor: 'allow-builds',
       content: packages
-        .map((name) => `${/^[\w-]+$/.test(name) ? name : `'${name}'`}: true`)
+        .map((name) => `${/^[\w-]+$/.test(name) ? name : `'${name}'`}: ${allow}`)
         .join('\n'),
     },
   ];

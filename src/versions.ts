@@ -59,6 +59,11 @@ export const VERSIONS = {
   '@types/pg': '^8.23.1',
   pg: '^8.23.1',
 
+  // OpenAPI
+  '@asteasolutions/zod-to-openapi': '^9.1.0',
+  '@types/swagger-ui-express': '^4.1.8',
+  'swagger-ui-express': '^5.0.1',
+
   // Git hooks
   lefthook: '^2.2.4',
 } as const satisfies Record<string, string>;

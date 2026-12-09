@@ -209,14 +209,16 @@ Reglas:
 - Los marcadores **nunca** se borran, así `generate module` y `add` siguen funcionando más adelante.
 - Si un marcador no está (porque el usuario lo borró), el comando se detiene e indica qué línea agregar a mano. Nunca adivina.
 - La inserción es idempotente: si la línea ya existe, no se duplica.
+- Los `import` se insertan en su lugar ordenado dentro del bloque de imports que hay sobre el marcador, con el mismo orden que Biome (protocolos como `node:`, paquetes, y rutas relativas de la más lejana a la más cercana; por segmento, sin distinguir mayúsculas y con números en orden natural). Biome ordena los imports aunque haya líneas en blanco o comentarios entre ellos, así que insertar justo antes del marcador rompería `lint`. Las líneas existentes nunca se mueven.
 
 Marcadores previstos:
 
 | Archivo | Marcador | Quién lo usa |
 |---|---|---|
 | `src/modules/index.ts` | `module-imports`, `module-routes` | `generate module` |
-| `src/app.ts` | `app-imports`, `app-middlewares`, `app-routes` | openapi |
-| `src/config/env.ts` | `env-schema` | piezas ORM |
+| `src/app.ts` | `app-imports`, `app-middlewares`, `app-routes` | OpenAPI (`/docs`) |
+| `src/docs/openapi.ts` | `openapi-imports`, `openapi-modules` | `generate module` con OpenAPI: registra `<module>.docs.ts` |
+| `src/config/env.ts` | `env-schema` | piezas ORM (`DATABASE_URL`), OpenAPI (`OPENAPI_ENABLED`) |
 | `src/test/app.ts` | `test-env` | piezas ORM: valor de prueba de `DATABASE_URL` |
 | `src/core/lifecycle.ts` | `lifecycle-imports`, `lifecycle-resources` | piezas ORM: cada una registra un `Resource` con `start`, `stop` y `check` |
 | `pnpm-workspace.yaml` | `allow-builds` | piezas con dependencias que ejecutan scripts al instalar |
@@ -242,7 +244,7 @@ El prefijo de los marcadores es `express-ts-config:` (constante `CLI_ID` en `src
 
 - `templates/base/package.json` tiene lo mínimo y cada pieza agrega su parte con un *patch*.
 - Las dependencias se ordenan alfabéticamente al final.
-- Con pnpm, el proyecto incluye `pnpm-workspace.yaml` con `allowBuilds`: pnpm 11 falla la instalación si una dependencia con scripts de instalación no está aprobada. Ese archivo aprueba `esbuild` (lo usa `tsx`) y cada pieza agrega las suyas con el anclaje `allow-builds` (Prisma: `prisma` y `@prisma/engines`, Lefthook: `lefthook`).
+- Con pnpm, el proyecto incluye `pnpm-workspace.yaml` con `allowBuilds`: pnpm 11 falla la instalación si una dependencia con scripts de instalación no está aprobada. Ese archivo aprueba `esbuild` (lo usa `tsx`) y cada pieza agrega las suyas con el anclaje `allow-builds` (Prisma: `prisma` y `@prisma/engines`, Lefthook: `lefthook`). También puede bloquear una dependencia con `false`, sin que falle la instalación: OpenAPI bloquea `@scarf/scarf`.
 - Con Yarn, el proyecto incluye `.yarnrc.yml` con `nodeLinker: node-modules`: con Plug'n'Play no hay `node_modules` que copiar a la imagen de Docker y algunas herramientas no funcionan.
 - Las versiones de todas las dependencias del proyecto generado viven en **un solo archivo**, `src/versions.ts`. El CI prueba exactamente esas versiones (NF4); actualizarlas es cambiar ese archivo.
 
@@ -377,7 +379,7 @@ Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json
 | Docker | `Dockerfile` multi-stage generado según el gestor de paquetes: `deps` (todas las dependencias) → `build` (compila; Prisma genera antes su cliente) y `prod-deps` (solo producción) → imagen final `node:26-slim` (la LTS más nueva) con `dist/` y las dependencias de producción, usuario `node`, `HEALTHCHECK` contra `/health` y `CMD ["node", "dist/server.js"]` (node recibe SIGTERM directamente, así funciona el apagado ordenado). pnpm, Yarn y Bun se instalan en la imagen (Node.js ya no trae Corepack). `.dockerignore` deja fuera `node_modules`, `dist`, `.git` y los `.env`. Con ORM, `docker-compose.yml` con la BD (`postgres:18-alpine` o `mongo:8`, volumen y healthcheck), con las mismas credenciales y nombre de base que `.env.example`; `docker compose up -d` aparece en los siguientes pasos. |
 | CI | `.github/workflows/ci.yml`: Node 22, 24 y 26 (todas las LTS), caché del gestor de paquetes, `install → typecheck → lint → test → build` con el gestor elegido. Con ORM, un servicio de BD llamado `test`, el mismo que usa `testEnv`, para los tests de integración. Prisma inserta `db:generate` tras la instalación con el anclaje `ci-steps`. |
 | Git hooks | `lefthook.yml` con `pre-commit` que **revisa** (no corrige) los archivos en stage con el linter elegido: corregir y volver a agregar los archivos metería en el commit partes que se dejaron fuera a propósito. Lefthook es una sola dependencia, funciona en Windows y no necesita `lint-staged`. Los hooks los instala el script de instalación de Lefthook (con pnpm, aprobado en `allowBuilds`); en CI y en Docker no hace nada. |
-| OpenAPI | `@asteasolutions/zod-to-openapi` + `swagger-ui-express` en `/docs`, activo si `NODE_ENV !== 'production'` o si `OPENAPI_ENABLED=true` (R10.2). Las rutas se registran desde sus schemas Zod. |
+| OpenAPI | `@asteasolutions/zod-to-openapi` (documento OpenAPI 3.1) + `swagger-ui-express`: Swagger UI en `/docs` y el documento en `/docs/openapi.json`, activo si `NODE_ENV !== 'production'` o si `OPENAPI_ENABLED=true` (`z.stringbool()`, R10.2). Cada módulo documenta sus rutas en `<module>.docs.ts` con `registry.registerPath()`, reusando los schemas de `<module>.schemas.ts`; `src/docs/openapi.ts` los lista. Para eso la base tiene `health.schemas.ts` con el schema de la respuesta de `/health`. Los componentes reutilizables usan `.meta({ id })` de Zod 4, sin `extendZodWithOpenApi` (que modifica el prototipo de Zod). `swagger-ui-dist` depende de Scarf, que envía analíticas al instalar: se bloquea en `allowBuilds` (pnpm) y con `scarfSettings.enabled: false` en `package.json` (npm, Yarn y Bun). |
 
 ### 6.6 AGENTS.md y CLAUDE.md (R13)
 
@@ -482,6 +484,8 @@ La instalación fallida **no** cambia el código de salida a error, porque el pr
 Combinaciones: 5 ORMs × 2 linters × 2⁴ (docker, ci, hooks, openapi) = 160. Las 160 se cubren con snapshot (barato). Para E2E se usan 11:
 - Las 10 combinaciones ORM × linter con todas las demás piezas activadas.
 - 1 proyecto mínimo (`none`, todo desactivado).
+
+Las 10 combinaciones están en `tests/e2e/combinations.e2e.test.ts` y corren con `E2E_FULL=1`; el proyecto mínimo, en `create.e2e.test.ts`.
 
 Matriz del CI del CLI: Ubuntu, Windows y macOS × Node 22 y 24 para unitarias y snapshot; E2E completo en Ubuntu; E2E mínimo en Windows. Los E2E con base de datos usan servicios de GitHub Actions (Postgres, MongoDB) y además prueban `generate module`.
 

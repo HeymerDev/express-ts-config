@@ -13,7 +13,7 @@ import {
   EXIT_OK,
   EXIT_USAGE,
 } from '../exit-codes.js';
-import { type GeneratedProject, generateProject } from '../generate.js';
+import { CLI_SPEC_ENV, type GeneratedProject, generateProject } from '../generate.js';
 import type { Messages } from '../i18n/index.js';
 import type { Io } from '../io.js';
 import { installCommand, runCommand } from '../pm/commands.js';
@@ -152,7 +152,11 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
   intro();
   ui.step(m.create.writing(shownDir));
 
-  const project = await generateProject(answers, { cliVersion: deps.cliVersion });
+  const cliSpec = deps.env[CLI_SPEC_ENV];
+  const project = await generateProject(answers, {
+    cliVersion: deps.cliVersion,
+    ...(cliSpec ? { cliSpec } : {}),
+  });
   try {
     const written = await withInterruptSignal((signal) =>
       writeFiles(project.files, { targetDir: target.dir, overwrite: flags.force, signal }),

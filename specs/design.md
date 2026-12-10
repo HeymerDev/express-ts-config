@@ -87,7 +87,7 @@ Total de dependencias en tiempo de ejecución: **3** (`@clack/prompts`, `picocol
 ├─ templates/
 │  ├─ base/                 # Proyecto mínimo, siempre se aplica
 │  ├─ pieces/<id>/          # Archivos de cada pieza
-│  └─ module/<orm>/         # Plantillas para `generate module`
+│  └─ module/               # Plantillas para `generate module`: common/, openapi/, <orm>/
 ├─ tests/
 │  ├─ unit/
 │  ├─ snapshots/
@@ -327,7 +327,9 @@ src/modules/products/
 ├─ products.controller.ts   # req/res → servicio
 ├─ products.service.ts      # Lógica de negocio
 ├─ products.repository.ts   # Acceso a datos (único lugar con el ORM, R7.4)
+├─ products.memory-repository.ts  # El mismo repositorio en memoria, para los tests
 ├─ products.schemas.ts      # Schemas Zod de entrada/salida
+├─ products.docs.ts         # Solo con OpenAPI
 └─ products.test.ts
 ```
 
@@ -361,7 +363,7 @@ Todas las piezas ORM aportan lo mismo:
 - Un cliente en `src/db/client.ts` que exporta el recurso `database` (nombre `db`), inscrito en `lifecycle`: se conecta en `start(env)`, se cierra en `stop()` y responde el check de salud. El cliente se crea en `start`, no al importar el módulo, para que los tests y los scripts puedan importar el código sin conectarse ni leer `.env`. Los repositorios lo obtienen con `db()`, que falla con un mensaje claro si la base aún no está conectada.
 - Si la base no responde al arrancar, el servidor registra el error y sale con código 1.
 - Scripts del ORM en `package.json`.
-- Plantillas de repositorio para `generate module` en `templates/module/<orm>/`.
+- Plantillas de repositorio para `generate module` en `templates/module/<orm>/` (§8.1).
 
 | ORM | Archivos | Scripts | Notas |
 |---|---|---|---|
@@ -449,6 +451,27 @@ Pasos:
 3. Si `src/modules/<nombre>/` existe, detenerse (R11.4).
 4. Armar el plan con `templates/module/<orm>/` y las inserciones en los anclajes.
 5. Escribir con la misma lógica de rollback (§5.6).
+6. Formatear solo los archivos creados y modificados con el formateador del proyecto (`node_modules/.bin/prettier` o `biome check --write`): los nombres cambian el largo de las líneas. Si no está instalado, se muestra el comando para hacerlo después.
+7. Con Prisma, ejecutar `db:generate`: el repositorio usa el tipo del modelo nuevo. Mostrar los siguientes pasos del ORM (migración).
+
+### 8.1 Decisiones de implementación (tarea 10)
+
+- **Nombres:** el nombre es kebab-case y plural (`order-items`, máx. 50). Se derivan `orderItems` (valores), `OrderItems` (tipos de la capa), `OrderItem` (entidad y modelo) y `order_items` (tabla o colección). El singular se deduce con reglas del inglés (`categories` → `category`, `boxes` → `box`, `people` → `person`); `--singular <nombre>` lo fija cuando no se puede deducir. Se rechazan palabras reservadas de JavaScript y nombres que chocan con tipos que usa el código (`Date`, `Router`, `Model`...).
+- **Plantillas:** `templates/module/common/` (rutas, controlador, servicio, schemas, repositorio en memoria y test), `openapi/` (`<module>.docs.ts`) y `<orm>/` (repositorio y archivos del ORM). Las rutas de las plantillas reflejan las del proyecto (`src/modules/__kebab__/...`, `src/db/models/...`). Usan tokens `__kebab__`, `__plural__`, `__Plural__`, `__singular__`, `__Singular__`, `__table__` y `__timestamp__` en lugar de `{{...}}` porque son identificadores válidos: las plantillas siguen siendo TypeScript que Biome revisa en el repo del CLI. Tras reemplazarlos se reordenan los nombres de cada `import { ... }` como Biome (por nombre local).
+- **Tests sin base de datos:** el servicio recibe el repositorio por parámetro (`create<Plural>Service(repository)`) y `create<Plural>Router(repository = <plural>Repository)` permite inyectarlo. `createApp()` y `createTestApp()` aceptan `modules`, y el test del módulo monta solo ese módulo con el repositorio en memoria. Así `test` pasa con cualquier ORM sin base levantada (R11.6); los tests contra la base real quedan para la tarea 11.
+- **Actualización parcial:** el schema de actualización usa `exactOptional()` de Zod, para que el tipo no incluya `undefined` y se pueda pasar tal cual a Prisma, Drizzle y Sequelize con `exactOptionalPropertyTypes`.
+- **Por ORM:**
+
+| ORM | Archivos del módulo | Registro en el proyecto | Siguiente paso |
+|---|---|---|---|
+| Prisma | repositorio con `db().<singular>` (`updateManyAndReturn`, `deleteMany` para no depender de errores P2025) | `model` con `@@map` en `schema.prisma` (`models`) | `db:generate` automático; `db:migrate` |
+| Drizzle | repositorio con `select/insert/update/delete ... returning` | tabla en `src/db/schema.ts` (`tables`), agrega los nombres a `import { ... } from 'drizzle-orm/pg-core'` y quita el `export {};` | `db:generate` y `db:migrate` |
+| Sequelize | `src/db/models/<module>.model.ts`, migración `src/db/migrations/<fecha>-create-<module>.ts` | `model-imports` y `models` en `src/db/models/index.ts` | `db:migrate` |
+| Mongoose | modelo dentro del repositorio, `_id` UUID (los ids se ven igual con todas las bases) | — | — |
+| Ninguno | repositorio que usa el de memoria, con un `TODO` (R11.3) | — | reemplazarlo al agregar una base |
+
+- **Errores:** fuera de un proyecto, código 1 (R11.5); módulo existente (su carpeta o un archivo del ORM), código 2 sin tocar nada (R11.4); anclaje o archivo faltante, código 3 sin escribir nada.
+- **D2 en los E2E:** como el CLI aún no está publicado, los E2E lo empaquetan (`pnpm pack`, en el `globalSetup`) y la variable `EXPRESS_TS_CONFIG_CLI_SPEC` reemplaza la versión de la devDependency por `file:<tarball>`. Es solo para los tests del CLI.
 
 ### Decisión D2: cómo se ejecuta dentro del proyecto
 

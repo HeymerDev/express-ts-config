@@ -2,6 +2,8 @@ import { type ChildProcess, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inject } from 'vitest';
+import { CLI_SPEC_ENV } from '../../src/generate.js';
 
 export const CLI = fileURLToPath(new URL('../../dist/index.js', import.meta.url));
 
@@ -29,7 +31,19 @@ export function cleanEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv 
       delete env[key];
     }
   }
-  return { ...env, NO_COLOR: '1', ...extra };
+  // Generated projects install the packed CLI (see global-setup.ts).
+  return { ...env, NO_COLOR: '1', ...packedCli(), ...extra };
+}
+
+/** `inject()` only works inside tests, not in the global setup that packs the CLI. */
+function packedCli(): Record<string, string> {
+  let cliSpec: string | undefined;
+  try {
+    cliSpec = inject('cliSpec');
+  } catch {
+    cliSpec = undefined;
+  }
+  return cliSpec ? { [CLI_SPEC_ENV]: cliSpec } : {};
 }
 
 /** Runs a command to completion. Uses a shell on Windows for .cmd shims (pnpm, npm). */

@@ -9,6 +9,7 @@ REST API built with Express 5 and TypeScript (strict, ES modules).
 - `{{run}} typecheck`: type-check with `tsc`.
 - `{{run}} build`: compile to `dist/`.
 - `{{run}} start`: run the compiled server.
+- `{{run}} g module <name>`: add a module (`{{run}} g module order-items`). Use it instead of creating the files by hand.
 
 Run `{{run}} typecheck` and `{{run}} test` before considering a change done.
 
@@ -35,9 +36,10 @@ A module named `products` has these files:
 - `products.service.ts`: business logic.
 - `products.repository.ts`: data access; the only layer that talks to the database.
 - `products.schemas.ts`: Zod schemas for input and output.
-- `products.test.ts`: tests with Supertest.
+- `products.memory-repository.ts`: the same repository kept in memory, for tests.
+- `products.test.ts`: tests with Supertest, using the in-memory repository: `createTestApp({ modules: [...] })`.
 
-Register a new module in `src/modules/index.ts`.
+Each module is registered in `src/modules/index.ts`; `{{run}} g module` does it for you.
 
 ## Conventions
 

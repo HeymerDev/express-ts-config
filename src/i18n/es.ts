@@ -8,6 +8,7 @@ export const es: Messages = {
     options: 'Opciones',
     commands: 'Comandos',
     presetCommand: 'Administrar los presets guardados',
+    generateCommand: 'Agregar un módulo a un proyecto creado con este CLI',
     projectName: 'Nombre de la carpeta y del paquete ("." = carpeta actual)',
     orm: 'ORM a usar',
     linter: 'Linter y formateador',
@@ -126,6 +127,45 @@ export const es: Messages = {
     listEmpty: (dir) => `Todavía no hay presets guardados (${dir}).`,
     listTitle: (dir) => `Presets en ${dir}:`,
     removed: (name) => `Preset "${name}" borrado.`,
+  },
+  generate: {
+    usage: (bin) =>
+      [
+        `Uso: ${bin} generate module <nombre> [--singular <nombre>]`,
+        '',
+        '  <nombre>             Nombre del módulo en kebab-case y plural: products, order-items',
+        '  --singular <nombre>  Singular, cuando no se puede deducir: people → person',
+      ].join('\n'),
+    invalidName: (name) =>
+      `"${name}" no es un nombre de módulo válido: usa kebab-case (minúsculas, números y guiones, empezando por una letra), como order-items.`,
+    reservedName: (name) =>
+      `"${name}" no puede ser el nombre de un módulo porque choca con una palabra de JavaScript o un tipo que usa el módulo. Elige otro nombre.`,
+    notInProject: (file) =>
+      `Esta carpeta no es de un proyecto creado con este CLI: no se encontró ${file} aquí ni en las carpetas de arriba. No se cambió nada.`,
+    invalidProject: (file, message) => `${file} no es válido (${message}). No se cambió nada.`,
+    exists: (paths) => `El módulo ya existe: ${paths.join(', ')}. No se cambió nada.`,
+    missingFile: (file) =>
+      `No existe ${file}, así que no se puede registrar el módulo. No se cambió nada.`,
+    anchorProblem: (message) => `${message}\nNo se cambió nada.`,
+    failed: (message) => `No se pudo escribir el módulo: ${message}\nSe revirtieron los cambios.`,
+    done: (name, dir) => `Módulo ${name} creado en ${dir}/`,
+    created: 'Creados',
+    modified: 'Modificados',
+    formatFailed: (command) =>
+      `No se pudieron formatear los archivos nuevos. Ejecuta "${command}" después de instalar las dependencias.`,
+    prismaGenerate: 'Actualizando el cliente de Prisma...',
+    prismaGenerateFailed: (command) =>
+      `No se pudo actualizar el cliente de Prisma. Ejecuta "${command}" antes del typecheck.`,
+    nextSteps: 'Siguientes pasos',
+    steps: {
+      prisma: (migrate) => `Crea la tabla en la base de datos: ${migrate}`,
+      drizzle: (generate, migrate) =>
+        `Crea la migración y aplícala: ${generate} y luego ${migrate}`,
+      sequelize: (migrate) => `Crea la tabla en la base de datos: ${migrate}`,
+      none: (file) =>
+        `El proyecto no tiene base de datos: los datos se guardan en memoria. Reemplaza ${file} cuando agregues una.`,
+      fields: (dir) => `Agrega tus campos a los schemas y al repositorio en ${dir}/`,
+    },
   },
   errors: {
     helpHint: 'Ejecuta con --help para ver las opciones disponibles.',

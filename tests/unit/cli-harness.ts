@@ -32,6 +32,7 @@ export function setupCli(dirs: HarnessDirs, overrides: Partial<RunOptions> = {})
     ui: plainUi(io),
     ...overrides,
     create: { run: runner, ...overrides.create },
+    generate: { run: runner, now: () => new Date('2026-12-09T14:30:05Z'), ...overrides.generate },
     presets: {
       dir: dirs.presets,
       fetch: () => Promise.reject(new Error('No network in unit tests')),

@@ -107,4 +107,20 @@ describe('create: minimal project', () => {
     const meta = JSON.parse(await readFile(path.join(project, '.express-ts-config.json'), 'utf8'));
     expect(meta.answers).toMatchObject({ orm: 'none', docker: false, packageManager: 'pnpm' });
   });
+
+  // Task 10: `pnpm g` runs the CLI pinned in the project (D2).
+  it('generates a module that keeps every check passing (R11.1, R11.6)', async () => {
+    const result = await execOk('pnpm', ['g', 'module', 'order-items'], { cwd: project });
+    expect(result.stdout).toContain('order-items');
+    expect(existsSync(path.join(project, 'src/modules/order-items/order-items.routes.ts'))).toBe(
+      true,
+    );
+
+    for (const script of ['typecheck', 'lint', 'test']) {
+      await execOk('pnpm', [script], { cwd: project });
+    }
+
+    const again = await exec('pnpm', ['g', 'module', 'order-items'], { cwd: project });
+    expect(again.code).toBe(2);
+  });
 });

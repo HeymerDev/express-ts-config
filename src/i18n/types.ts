@@ -9,6 +9,7 @@ export interface Messages {
     options: string;
     commands: string;
     presetCommand: string;
+    generateCommand: string;
     projectName: string;
     orm: string;
     linter: string;
@@ -86,6 +87,31 @@ export interface Messages {
     listEmpty: (dir: string) => string;
     listTitle: (dir: string) => string;
     removed: (name: string) => string;
+  };
+  generate: {
+    usage: (bin: string) => string;
+    invalidName: (name: string) => string;
+    reservedName: (name: string) => string;
+    notInProject: (file: string) => string;
+    invalidProject: (file: string, message: string) => string;
+    exists: (paths: readonly string[]) => string;
+    missingFile: (file: string) => string;
+    anchorProblem: (message: string) => string;
+    failed: (message: string) => string;
+    done: (name: string, dir: string) => string;
+    created: string;
+    modified: string;
+    formatFailed: (command: string) => string;
+    prismaGenerate: string;
+    prismaGenerateFailed: (command: string) => string;
+    nextSteps: string;
+    steps: {
+      prisma: (migrate: string) => string;
+      drizzle: (generate: string, migrate: string) => string;
+      sequelize: (migrate: string) => string;
+      none: (file: string) => string;
+      fields: (dir: string) => string;
+    };
   };
   errors: {
     helpHint: string;

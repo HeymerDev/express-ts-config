@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  AnchorError,
-  applyAnchors,
-  compareImportSources,
-  insertAtAnchor,
-} from '../../../src/engine/anchors.js';
+import { AnchorError, applyAnchors, insertAtAnchor } from '../../../src/engine/anchors.js';
 import { Plan } from '../../../src/engine/plan.js';
+import { compareImportSources } from '../../../src/engine/sort.js';
 
 const modules = [
   "import { healthRouter } from './health/health.routes.js';",

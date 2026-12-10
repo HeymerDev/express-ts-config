@@ -1,3 +1,4 @@
+import pkg from '../package.json' with { type: 'json' };
 import { CLI_ID } from './brand.js';
 import type { Answers } from './config/schema.js';
 import { insertAtAnchor } from './engine/anchors.js';
@@ -9,6 +10,15 @@ import { PIECES, piecesFor } from './pieces/registry.js';
 import type { Ctx, Piece } from './pieces/types.js';
 import { runPrefix } from './pm/commands.js';
 import { META_FILE, projectMeta, stringifyMeta } from './project/meta.js';
+
+/** Name of the CLI's binary, used by the `g` script. */
+const CLI_BIN = Object.keys(pkg.bin)[0] ?? pkg.name;
+
+/**
+ * Only for the CLI's own E2E tests: the CLI is not published yet, so they point the
+ * devDependency to a local tarball (`file:...`).
+ */
+export const CLI_SPEC_ENV = 'EXPRESS_TS_CONFIG_CLI_SPEC';
 
 export interface GeneratedProject {
   files: Map<string, string>;
@@ -35,7 +45,12 @@ export function templateVars(answers: Answers): Record<string, string> {
  */
 export async function generateProject(
   answers: Answers,
-  options: { cliVersion: string; pieces?: readonly Piece[] },
+  options: {
+    cliVersion: string;
+    /** Version range of the CLI devDependency. Defaults to the exact `cliVersion` (D2). */
+    cliSpec?: string;
+    pieces?: readonly Piece[];
+  },
 ): Promise<GeneratedProject> {
   const ctx: Ctx = { answers, vars: templateVars(answers) };
   const plan = new Plan();
@@ -55,6 +70,12 @@ export async function generateProject(
       insertAtAnchor(content, 'agents-sections', `${sections.join('\n\n')}\n\n`, 'AGENTS.md'),
     );
   }
+
+  // The CLI that created the project generates its modules, so templates match (D2).
+  plan.addPackageJson({
+    devDependencies: { [pkg.name]: options.cliSpec ?? options.cliVersion },
+    scripts: { g: `${CLI_BIN} generate` },
+  });
 
   plan.addFile(META_FILE, stringifyMeta(projectMeta(answers, options.cliVersion)));
 

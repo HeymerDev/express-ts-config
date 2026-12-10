@@ -8,6 +8,7 @@ export const en: Messages = {
     options: 'Options',
     commands: 'Commands',
     presetCommand: 'Manage the saved presets',
+    generateCommand: 'Add a module to a project created with this CLI',
     projectName: 'Folder and package name ("." = current folder)',
     orm: 'ORM to use',
     linter: 'Linter and formatter',
@@ -127,6 +128,46 @@ export const en: Messages = {
     listEmpty: (dir) => `No presets saved yet (${dir}).`,
     listTitle: (dir) => `Presets in ${dir}:`,
     removed: (name) => `Preset "${name}" removed.`,
+  },
+  generate: {
+    usage: (bin) =>
+      [
+        `Usage: ${bin} generate module <name> [--singular <name>]`,
+        '',
+        '  <name>             Module name in kebab-case and plural: products, order-items',
+        '  --singular <name>  Singular when it cannot be guessed: people → person',
+      ].join('\n'),
+    invalidName: (name) =>
+      `"${name}" is not a valid module name: use kebab-case (lowercase letters, numbers and hyphens, starting with a letter), like order-items.`,
+    reservedName: (name) =>
+      `"${name}" cannot be a module name because it clashes with a JavaScript word or a type the module uses. Choose another name.`,
+    notInProject: (file) =>
+      `This is not a project created with this CLI: no ${file} was found in this folder or above it. Nothing was changed.`,
+    invalidProject: (file, message) => `${file} is not valid (${message}). Nothing was changed.`,
+    exists: (paths) => `The module already exists: ${paths.join(', ')}. Nothing was changed.`,
+    missingFile: (file) =>
+      `${file} does not exist, so the module cannot be registered. Nothing was changed.`,
+    anchorProblem: (message) => `${message}\nNothing was changed.`,
+    failed: (message) =>
+      `The module could not be written: ${message}\nThe changes were rolled back.`,
+    done: (name, dir) => `Module ${name} created in ${dir}/`,
+    created: 'Created',
+    modified: 'Modified',
+    formatFailed: (command) =>
+      `The new files could not be formatted. Run "${command}" after installing the dependencies.`,
+    prismaGenerate: 'Updating the Prisma client...',
+    prismaGenerateFailed: (command) =>
+      `The Prisma client could not be updated. Run "${command}" before the type check.`,
+    nextSteps: 'Next steps',
+    steps: {
+      prisma: (migrate) => `Create the table in the database: ${migrate}`,
+      drizzle: (generate, migrate) =>
+        `Create the migration and apply it: ${generate}, then ${migrate}`,
+      sequelize: (migrate) => `Create the table in the database: ${migrate}`,
+      none: (file) =>
+        `The project has no database: the data is kept in memory. Replace ${file} when you add one.`,
+      fields: (dir) => `Add your fields to the schemas and the repository in ${dir}/`,
+    },
   },
   errors: {
     helpHint: 'Run with --help to see the available options.',

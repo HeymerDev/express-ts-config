@@ -54,4 +54,14 @@ describe.skipIf(!FULL).each(CASES)('create: $orm + $linter + every piece', ({ or
       await execOk('pnpm', [script], { cwd: project });
     }
   });
+
+  // Task 10.6: generated modules use the ORM and keep every check passing (R11.6).
+  it('generates modules that keep every check passing', async () => {
+    await execOk('pnpm', ['g', 'module', 'order-items'], { cwd: project });
+    await execOk('pnpm', ['g', 'module', 'people', '--singular', 'person'], { cwd: project });
+
+    for (const script of ['typecheck', 'lint', 'test', 'build']) {
+      await execOk('pnpm', [script], { cwd: project });
+    }
+  });
 });

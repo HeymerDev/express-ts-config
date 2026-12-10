@@ -16,12 +16,16 @@ export function helpText(m: Messages, bin: string, version: string): string {
     `${h.usage}:`,
     `  ${bin} [project-name] [options]`,
     `  ${bin} preset <list | show <name> | remove <name>>`,
+    `  ${bin} generate module <name>`,
     '',
     `${h.arguments}:`,
     ...table([['project-name', h.projectName]]),
     '',
     `${h.commands}:`,
-    ...table([['preset', h.presetCommand]]),
+    ...table([
+      ['preset', h.presetCommand],
+      ['generate', h.generateCommand],
+    ]),
     '',
     `${h.options}:`,
     ...table([

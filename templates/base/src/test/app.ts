@@ -1,5 +1,5 @@
 import type { Express } from 'express';
-import { createApp } from '../app.js';
+import { type AppDeps, createApp } from '../app.js';
 import { parseEnv } from '../config/env.js';
 import { createLogger } from '../core/logger.js';
 
@@ -11,7 +11,10 @@ export const testEnv = parseEnv({
   // {{cliId}}:test-env
 });
 
-/** The app as tests use it. Resources (the database, ...) are not started. */
-export function createTestApp(): Express {
-  return createApp({ env: testEnv, logger: createLogger(testEnv) });
+/**
+ * The app as tests use it. Resources (the database, ...) are not started.
+ * Pass `modules` to mount only some modules, for example with an in-memory repository.
+ */
+export function createTestApp(options: Pick<AppDeps, 'modules'> = {}): Express {
+  return createApp({ env: testEnv, logger: createLogger(testEnv), ...options });
 }

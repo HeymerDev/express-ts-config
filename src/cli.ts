@@ -2,13 +2,14 @@ import { parseArgs } from 'node:util';
 import * as clack from '@clack/prompts';
 import pkg from '../package.json' with { type: 'json' };
 import { type CreateDeps, create, type PresetDeps } from './commands/create.js';
+import { generateCommand } from './commands/generate.js';
 import { presetCommand } from './commands/preset.js';
 import { type FlagError, parseFlags, peekLang } from './config/flags.js';
 import { EXIT_OK, EXIT_USAGE } from './exit-codes.js';
 import { helpText } from './help.js';
 import { detectLang, type Messages, messages, systemLocale } from './i18n/index.js';
 import { type Io, processIo } from './io.js';
-import { spawnCommand } from './pm/run.js';
+import { type CommandRunner, spawnCommand } from './pm/run.js';
 import { presetsDir } from './presets/store.js';
 import { confirmCreate, createAsk, summary } from './prompts/create.js';
 import { askPresetName, confirmRemotePreset } from './prompts/preset.js';
@@ -30,6 +31,8 @@ export interface RunOptions {
   ui?: Ui;
   /** Overrides for tests: the presets folder, `fetch` and the preset questions. */
   presets?: Partial<PresetDeps>;
+  /** Overrides for tests of `generate`: how commands run and the current time. */
+  generate?: { run?: CommandRunner; now?: () => Date };
 }
 
 export const version: string = pkg.version;
@@ -38,8 +41,9 @@ export const bin: string = pkg.name;
 /** JSON Schema of the preset format, published with the package (design §7.1). */
 export const presetSchemaUrl = `https://unpkg.com/${bin}@${version.split('.')[0]}/schema/preset.json`;
 
-/** First argument that runs a subcommand instead of creating a project. */
+/** First arguments that run a subcommand instead of creating a project. */
 const PRESET_COMMAND = 'preset';
+const GENERATE_COMMAND = 'generate';
 
 export function formatFlagError(m: Messages, error: FlagError): string {
   switch (error.kind) {
@@ -59,6 +63,20 @@ export async function run(argv: readonly string[], options: RunOptions = {}): Pr
 
   if (argv[0] === PRESET_COMMAND) {
     return runPresetCommand(argv.slice(1), { io, env, locale: options.locale, dir });
+  }
+  if (argv[0] === GENERATE_COMMAND) {
+    const args = argv.slice(1);
+    const m = messages(
+      detectLang({ flag: peekLang(args), env, intlLocale: options.locale ?? systemLocale() }),
+    );
+    return generateCommand(args, {
+      m,
+      io,
+      cwd: options.cwd ?? process.cwd(),
+      bin,
+      run: options.generate?.run ?? spawnCommand,
+      ...(options.generate?.now ? { now: options.generate.now } : {}),
+    });
   }
 
   const result = parseFlags(argv);

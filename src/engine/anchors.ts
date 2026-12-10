@@ -1,5 +1,6 @@
 import { CLI_ID } from '../brand.js';
 import type { Plan } from './plan.js';
+import { compareImportSources } from './sort.js';
 
 /** Code to insert right before an anchor marker (design §5.3). */
 export interface AnchorInsert {
@@ -101,43 +102,6 @@ function insertImports(lines: readonly string[], markerIndex: number, imports: s
 
 function sourceOf(importLine: string): string {
   return IMPORT_LINE.exec(importLine)?.[2] ?? '';
-}
-
-const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
-
-/** Rank of a module specifier: protocols (`node:`), packages, then relative paths. */
-function importRank(source: string): number {
-  if (/^[a-z]+:/.test(source)) return 0;
-  if (!source.startsWith('.') && !source.startsWith('/')) return 1;
-  return 2;
-}
-
-/**
- * Orders module specifiers like Biome's import sorting: protocols, packages, then
- * relative paths from the farthest (`../../`) to the nearest (`./`), each compared by
- * path segment, ignoring case and the extension, with numbers in natural order.
- */
-export function compareImportSources(a: string, b: string): number {
-  const rank = importRank(a) - importRank(b);
-  if (rank !== 0) return rank;
-
-  const ups = (source: string) => source.match(/^(?:\.\.\/)*/)?.[0].length ?? 0;
-  const distance = ups(b) - ups(a);
-  if (distance !== 0) return distance;
-
-  const segments = (source: string) =>
-    source
-      .replace(/^(?:\.\.?\/)+/, '')
-      .replace(/\.[cm]?[jt]sx?$/, '')
-      .split('/');
-  const left = segments(a);
-  const right = segments(b);
-  for (let i = 0; i < Math.min(left.length, right.length); i++) {
-    const order = collator.compare(left[i] as string, right[i] as string);
-    if (order !== 0) return order;
-  }
-  // `./a/b.js` goes before `./a.js`.
-  return right.length - left.length;
 }
 
 function containsBlock(lines: readonly string[], block: readonly string[]): boolean {

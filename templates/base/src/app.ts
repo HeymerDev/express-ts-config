@@ -4,15 +4,17 @@ import type { Env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './core/error-handler.js';
 import { requestLogger } from './core/logger.js';
 import { security } from './core/security.js';
-import { modules } from './modules/index.js';
+import { modules as allModules, type ModuleList } from './modules/index.js';
 // {{cliId}}:app-imports
 
 export interface AppDeps {
   env: Env;
   logger: Logger;
+  /** Modules to mount. Defaults to every module in `modules/index.ts`; tests can pass their own. */
+  modules?: ModuleList;
 }
 
-export function createApp({ env, logger }: AppDeps): Express {
+export function createApp({ env, logger, modules = allModules }: AppDeps): Express {
   const app = express();
 
   app.use(requestLogger(logger));

@@ -71,6 +71,7 @@ describe('generateProject (base)', async () => {
       'test',
       'lint',
       'format',
+      'g',
     ]);
     expect(pkg.dependencies.express).toMatch(/^\^5\./);
     expect(Object.keys(pkg.dependencies)).toEqual([

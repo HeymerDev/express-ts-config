@@ -11,7 +11,11 @@ export interface ExecResult {
   stderr: string;
 }
 
-/** Environment for child processes without anything that could leak from the test runner. */
+/**
+ * Environment for child processes without anything that could leak from the test runner.
+ * Colors are off: CI runners set FORCE_COLOR, and ANSI codes would break the assertions
+ * on the output (`Tests 3 passed`).
+ */
 export function cleanEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...process.env };
   for (const key of Object.keys(env)) {
@@ -19,12 +23,13 @@ export function cleanEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv 
       key.startsWith('npm_') ||
       key === 'NODE_ENV' ||
       key === 'VITEST' ||
-      key.startsWith('VITEST_')
+      key.startsWith('VITEST_') ||
+      key === 'FORCE_COLOR'
     ) {
       delete env[key];
     }
   }
-  return { ...env, ...extra };
+  return { ...env, NO_COLOR: '1', ...extra };
 }
 
 /** Runs a command to completion. Uses a shell on Windows for .cmd shims (pnpm, npm). */

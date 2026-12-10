@@ -6,6 +6,8 @@ export const en: Messages = {
     usage: 'Usage',
     arguments: 'Arguments',
     options: 'Options',
+    commands: 'Commands',
+    presetCommand: 'Manage the saved presets',
     projectName: 'Folder and package name ("." = current folder)',
     orm: 'ORM to use',
     linter: 'Linter and formatter',
@@ -88,6 +90,43 @@ export const en: Messages = {
       `"${command}" failed. The project is ready; retry with:\n  ${command}`,
     done: 'Project created',
     nextSteps: 'Next steps',
+  },
+  preset: {
+    invalidName: (name) =>
+      `"${name}" is not a valid preset name: use lowercase letters, numbers and hyphens.`,
+    notFound: (name, dir) =>
+      `Preset "${name}" not found in ${dir}. Run "preset list" to see the saved presets.`,
+    invalid: (source, issues) =>
+      [
+        `The preset ${source} is not valid. Nothing was created:`,
+        ...issues.map((i) => `  - ${i}`),
+      ].join('\n'),
+    notJson: (source, message) => `The preset ${source} is not valid JSON: ${message}`,
+    unsupportedVersion: (source, version, supported) =>
+      `The preset ${source} has format version ${version}, but this CLI supports up to version ${supported}. Update the CLI to use it.`,
+    downloadFailed: (url, reason) => `Could not download the preset from ${url}: ${reason}`,
+    reasons: {
+      notHttps: 'only https:// URLs are allowed',
+      insecureRedirect: 'it redirects to a URL that is not https',
+      timeout: (seconds) => `no answer after ${seconds} seconds`,
+      tooLarge: (kb) => `it is larger than ${kb} KB`,
+      httpStatus: (status) => `the server answered ${status}`,
+    },
+    remoteTitle: (url) => `Preset from ${url}`,
+    confirmRemote: 'Use this preset?',
+    remoteNeedsTrust:
+      'A preset from a URL has to be confirmed. Run in a terminal, or pass --trust-preset if you trust it.',
+    declined: 'Preset not used. No files were created.',
+    offerSave: 'Save these answers as a preset, to reuse them with --preset?',
+    offerSaveRemote: 'Save this preset, to use it again by name?',
+    namePrompt: 'Preset name',
+    overwrite: (name) => `A preset named "${name}" already exists. Replace it?`,
+    saved: (name, file) => `Preset saved in ${file}. Use it with --preset ${name}`,
+    saveFailed: (message) => `The preset could not be saved: ${message}`,
+    usage: (bin) => `Usage: ${bin} preset <list | show <name> | remove <name>>`,
+    listEmpty: (dir) => `No presets saved yet (${dir}).`,
+    listTitle: (dir) => `Presets in ${dir}:`,
+    removed: (name) => `Preset "${name}" removed.`,
   },
   errors: {
     helpHint: 'Run with --help to see the available options.',

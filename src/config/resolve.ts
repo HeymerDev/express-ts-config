@@ -3,6 +3,9 @@ import { type AnswerKey, Answers, ASK_ORDER, type PackageManager } from './schem
 
 export type PartialAnswers = Partial<Answers>;
 
+/** Partial answers where a key may also be present with `undefined` (as Zod's `.partial()` makes them). */
+export type LooseAnswers = { [K in keyof Answers]?: Answers[K] | undefined };
+
 /** Asks the user for the given keys, in order, and returns their answers (R2). */
 export type AskFn = (keys: AnswerKey[], known: PartialAnswers) => Promise<PartialAnswers>;
 
@@ -10,7 +13,7 @@ export interface ResolveInput {
   /** Answers from flags, including `projectName` from the positional argument. */
   flags: PartialAnswers;
   /** Answers from a preset; never contains `projectName` (design §7.1). */
-  preset?: Partial<Omit<Answers, 'projectName'>> | undefined;
+  preset?: Omit<LooseAnswers, 'projectName'> | undefined;
   /** `--yes`: fill anything missing with the defaults. */
   yes: boolean;
   /** Whether there is a terminal to ask questions in. */
@@ -26,10 +29,12 @@ export type ResolveError =
 
 export type ResolveResult = { ok: true; answers: Answers } | { ok: false; error: ResolveError };
 
-function withoutUndefined<T extends object>(value: T): Partial<T> {
-  return Object.fromEntries(
-    Object.entries(value).filter(([, entry]) => entry !== undefined),
-  ) as Partial<T>;
+function withoutUndefined<T extends object>(
+  value: T,
+): { [K in keyof T]?: Exclude<T[K], undefined> } {
+  return Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined)) as {
+    [K in keyof T]?: Exclude<T[K], undefined>;
+  };
 }
 
 /**

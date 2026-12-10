@@ -57,7 +57,7 @@ Total de dependencias en tiempo de ejecución: **3** (`@clack/prompts`, `picocol
 │  │  ├─ defaults.ts        # Valores por defecto (--yes)
 │  │  ├─ flags.ts           # argv → Partial<Answers>
 │  │  └─ resolve.ts         # flags > preset > preguntas > defaults
-│  ├─ prompts/create.ts     # R2
+│  ├─ prompts/{create,preset}.ts  # R2, R5
 │  ├─ engine/
 │  │  ├─ plan.ts            # Sistema de archivos virtual (Map<ruta, contenido>)
 │  │  ├─ render.ts          # Sustitución de {{variables}}
@@ -76,6 +76,8 @@ Total de dependencias en tiempo de ejecución: **3** (`@clack/prompts`, `picocol
 │  │  └─ openapi.ts
 │  ├─ presets/
 │  │  ├─ store.ts           # Carpeta de config por SO, leer/escribir/borrar
+│  │  ├─ schema.ts          # Formato del preset (Zod) y su JSON Schema
+│  │  ├─ messages.ts        # Mensaje de cada problema de un preset
 │  │  └─ remote.ts          # Descarga por URL (R5.4)
 │  ├─ pm/
 │  │  ├─ detect.ts          # npm_config_user_agent (R4.1)
@@ -90,6 +92,8 @@ Total de dependencias en tiempo de ejecución: **3** (`@clack/prompts`, `picocol
 │  ├─ unit/
 │  ├─ snapshots/
 │  └─ e2e/
+├─ schema/preset.json      # JSON Schema de los presets (se publica)
+├─ scripts/preset-schema.ts  # Genera schema/preset.json (`pnpm schema`)
 └─ specs/
 ```
 
@@ -407,7 +411,11 @@ Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json
 
 - `answers` es `Answers` parcial, **sin** `projectName` (cada proyecto tiene el suyo).
 - Solo datos: no hay campos para scripts ni comandos (R5.8). El schema es estricto: cualquier campo desconocido es un error.
-- `version` permite migrar presets si el formato cambia; una versión mayor que la soportada da error (R5.7).
+- `version` permite migrar presets si el formato cambia; una versión mayor que la soportada da error (R5.7). Se revisa antes que el resto del schema, para que un preset nuevo dé "actualiza el CLI" y no una lista de campos desconocidos.
+- Los errores nombran el campo que falla (`answers.orm: ...`) y no se genera nada.
+- El JSON Schema del formato se publica en el paquete (`schema/preset.json`) y los presets guardados lo referencian en `$schema`, para tener autocompletado y validación en el editor. Se genera desde el schema Zod con `pnpm schema` (`z.toJSONSchema`); un test falla si el archivo quedó desactualizado.
+
+Al guardar las respuestas de un `create` (R5.1) se guardan **todas menos `projectName`**, incluidos `git`, `install` y el gestor de paquetes: así, con `--preset <nombre> mi-api` no se pregunta nada. Se ofrece guardar solo si se preguntó algo además del nombre, al final (después de instalar y antes de los próximos pasos), y un fallo al guardar solo avisa: el proyecto ya está creado. Si el nombre ya existe, se pregunta si reemplazarlo.
 
 ### 7.2 Dónde se guardan
 
@@ -417,13 +425,17 @@ Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json
 | macOS | `~/Library/Application Support/<cli>/presets/` |
 | Linux | `$XDG_CONFIG_HOME/<cli>/presets/` o `~/.config/<cli>/presets/` |
 
-Un archivo por preset: `<nombre>.json`. Nombres válidos: minúsculas, números y guiones.
+Un archivo por preset: `<nombre>.json`. Nombres válidos: minúsculas, números y guiones simples, hasta 64 caracteres. Así el nombre es siempre un nombre de archivo seguro (`../x` se rechaza).
+
+Comandos (R5.6): `<cli> preset list`, `preset show <nombre>` (muestra el archivo tal cual y, si no es válido, dice qué falla) y `preset remove <nombre>`. Como `preset` es el primer argumento que activa el subcomando, no se puede crear un proyecto llamado `preset` pasándolo como nombre.
 
 ### 7.3 Presets por URL
 
-- Solo `https://`, máximo 64 KB, 10 segundos de timeout.
-- Antes de usarlo, se muestra su contenido y se pide confirmación (R5.4). Con `--yes` también se pide, salvo que se pase `--trust-preset`.
-- Ofrece guardarlo localmente para la próxima vez.
+- Un valor de `--preset` con esquema (`algo://`) es una URL; cualquier otro es un nombre.
+- Solo `https://`, máximo 64 KB (por `content-length` y contando lo leído) y 10 segundos de timeout.
+- Las redirecciones se siguen a mano (máximo 5) y cada destino tiene que ser `https://`: así nunca se hace una petición a una URL `http://`.
+- Antes de usarlo, se muestra su contenido y se pide confirmación (R5.4). Con `--yes` también se pide, salvo que se pase `--trust-preset`. Sin terminal y sin `--trust-preset` termina con error. El contenido se muestra siempre, también con `--trust-preset`, para que quede en el log lo que se usó.
+- Al terminar, ofrece guardarlo localmente para la próxima vez, sugiriendo el nombre desde la URL (`.../team.json` → `team`).
 
 ## 8. `generate module` (R11)
 

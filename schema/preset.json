@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "answers": {
+      "type": "object",
+      "properties": {
+        "orm": {
+          "type": "string",
+          "enum": ["prisma", "drizzle", "sequelize", "mongoose", "none"]
+        },
+        "linter": {
+          "type": "string",
+          "enum": ["eslint-prettier", "biome"]
+        },
+        "docker": {
+          "type": "boolean"
+        },
+        "ci": {
+          "type": "boolean"
+        },
+        "gitHooks": {
+          "type": "boolean"
+        },
+        "openapi": {
+          "type": "boolean"
+        },
+        "git": {
+          "type": "boolean"
+        },
+        "install": {
+          "type": "boolean"
+        },
+        "packageManager": {
+          "type": "string",
+          "enum": ["npm", "pnpm", "yarn", "bun"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["version", "answers"],
+  "additionalProperties": false,
+  "title": "Preset",
+  "description": "Saved answers for creating Express + TypeScript projects without questions."
+}

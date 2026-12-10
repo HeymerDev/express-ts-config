@@ -6,6 +6,8 @@ export const es: Messages = {
     usage: 'Uso',
     arguments: 'Argumentos',
     options: 'Opciones',
+    commands: 'Comandos',
+    presetCommand: 'Administrar los presets guardados',
     projectName: 'Nombre de la carpeta y del paquete ("." = carpeta actual)',
     orm: 'ORM a usar',
     linter: 'Linter y formateador',
@@ -88,6 +90,42 @@ export const es: Messages = {
       `"${command}" falló. El proyecto está listo; reintenta con:\n  ${command}`,
     done: 'Proyecto creado',
     nextSteps: 'Siguientes pasos',
+  },
+  preset: {
+    invalidName: (name) =>
+      `"${name}" no es un nombre de preset válido: usa minúsculas, números y guiones.`,
+    notFound: (name, dir) =>
+      `No existe el preset "${name}" en ${dir}. Ejecuta "preset list" para ver los presets guardados.`,
+    invalid: (source, issues) =>
+      [`El preset ${source} no es válido. No se creó nada:`, ...issues.map((i) => `  - ${i}`)].join(
+        '\n',
+      ),
+    notJson: (source, message) => `El preset ${source} no es un JSON válido: ${message}`,
+    unsupportedVersion: (source, version, supported) =>
+      `El preset ${source} tiene la versión de formato ${version}, pero este CLI admite hasta la versión ${supported}. Actualiza el CLI para usarlo.`,
+    downloadFailed: (url, reason) => `No se pudo descargar el preset desde ${url}: ${reason}`,
+    reasons: {
+      notHttps: 'solo se permiten URLs https://',
+      insecureRedirect: 'redirige a una URL que no es https',
+      timeout: (seconds) => `no respondió en ${seconds} segundos`,
+      tooLarge: (kb) => `ocupa más de ${kb} KB`,
+      httpStatus: (status) => `el servidor respondió ${status}`,
+    },
+    remoteTitle: (url) => `Preset desde ${url}`,
+    confirmRemote: '¿Usar este preset?',
+    remoteNeedsTrust:
+      'Un preset desde una URL se tiene que confirmar. Ejecuta en una terminal, o pasa --trust-preset si confías en él.',
+    declined: 'No se usó el preset. No se creó ningún archivo.',
+    offerSave: '¿Guardar estas respuestas como preset, para reusarlas con --preset?',
+    offerSaveRemote: '¿Guardar este preset, para usarlo de nuevo por su nombre?',
+    namePrompt: 'Nombre del preset',
+    overwrite: (name) => `Ya existe un preset llamado "${name}". ¿Reemplazarlo?`,
+    saved: (name, file) => `Preset guardado en ${file}. Úsalo con --preset ${name}`,
+    saveFailed: (message) => `No se pudo guardar el preset: ${message}`,
+    usage: (bin) => `Uso: ${bin} preset <list | show <nombre> | remove <nombre>>`,
+    listEmpty: (dir) => `Todavía no hay presets guardados (${dir}).`,
+    listTitle: (dir) => `Presets en ${dir}:`,
+    removed: (name) => `Preset "${name}" borrado.`,
   },
   errors: {
     helpHint: 'Ejecuta con --help para ver las opciones disponibles.',

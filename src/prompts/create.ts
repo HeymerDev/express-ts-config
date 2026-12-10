@@ -1,7 +1,7 @@
 import * as clack from '@clack/prompts';
 import { DEFAULTS } from '../config/defaults.js';
 import { validateProjectName } from '../config/project-name.js';
-import type { AskFn, PartialAnswers } from '../config/resolve.js';
+import type { AskFn, LooseAnswers, PartialAnswers } from '../config/resolve.js';
 import { type AnswerKey, type Answers, LINTERS, ORMS } from '../config/schema.js';
 import type { Messages } from '../i18n/index.js';
 
@@ -74,24 +74,30 @@ export function createAsk(m: Messages): AskFn {
   };
 }
 
-/** Summary shown before generating (R2.3). */
-export function summary(answers: Answers, m: Messages): string {
+const SWITCHES = ['docker', 'ci', 'gitHooks', 'openapi', 'git', 'install'] as const;
+
+/** `label: value` rows for the answers that are set, in the order of the summary. */
+export function answerRows(answers: LooseAnswers, m: Messages): string {
   const labels = m.prompts.summaryLabels;
   const yesNo = (value: boolean) => (value ? m.prompts.yes : m.prompts.no);
-  const rows: [string, string][] = [
+  const rows: [string, string | undefined][] = [
     [labels.projectName, answers.projectName],
-    [labels.orm, m.prompts.ormLabels[answers.orm]],
-    [labels.linter, m.prompts.linterLabels[answers.linter]],
-    [labels.docker, yesNo(answers.docker)],
-    [labels.ci, yesNo(answers.ci)],
-    [labels.gitHooks, yesNo(answers.gitHooks)],
-    [labels.openapi, yesNo(answers.openapi)],
-    [labels.git, yesNo(answers.git)],
-    [labels.install, yesNo(answers.install)],
+    [labels.orm, answers.orm && m.prompts.ormLabels[answers.orm]],
+    [labels.linter, answers.linter && m.prompts.linterLabels[answers.linter]],
+    ...SWITCHES.map((key): [string, string | undefined] => {
+      const value = answers[key];
+      return [labels[key], value === undefined ? undefined : yesNo(value)];
+    }),
     [labels.packageManager, answers.packageManager],
   ];
-  const width = Math.max(...rows.map(([label]) => label.length)) + 2;
-  return rows.map(([label, value]) => `${`${label}:`.padEnd(width)}${value}`).join('\n');
+  const set = rows.filter((row): row is [string, string] => row[1] !== undefined);
+  const width = Math.max(0, ...set.map(([label]) => label.length)) + 2;
+  return set.map(([label, value]) => `${`${label}:`.padEnd(width)}${value}`).join('\n');
+}
+
+/** Summary shown before generating (R2.3). */
+export function summary(answers: Answers, m: Messages): string {
+  return answerRows(answers, m);
 }
 
 export async function confirmCreate(m: Messages): Promise<boolean> {

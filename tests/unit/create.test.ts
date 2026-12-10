@@ -3,46 +3,25 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type Io, type RunOptions, run } from '../../src/cli.js';
+import type { RunOptions } from '../../src/cli.js';
 import type { AskFn } from '../../src/config/resolve.js';
 import { EXIT_CANCELLED, EXIT_NOT_EMPTY, EXIT_OK, EXIT_USAGE } from '../../src/exit-codes.js';
-import type { CommandRunner } from '../../src/pm/run.js';
+import { setupCli } from './cli-harness.js';
 
 let cwd: string;
+let presets: string;
 
 beforeEach(async () => {
   cwd = await mkdtemp(path.join(os.tmpdir(), 'create-'));
+  presets = await mkdtemp(path.join(os.tmpdir(), 'presets-'));
 });
 
 afterEach(async () => {
   await rm(cwd, { recursive: true, force: true });
+  await rm(presets, { recursive: true, force: true });
 });
 
-function setup(overrides: Partial<RunOptions> = {}) {
-  const out: string[] = [];
-  const err: string[] = [];
-  const io: Io = { stdout: (t) => out.push(t), stderr: (t) => err.push(t) };
-  const commands: string[] = [];
-  const runner = vi.fn<CommandRunner>(async (command, args) => {
-    commands.push([command, ...args].join(' '));
-    return command === 'git' && args[0] === 'rev-parse' ? 128 : 0;
-  });
-  const options: RunOptions = {
-    io,
-    cwd,
-    env: {},
-    locale: 'en-US',
-    interactive: false,
-    ...overrides,
-    create: { run: runner, ...overrides.create },
-  };
-  return {
-    exec: (argv: string[]) => run(argv, options),
-    stdout: () => out.join(''),
-    stderr: () => err.join(''),
-    commands,
-  };
-}
+const setup = (overrides: Partial<RunOptions> = {}) => setupCli({ cwd, presets }, overrides);
 
 const quiet = ['--yes', '--no-git', '--no-install'];
 

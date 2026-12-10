@@ -3,7 +3,7 @@ import path from 'node:path';
 import { FLAG_FOR, type ParsedFlags } from '../config/flags.js';
 import { projectTarget, validateProjectName } from '../config/project-name.js';
 import { type AskFn, resolveAnswers } from '../config/resolve.js';
-import type { Answers } from '../config/schema.js';
+import type { AnswerKey, Answers } from '../config/schema.js';
 import { createEnvFile } from '../engine/env.js';
 import { WriteAbortedError, withInterruptSignal, writeFiles } from '../engine/write.js';
 import {
@@ -19,7 +19,18 @@ import type { Io } from '../io.js';
 import { installCommand, runCommand } from '../pm/commands.js';
 import { detectPackageManager } from '../pm/detect.js';
 import type { CommandRunner } from '../pm/run.js';
-import { CancelledError } from '../prompts/create.js';
+import { presetProblemMessage } from '../presets/messages.js';
+import {
+  downloadPreset,
+  type FetchFn,
+  isPresetUrl,
+  REMOTE_LIMITS,
+  suggestedPresetName,
+} from '../presets/remote.js';
+import { type PresetAnswers, presetFromAnswers } from '../presets/schema.js';
+import { isValidPresetName, loadPreset, presetExists, savePreset } from '../presets/store.js';
+import { answerRows, CancelledError } from '../prompts/create.js';
+import type { SaveQuestion } from '../prompts/preset.js';
 import type { Ui } from '../ui.js';
 
 export interface CreateDeps {
@@ -34,6 +45,25 @@ export interface CreateDeps {
   /** Shows the summary and asks to continue (R2.3). Only called after questions. */
   confirm: (answers: Answers) => Promise<boolean>;
   run: CommandRunner;
+  presets: PresetDeps;
+}
+
+export interface PresetDeps {
+  /** Folder of the saved presets (design §7.2). */
+  dir: string;
+  /** `$schema` written in saved presets. */
+  schemaUrl: string;
+  fetch: FetchFn;
+  /** Asks to use a preset downloaded from a URL, after it was shown (R5.4). */
+  confirmRemote: () => Promise<boolean>;
+  /** Asks whether to save a preset and its name; undefined to skip (R5.1). */
+  askName: (input: SaveQuestion) => Promise<string | undefined>;
+}
+
+interface LoadedPreset {
+  answers: PresetAnswers;
+  /** Set for a preset downloaded from a URL. */
+  url?: string;
 }
 
 async function isNonEmptyDir(dir: string): Promise<boolean> {
@@ -56,17 +86,31 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
   const { m, ui } = deps;
   const fromArg = flags.projectInput ? projectTarget(flags.projectInput, deps.cwd) : undefined;
 
-  let asked = false;
+  let introShown = false;
+  const intro = () => {
+    if (!introShown) ui.intro(m.prompts.intro);
+    introShown = true;
+  };
+
+  const askedKeys: AnswerKey[] = [];
+  let preset: LoadedPreset | undefined;
   let answers: Answers;
   try {
+    if (flags.preset !== undefined) {
+      const loaded = await loadPresetFlag(flags, deps, intro);
+      if (typeof loaded === 'number') return loaded;
+      preset = loaded;
+    }
+
     const result = await resolveAnswers({
       flags: fromArg ? { ...flags.answers, projectName: fromArg.name } : flags.answers,
+      preset: preset?.answers,
       yes: flags.yes,
       interactive: deps.interactive,
       detectedPackageManager: detectPackageManager(deps.env.npm_config_user_agent),
       ask: async (keys, known) => {
-        if (!asked) ui.intro(m.prompts.intro);
-        asked = true;
+        intro();
+        askedKeys.push(...keys);
         return deps.ask(keys, known);
       },
     });
@@ -86,7 +130,7 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
     }
     answers = result.answers;
 
-    if (asked) {
+    if (askedKeys.length > 0) {
       if (!(await deps.confirm(answers))) throw new CancelledError();
     }
   } catch (error) {
@@ -105,7 +149,7 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
     return EXIT_NOT_EMPTY;
   }
 
-  if (!asked) ui.intro(m.prompts.intro);
+  intro();
   ui.step(m.create.writing(shownDir));
 
   const project = await generateProject(answers, { cliVersion: deps.cliVersion });
@@ -125,6 +169,7 @@ export async function create(flags: ParsedFlags, deps: CreateDeps): Promise<numb
   }
 
   const installed = await finalSteps(answers, target.dir, project, deps);
+  if (deps.interactive) await offerToSavePreset(answers, askedKeys, preset, deps);
 
   const pm = answers.packageManager;
   const steps = [
@@ -188,4 +233,106 @@ async function finalSteps(
     }
   }
   return true;
+}
+
+/**
+ * Loads `--preset`: a saved preset by name, or one from an https URL that is shown and
+ * confirmed before use (R5.3, R5.4). Resolves to an exit code when it cannot be used.
+ */
+async function loadPresetFlag(
+  flags: ParsedFlags,
+  deps: CreateDeps,
+  intro: () => void,
+): Promise<LoadedPreset | number> {
+  const { m, io, ui } = deps;
+  const value = flags.preset ?? '';
+
+  if (!isPresetUrl(value)) {
+    if (!isValidPresetName(value)) {
+      io.stderr(`${m.preset.invalidName(value)}\n`);
+      return EXIT_USAGE;
+    }
+    const loaded = await loadPreset(deps.presets.dir, value);
+    if (!loaded.ok) {
+      io.stderr(`${presetProblemMessage(m, value, loaded.problem, deps.presets.dir)}\n`);
+      return EXIT_USAGE;
+    }
+    return { answers: loaded.answers };
+  }
+
+  const downloaded = await downloadPreset(value, deps.presets.fetch);
+  if (!downloaded.ok) {
+    const { problem } = downloaded;
+    const reasons = m.preset.reasons;
+    let message: string;
+    switch (problem.kind) {
+      case 'not-https':
+        message = m.preset.downloadFailed(value, reasons.notHttps);
+        break;
+      case 'insecure-redirect':
+        message = m.preset.downloadFailed(value, reasons.insecureRedirect);
+        break;
+      case 'timeout':
+        message = m.preset.downloadFailed(value, reasons.timeout(REMOTE_LIMITS.timeoutMs / 1000));
+        break;
+      case 'too-large':
+        message = m.preset.downloadFailed(value, reasons.tooLarge(REMOTE_LIMITS.maxBytes / 1024));
+        break;
+      case 'http-status':
+        message = m.preset.downloadFailed(value, reasons.httpStatus(problem.status));
+        break;
+      case 'network':
+        message = m.preset.downloadFailed(value, problem.message);
+        break;
+      default:
+        message = presetProblemMessage(m, value, problem, deps.presets.dir);
+    }
+    io.stderr(`${message}\n`);
+    return EXIT_USAGE;
+  }
+
+  // Shown always, so what was used stays in the output, even with --trust-preset.
+  intro();
+  ui.note(answerRows(downloaded.answers, m), m.preset.remoteTitle(value));
+  if (!flags.trustPreset) {
+    if (!deps.interactive) {
+      io.stderr(`${m.preset.remoteNeedsTrust}\n`);
+      return EXIT_USAGE;
+    }
+    if (!(await deps.presets.confirmRemote())) {
+      ui.warn(m.preset.declined);
+      return EXIT_CANCELLED;
+    }
+  }
+  return { answers: downloaded.answers, url: value };
+}
+
+/**
+ * After an interactive generation, offers to save the answers as a preset (R5.1), or to
+ * keep a preset downloaded from a URL (design §7.3). Never fails the command.
+ */
+async function offerToSavePreset(
+  answers: Answers,
+  askedKeys: readonly AnswerKey[],
+  preset: LoadedPreset | undefined,
+  deps: CreateDeps,
+): Promise<void> {
+  const { m, ui } = deps;
+  const askedChoices = askedKeys.some((key) => key !== 'projectName');
+  if (!askedChoices && !preset?.url) return;
+
+  const toSave = askedChoices ? presetFromAnswers(answers) : (preset?.answers ?? {});
+  try {
+    const name = await deps.presets.askName({
+      question: askedChoices ? m.preset.offerSave : m.preset.offerSaveRemote,
+      suggested: askedChoices ? undefined : suggestedPresetName(preset?.url ?? ''),
+      exists: (candidate) => presetExists(deps.presets.dir, candidate),
+    });
+    if (name === undefined) return;
+    const file = await savePreset(deps.presets.dir, name, toSave, deps.presets.schemaUrl);
+    ui.success(m.preset.saved(name, file));
+  } catch (error) {
+    if (error instanceof CancelledError) return;
+    ui.warn(m.preset.saveFailed(error instanceof Error ? error.message : String(error)));
+  }
 }

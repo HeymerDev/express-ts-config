@@ -15,6 +15,7 @@
   },
   "files": [
     "dist",
+    "schema",
     "templates"
   ],
   "engines": {
@@ -27,6 +28,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
+    "schema": "unrun scripts/preset-schema.ts",
     "test": "vitest run",
     "test:e2e": "tsdown && vitest run -c vitest.e2e.config.ts"
   },

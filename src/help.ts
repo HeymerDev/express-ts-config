@@ -15,9 +15,13 @@ export function helpText(m: Messages, bin: string, version: string): string {
     '',
     `${h.usage}:`,
     `  ${bin} [project-name] [options]`,
+    `  ${bin} preset <list | show <name> | remove <name>>`,
     '',
     `${h.arguments}:`,
     ...table([['project-name', h.projectName]]),
+    '',
+    `${h.commands}:`,
+    ...table([['preset', h.presetCommand]]),
     '',
     `${h.options}:`,
     ...table([

@@ -1,14 +1,18 @@
+import { parseArgs } from 'node:util';
 import * as clack from '@clack/prompts';
 import pkg from '../package.json' with { type: 'json' };
-import { type CreateDeps, create } from './commands/create.js';
+import { type CreateDeps, create, type PresetDeps } from './commands/create.js';
+import { presetCommand } from './commands/preset.js';
 import { type FlagError, parseFlags, peekLang } from './config/flags.js';
 import { EXIT_OK, EXIT_USAGE } from './exit-codes.js';
 import { helpText } from './help.js';
 import { detectLang, type Messages, messages, systemLocale } from './i18n/index.js';
 import { type Io, processIo } from './io.js';
 import { spawnCommand } from './pm/run.js';
+import { presetsDir } from './presets/store.js';
 import { confirmCreate, createAsk, summary } from './prompts/create.js';
-import { plainUi, terminalUi } from './ui.js';
+import { askPresetName, confirmRemotePreset } from './prompts/preset.js';
+import { plainUi, terminalUi, type Ui } from './ui.js';
 
 export { EXIT_OK, EXIT_USAGE } from './exit-codes.js';
 export type { Io } from './io.js';
@@ -22,10 +26,20 @@ export interface RunOptions {
   interactive?: boolean;
   /** Overrides for tests. */
   create?: Partial<Pick<CreateDeps, 'ask' | 'confirm' | 'run'>>;
+  /** Output of the commands. Defaults to styled output in a terminal, plain lines otherwise. */
+  ui?: Ui;
+  /** Overrides for tests: the presets folder, `fetch` and the preset questions. */
+  presets?: Partial<PresetDeps>;
 }
 
 export const version: string = pkg.version;
 export const bin: string = pkg.name;
+
+/** JSON Schema of the preset format, published with the package (design §7.1). */
+export const presetSchemaUrl = `https://unpkg.com/${bin}@${version.split('.')[0]}/schema/preset.json`;
+
+/** First argument that runs a subcommand instead of creating a project. */
+const PRESET_COMMAND = 'preset';
 
 export function formatFlagError(m: Messages, error: FlagError): string {
   switch (error.kind) {
@@ -41,6 +55,12 @@ export function formatFlagError(m: Messages, error: FlagError): string {
 export async function run(argv: readonly string[], options: RunOptions = {}): Promise<number> {
   const io = options.io ?? processIo;
   const env = options.env ?? process.env;
+  const dir = options.presets?.dir ?? presetsDir({ env });
+
+  if (argv[0] === PRESET_COMMAND) {
+    return runPresetCommand(argv.slice(1), { io, env, locale: options.locale, dir });
+  }
+
   const result = parseFlags(argv);
   const lang = detectLang({
     flag: result.ok ? result.flags.lang : peekLang(argv),
@@ -67,7 +87,7 @@ export async function run(argv: readonly string[], options: RunOptions = {}): Pr
   return create(result.flags, {
     m,
     io,
-    ui: interactive ? terminalUi() : plainUi(io),
+    ui: options.ui ?? (interactive ? terminalUi() : plainUi(io)),
     cwd: options.cwd ?? process.cwd(),
     env,
     interactive,
@@ -80,5 +100,52 @@ export async function run(argv: readonly string[], options: RunOptions = {}): Pr
         return confirmCreate(m);
       }),
     run: options.create?.run ?? spawnCommand,
+    presets: {
+      dir,
+      schemaUrl: presetSchemaUrl,
+      fetch: options.presets?.fetch ?? fetch,
+      confirmRemote: options.presets?.confirmRemote ?? (() => confirmRemotePreset(m)),
+      askName: options.presets?.askName ?? ((input) => askPresetName(m, input)),
+    },
   });
+}
+
+/** `preset list | show <name> | remove <name>`, with `--lang` and `--help`. */
+async function runPresetCommand(
+  args: readonly string[],
+  options: {
+    io: Io;
+    env: Readonly<Record<string, string | undefined>>;
+    locale: string | undefined;
+    dir: string;
+  },
+): Promise<number> {
+  const { io } = options;
+  const m = messages(
+    detectLang({
+      flag: peekLang(args),
+      env: options.env,
+      intlLocale: options.locale ?? systemLocale(),
+    }),
+  );
+
+  let parsed: { values: { lang?: string; help?: boolean }; positionals: string[] };
+  try {
+    parsed = parseArgs({
+      args: [...args],
+      allowPositionals: true,
+      strict: true,
+      options: { lang: { type: 'string' }, help: { type: 'boolean', short: 'h' } },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    io.stderr(`${message}\n\n${m.preset.usage(bin)}\n`);
+    return EXIT_USAGE;
+  }
+
+  if (parsed.values.help) {
+    io.stdout(`${m.preset.usage(bin)}\n`);
+    return EXIT_OK;
+  }
+  return presetCommand(parsed.positionals, { m, io, dir: options.dir, bin });
 }

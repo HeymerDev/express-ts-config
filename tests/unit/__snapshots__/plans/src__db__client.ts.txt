@@ -1,0 +1,148 @@
+# src/db/client.ts
+
+4 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=prisma
+
+````
+import { PrismaPg } from '@prisma/adapter-pg';
+import type { Resource } from '../core/lifecycle.js';
+import { PrismaClient } from '../generated/prisma/client.js';
+
+let client: PrismaClient | undefined;
+
+/** The Prisma client. Use it only in repositories, after the `database` resource started. */
+export function db(): PrismaClient {
+  if (!client) throw new Error('The database is not connected');
+  return client;
+}
+
+/** Connects on start, disconnects on shutdown and answers the `db` health check. */
+export const database: Resource = {
+  name: 'db',
+  start: async (env) => {
+    client = new PrismaClient({ adapter: new PrismaPg({ connectionString: env.DATABASE_URL }) });
+    await client.$queryRaw`SELECT 1`;
+  },
+  stop: async () => {
+    await client?.$disconnect();
+    client = undefined;
+  },
+  check: async () => {
+    await db().$queryRaw`SELECT 1`;
+    return true;
+  },
+};
+````
+
+## Variant 2 (32 of 160)
+
+When: orm=drizzle
+
+````
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import pg from 'pg';
+import type { Resource } from '../core/lifecycle.js';
+import * as schema from './schema.js';
+
+export type Database = NodePgDatabase<typeof schema>;
+
+let pool: pg.Pool | undefined;
+let client: Database | undefined;
+
+/** The Drizzle client. Use it only in repositories, after the `database` resource started. */
+export function db(): Database {
+  if (!client) throw new Error('The database is not connected');
+  return client;
+}
+
+/** Connects on start, closes the pool on shutdown and answers the `db` health check. */
+export const database: Resource = {
+  name: 'db',
+  start: async (env) => {
+    pool = new pg.Pool({ connectionString: env.DATABASE_URL });
+    client = drizzle({ client: pool, schema });
+    await pool.query('SELECT 1');
+  },
+  stop: async () => {
+    await pool?.end();
+    pool = undefined;
+    client = undefined;
+  },
+  check: async () => {
+    if (!pool) return false;
+    await pool.query('SELECT 1');
+    return true;
+  },
+};
+````
+
+## Variant 3 (32 of 160)
+
+When: orm=sequelize
+
+````
+import 'reflect-metadata';
+import { Sequelize } from 'sequelize-typescript';
+import type { Resource } from '../core/lifecycle.js';
+import { models } from './models/index.js';
+
+/** Creates a Sequelize instance with every model registered. */
+export function createSequelize(url: string): Sequelize {
+  return new Sequelize(url, { dialect: 'postgres', models, logging: false });
+}
+
+let sequelize: Sequelize | undefined;
+
+/** The Sequelize instance, for transactions and raw queries. Use it only in repositories. */
+export function db(): Sequelize {
+  if (!sequelize) throw new Error('The database is not connected');
+  return sequelize;
+}
+
+/** Connects on start, closes the connections on shutdown and answers the `db` health check. */
+export const database: Resource = {
+  name: 'db',
+  start: async (env) => {
+    sequelize = createSequelize(env.DATABASE_URL);
+    await sequelize.authenticate();
+  },
+  stop: async () => {
+    await sequelize?.close();
+    sequelize = undefined;
+  },
+  check: async () => {
+    await db().authenticate();
+    return true;
+  },
+};
+````
+
+## Variant 4 (32 of 160)
+
+When: orm=mongoose
+
+````
+import mongoose from 'mongoose';
+import type { Resource } from '../core/lifecycle.js';
+
+/** Connects on start, disconnects on shutdown and answers the `db` health check. */
+export const database: Resource = {
+  name: 'db',
+  start: async (env) => {
+    // Fail in seconds, not after the 30 s default, when the database is not reachable.
+    await mongoose.connect(env.DATABASE_URL, { serverSelectionTimeoutMS: 5_000 });
+  },
+  stop: async () => {
+    await mongoose.disconnect();
+  },
+  check: async () => {
+    const { db } = mongoose.connection;
+    if (!db) return false;
+    await db.admin().ping();
+    return true;
+  },
+};
+````

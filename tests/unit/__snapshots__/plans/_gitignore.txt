@@ -1,0 +1,41 @@
+# .gitignore
+
+2 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=prisma
+
+````
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local environment (keep .env.example in git)
+.env
+.env.*
+!.env.example
+
+# Prisma client
+src/generated/
+# express-ts-config:gitignore
+````
+
+## Variant 2 (128 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none
+
+````
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local environment (keep .env.example in git)
+.env
+.env.*
+!.env.example
+
+# express-ts-config:gitignore
+````

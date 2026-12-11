@@ -147,6 +147,16 @@ describe('Drizzle (task 6.3)', () => {
     });
     expect(project.files.get('src/db/schema.ts')).toContain('// express-ts-config:tables');
   });
+
+  // drizzle-kit writes drizzle/meta/*.json in its own format (found by the task 11 E2E).
+  it('keeps the migrations out of the formatter of either linter', async () => {
+    const prettier = await generate('drizzle', 'eslint-prettier');
+    expect(prettier.project.files.get('.prettierignore')).toMatch(/^drizzle\/$/m);
+
+    const biome = await generate('drizzle', 'biome');
+    const config = JSON.parse(biome.project.files.get('biome.json') ?? '{}');
+    expect(config.files.includes).toContain('!**/drizzle');
+  });
 });
 
 describe('Sequelize (task 6.4)', () => {

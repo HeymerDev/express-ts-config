@@ -1,0 +1,15 @@
+# src/db/schema.ts
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=drizzle
+
+````
+// Tables of the app: https://orm.drizzle.team/docs/sql-schema-declaration
+// After changing them, run "pnpm db:generate" and then "pnpm db:migrate".
+
+// express-ts-config:tables
+export {};
+````

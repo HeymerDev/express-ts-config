@@ -1,0 +1,215 @@
+# AGENTS.md > Linting and formatting
+
+4 variant(s)
+
+## Variant 1 (79 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+  orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+## Linting and formatting
+
+- `pnpm lint` checks the code with ESLint (typescript-eslint with type-aware rules) and the formatting with Prettier. Run it before considering a change done.
+- `pnpm format` formats every file with Prettier.
+- Configuration: `eslint.config.js`, `.prettierrc` and `.prettierignore`.
+- Do not disable rules inline unless there is no other way; explain why in a comment if you do.
+````
+
+## Variant 2 (79 of 160)
+
+When: orm=prisma linter=biome docker=false ci=false gitHooks=false openapi=false
+  orm=prisma linter=biome docker=false ci=false gitHooks=false openapi=true
+  orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=prisma linter=biome docker=false ci=true gitHooks=false openapi=false
+  orm=prisma linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=prisma linter=biome docker=true ci=false gitHooks=false openapi=false
+  orm=prisma linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=prisma linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=prisma linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=false ci=false gitHooks=false openapi=false
+  orm=drizzle linter=biome docker=false ci=false gitHooks=false openapi=true
+  orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=false ci=true gitHooks=false openapi=false
+  orm=drizzle linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=true ci=false gitHooks=false openapi=false
+  orm=drizzle linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=drizzle linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=false ci=false gitHooks=false openapi=false
+  orm=sequelize linter=biome docker=false ci=false gitHooks=false openapi=true
+  orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=false ci=true gitHooks=false openapi=false
+  orm=sequelize linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=true ci=false gitHooks=false openapi=false
+  orm=sequelize linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=sequelize linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=false ci=false gitHooks=false openapi=false
+  orm=mongoose linter=biome docker=false ci=false gitHooks=false openapi=true
+  orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=false ci=true gitHooks=false openapi=false
+  orm=mongoose linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=true ci=false gitHooks=false openapi=false
+  orm=mongoose linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=mongoose linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=false ci=false gitHooks=false openapi=true
+  orm=none linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=none linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=none linter=biome docker=false ci=true gitHooks=false openapi=false
+  orm=none linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=none linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=none linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=false gitHooks=false openapi=false
+  orm=none linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=none linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=none linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=none linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+## Linting and formatting
+
+- `pnpm lint` checks linting, formatting and import order with Biome. Run it before considering a change done.
+- `pnpm format` applies the formatting and the safe fixes.
+- Configuration: `biome.json`.
+- Do not disable rules inline unless there is no other way; explain why in a comment if you do.
+````
+
+## Variant 3 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+## Linting and formatting
+
+- `pnpm lint` checks the code with ESLint (typescript-eslint with type-aware rules) and the formatting with Prettier. Run it before considering a change done.
+- `pnpm format` formats every file with Prettier.
+- Configuration: `eslint.config.js`, `.prettierrc` and `.prettierignore`.
+- Do not disable rules inline unless there is no other way; explain why in a comment if you do.
+
+<!-- express-ts-config:agents-sections -->
+````
+
+## Variant 4 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+## Linting and formatting
+
+- `pnpm lint` checks linting, formatting and import order with Biome. Run it before considering a change done.
+- `pnpm format` applies the formatting and the safe fixes.
+- Configuration: `biome.json`.
+- Do not disable rules inline unless there is no other way; explain why in a comment if you do.
+
+<!-- express-ts-config:agents-sections -->
+````

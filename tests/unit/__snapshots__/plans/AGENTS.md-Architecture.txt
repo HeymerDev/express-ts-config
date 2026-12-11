@@ -1,0 +1,37 @@
+# AGENTS.md > Architecture
+
+1 variant(s)
+
+## Variant 1 (160 of 160)
+
+When: every combination
+
+````
+## Architecture
+
+The code is organized by module: each feature keeps all its layers in its own folder.
+
+```
+src/
+├─ server.ts          # Entry point: loads env, starts resources, listens, graceful shutdown
+├─ app.ts             # createApp(): middlewares, modules, error handling
+├─ config/env.ts      # Environment variables, validated with Zod at startup
+├─ core/              # Shared infrastructure (errors, validation, logging, security, lifecycle)
+├─ test/app.ts        # createTestApp() and testEnv for tests
+└─ modules/
+   ├─ index.ts        # Registry of modules: [path, router]
+   └─ <module>/       # One folder per feature
+```
+
+A module named `products` has these files:
+
+- `products.routes.ts`: routes and `validate()` middleware.
+- `products.controller.ts`: reads the request, calls the service, writes the response.
+- `products.service.ts`: business logic.
+- `products.repository.ts`: data access; the only layer that talks to the database.
+- `products.schemas.ts`: Zod schemas for input and output.
+- `products.memory-repository.ts`: the same repository kept in memory, for tests.
+- `products.test.ts`: tests with Supertest, using the in-memory repository: `createTestApp({ modules: [...] })`.
+
+Each module is registered in `src/modules/index.ts`; `pnpm g module` does it for you.
+````

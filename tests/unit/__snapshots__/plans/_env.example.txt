@@ -1,0 +1,168 @@
+# .env.example
+
+6 variant(s)
+
+## Variant 1 (48 of 160)
+
+When: orm=prisma|drizzle|sequelize openapi=false
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+
+# Database connection string
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/my_api
+````
+
+## Variant 2 (48 of 160)
+
+When: orm=prisma|drizzle|sequelize openapi=true
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+
+# Serve the API docs at /docs in production too. Always on in development.
+OPENAPI_ENABLED=false
+
+# Database connection string
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/my_api
+````
+
+## Variant 3 (16 of 160)
+
+When: orm=mongoose openapi=false
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+
+# Database connection string
+DATABASE_URL=mongodb://localhost:27017/my_api
+````
+
+## Variant 4 (16 of 160)
+
+When: orm=mongoose openapi=true
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+
+# Serve the API docs at /docs in production too. Always on in development.
+OPENAPI_ENABLED=false
+
+# Database connection string
+DATABASE_URL=mongodb://localhost:27017/my_api
+````
+
+## Variant 5 (16 of 160)
+
+When: orm=none openapi=false
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+````
+
+## Variant 6 (16 of 160)
+
+When: orm=none openapi=true
+
+````
+# development | test | production
+NODE_ENV=development
+
+# Port the server listens on
+PORT=3000
+
+# fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info
+
+# Allowed origins, comma-separated (https://app.example.com), or * for any
+CORS_ORIGIN=*
+
+# Rate limit window in milliseconds
+RATE_LIMIT_WINDOW_MS=60000
+
+# Requests allowed per client in each window
+RATE_LIMIT_MAX=100
+
+# Serve the API docs at /docs in production too. Always on in development.
+OPENAPI_ENABLED=false
+````

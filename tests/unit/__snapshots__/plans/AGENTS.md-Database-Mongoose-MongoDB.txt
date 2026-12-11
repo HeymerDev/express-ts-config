@@ -1,0 +1,20 @@
+# AGENTS.md > Database (Mongoose + MongoDB)
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=mongoose
+
+````
+## Database (Mongoose + MongoDB)
+
+- `DATABASE_URL` in `.env` points to the database.
+- The connection is the `database` resource in `src/db/client.ts`: it connects when the server starts, `GET /health` reports it as `db`, and it is closed on shutdown.
+- Only repositories (`<module>.repository.ts`) use the database. Services call repositories and never import the ORM.
+- Tests use `createTestApp()` from `src/test/app.ts`, which does not connect to the database.
+- Define each model with `mongoose.model()` next to the repository that uses it.
+- MongoDB has no migrations: schema changes are handled in code.
+
+<!-- express-ts-config:agents-sections -->
+````

@@ -1,0 +1,29 @@
+# AGENTS.md > API docs (OpenAPI)
+
+2 variant(s)
+
+## Variant 1 (64 of 160)
+
+When: orm=prisma|drizzle|sequelize|mongoose openapi=true
+
+````
+## API docs (OpenAPI)
+
+- Swagger UI is served at `/docs` and the document at `/docs/openapi.json`, outside production or with `OPENAPI_ENABLED=true`.
+- The document is generated from Zod schemas, never written by hand. Each module documents its routes in `<module>.docs.ts` with `registry.registerPath()`, reusing the schemas from `<module>.schemas.ts` that `validate()` uses.
+- Add each `register<Module>Docs` function to the list in `src/docs/openapi.ts`.
+````
+
+## Variant 2 (16 of 160)
+
+When: orm=none openapi=true
+
+````
+## API docs (OpenAPI)
+
+- Swagger UI is served at `/docs` and the document at `/docs/openapi.json`, outside production or with `OPENAPI_ENABLED=true`.
+- The document is generated from Zod schemas, never written by hand. Each module documents its routes in `<module>.docs.ts` with `registry.registerPath()`, reusing the schemas from `<module>.schemas.ts` that `validate()` uses.
+- Add each `register<Module>Docs` function to the list in `src/docs/openapi.ts`.
+
+<!-- express-ts-config:agents-sections -->
+````

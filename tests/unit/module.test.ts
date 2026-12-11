@@ -209,7 +209,8 @@ describe('generate module', () => {
     expect(cli.stderr()).toContain('prettier --write src/modules/order-items/');
   });
 
-  it('leaves no token in any file, for every ORM', async () => {
+  // Creates five projects, so it gets more than the default 5 s.
+  it('leaves no token in any file, for every ORM', { timeout: 30_000 }, async () => {
     for (const orm of ['prisma', 'drizzle', 'sequelize', 'mongoose', 'none'] as const) {
       await rm(path.join(cwd, 'api'), { recursive: true, force: true });
       const dir = await createProject(orm);

@@ -1,0 +1,720 @@
+# (plan steps)
+
+14 variant(s)
+
+## Variant 1 (8 of 160)
+
+When: orm=prisma docker=false openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [
+    "db:generate"
+  ],
+  "nextSteps": []
+}
+````
+
+## Variant 2 (8 of 160)
+
+When: orm=prisma docker=false openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [
+    "db:generate"
+  ],
+  "nextSteps": []
+}
+````
+
+## Variant 3 (8 of 160)
+
+When: orm=prisma docker=true openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [
+    "db:generate"
+  ],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 4 (8 of 160)
+
+When: orm=prisma docker=true openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [
+    "db:generate"
+  ],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 5 (16 of 160)
+
+When: orm=drizzle|sequelize docker=false openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````
+
+## Variant 6 (16 of 160)
+
+When: orm=drizzle|sequelize docker=false openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````
+
+## Variant 7 (16 of 160)
+
+When: orm=drizzle|sequelize docker=true openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 8 (16 of 160)
+
+When: orm=drizzle|sequelize docker=true openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "postgresql://postgres:postgres@localhost:5432/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 9 (8 of 160)
+
+When: orm=mongoose docker=false openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "mongodb://localhost:27017/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````
+
+## Variant 10 (8 of 160)
+
+When: orm=mongoose docker=false openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "mongodb://localhost:27017/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````
+
+## Variant 11 (8 of 160)
+
+When: orm=mongoose docker=true openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "mongodb://localhost:27017/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 12 (8 of 160)
+
+When: orm=mongoose docker=true openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    },
+    {
+      "name": "DATABASE_URL",
+      "example": "mongodb://localhost:27017/my_api",
+      "comment": "Database connection string"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": [
+    "docker compose up -d"
+  ]
+}
+````
+
+## Variant 13 (16 of 160)
+
+When: orm=none openapi=false
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````
+
+## Variant 14 (16 of 160)
+
+When: orm=none openapi=true
+
+````
+{
+  "env": [
+    {
+      "name": "NODE_ENV",
+      "example": "development",
+      "comment": "development | test | production"
+    },
+    {
+      "name": "PORT",
+      "example": "3000",
+      "comment": "Port the server listens on"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "example": "info",
+      "comment": "fatal | error | warn | info | debug | trace | silent"
+    },
+    {
+      "name": "CORS_ORIGIN",
+      "example": "*",
+      "comment": "Allowed origins, comma-separated (https://app.example.com), or * for any"
+    },
+    {
+      "name": "RATE_LIMIT_WINDOW_MS",
+      "example": "60000",
+      "comment": "Rate limit window in milliseconds"
+    },
+    {
+      "name": "RATE_LIMIT_MAX",
+      "example": "100",
+      "comment": "Requests allowed per client in each window"
+    },
+    {
+      "name": "OPENAPI_ENABLED",
+      "example": "false",
+      "comment": "Serve the API docs at /docs in production too. Always on in development."
+    }
+  ],
+  "afterInstall": [],
+  "nextSteps": []
+}
+````

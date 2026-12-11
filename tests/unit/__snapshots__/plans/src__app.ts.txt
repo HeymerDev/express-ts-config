@@ -1,0 +1,89 @@
+# src/app.ts
+
+2 variant(s)
+
+## Variant 1 (80 of 160)
+
+When: openapi=false
+
+````
+import express, { type Express } from 'express';
+import type { Logger } from 'pino';
+import type { Env } from './config/env.js';
+import { errorHandler, notFoundHandler } from './core/error-handler.js';
+import { requestLogger } from './core/logger.js';
+import { security } from './core/security.js';
+import { modules as allModules, type ModuleList } from './modules/index.js';
+// express-ts-config:app-imports
+
+export interface AppDeps {
+  env: Env;
+  logger: Logger;
+  /** Modules to mount. Defaults to every module in `modules/index.ts`; tests can pass their own. */
+  modules?: ModuleList;
+}
+
+export function createApp({ env, logger, modules = allModules }: AppDeps): Express {
+  const app = express();
+
+  app.use(requestLogger(logger));
+  app.use(...security(env));
+  app.use(express.json({ limit: '1mb' }));
+  // express-ts-config:app-middlewares
+
+  for (const [path, router] of modules) {
+    app.use(path, router);
+  }
+  // express-ts-config:app-routes
+
+  app.use(notFoundHandler);
+  app.use(errorHandler({ isProduction: env.NODE_ENV === 'production' }));
+
+  return app;
+}
+````
+
+## Variant 2 (80 of 160)
+
+When: openapi=true
+
+````
+import express, { type Express } from 'express';
+import type { Logger } from 'pino';
+import type { Env } from './config/env.js';
+import { errorHandler, notFoundHandler } from './core/error-handler.js';
+import { requestLogger } from './core/logger.js';
+import { security } from './core/security.js';
+import { docsRouter } from './docs/docs.router.js';
+import { modules as allModules, type ModuleList } from './modules/index.js';
+// express-ts-config:app-imports
+
+export interface AppDeps {
+  env: Env;
+  logger: Logger;
+  /** Modules to mount. Defaults to every module in `modules/index.ts`; tests can pass their own. */
+  modules?: ModuleList;
+}
+
+export function createApp({ env, logger, modules = allModules }: AppDeps): Express {
+  const app = express();
+
+  app.use(requestLogger(logger));
+  app.use(...security(env));
+  app.use(express.json({ limit: '1mb' }));
+  // express-ts-config:app-middlewares
+
+  for (const [path, router] of modules) {
+    app.use(path, router);
+  }
+  if (env.NODE_ENV !== 'production' || env.OPENAPI_ENABLED) {
+    app.use('/docs', docsRouter());
+  }
+  // express-ts-config:app-routes
+
+  app.use(notFoundHandler);
+  app.use(errorHandler({ isProduction: env.NODE_ENV === 'production' }));
+
+  return app;
+}
+````

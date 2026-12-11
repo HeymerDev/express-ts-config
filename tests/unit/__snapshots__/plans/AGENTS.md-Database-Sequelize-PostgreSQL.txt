@@ -1,0 +1,22 @@
+# AGENTS.md > Database (Sequelize + PostgreSQL)
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=sequelize
+
+````
+## Database (Sequelize + PostgreSQL)
+
+- `DATABASE_URL` in `.env` points to the database.
+- The connection is the `database` resource in `src/db/client.ts`: it connects when the server starts, `GET /health` reports it as `db`, and it is closed on shutdown.
+- Only repositories (`<module>.repository.ts`) use the database. Services call repositories and never import the ORM.
+- Tests use `createTestApp()` from `src/test/app.ts`, which does not connect to the database.
+- Models are classes with `sequelize-typescript` decorators in `src/db/models/`. Register each one in `src/db/models/index.ts`.
+- Always give the column type: `@Column(DataType.STRING)`, never a bare `@Column`. The dev server does not emit decorator metadata, so the type cannot be inferred.
+- Migrations live in `src/db/migrations/` and export `up` and `down` (see `Migration` in `src/db/migrate.ts`).
+- `pnpm db:migrate`: apply pending migrations. `pnpm db:migrate:undo`: revert the last one.
+
+<!-- express-ts-config:agents-sections -->
+````

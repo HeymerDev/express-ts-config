@@ -1,0 +1,3043 @@
+# .express-ts-config.json
+
+160 variant(s)
+
+## Variant 1 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 2 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 3 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 4 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 5 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 6 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 7 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 8 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 9 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 10 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 11 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 12 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 13 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 14 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 15 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 16 (1 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 17 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 18 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 19 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 20 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 21 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 22 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 23 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 24 (1 of 160)
+
+When: orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 25 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 26 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 27 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 28 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 29 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 30 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 31 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 32 (1 of 160)
+
+When: orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "prisma",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 33 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 34 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 35 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 36 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 37 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 38 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 39 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 40 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 41 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 42 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 43 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 44 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 45 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 46 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 47 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 48 (1 of 160)
+
+When: orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 49 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 50 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 51 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 52 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 53 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 54 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 55 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 56 (1 of 160)
+
+When: orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 57 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 58 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 59 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 60 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 61 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 62 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 63 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 64 (1 of 160)
+
+When: orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "drizzle",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 65 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 66 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 67 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 68 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 69 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 70 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 71 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 72 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 73 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 74 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 75 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 76 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 77 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 78 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 79 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 80 (1 of 160)
+
+When: orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 81 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 82 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 83 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 84 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 85 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 86 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 87 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 88 (1 of 160)
+
+When: orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 89 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 90 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 91 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 92 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 93 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 94 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 95 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 96 (1 of 160)
+
+When: orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "sequelize",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 97 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 98 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 99 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 100 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 101 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 102 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 103 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 104 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 105 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 106 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 107 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 108 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 109 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 110 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 111 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 112 (1 of 160)
+
+When: orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 113 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 114 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 115 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 116 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 117 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 118 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 119 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 120 (1 of 160)
+
+When: orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 121 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 122 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 123 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 124 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 125 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 126 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 127 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 128 (1 of 160)
+
+When: orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "mongoose",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 129 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 130 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 131 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 132 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 133 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 134 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 135 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 136 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 137 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 138 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 139 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 140 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 141 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 142 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 143 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 144 (1 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "eslint-prettier",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 145 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 146 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 147 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 148 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 149 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 150 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 151 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 152 (1 of 160)
+
+When: orm=none linter=biome docker=false ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": false,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 153 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=false gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 154 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=false gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 155 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=false gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 156 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=false gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": false,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 157 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=true gitHooks=false openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 158 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=true gitHooks=false openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": false,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 159 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=true gitHooks=true openapi=false
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": false,
+    "packageManager": "pnpm"
+  }
+}
+````
+
+## Variant 160 (1 of 160)
+
+When: orm=none linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+{
+  "cliVersion": "1.0.0",
+  "answers": {
+    "orm": "none",
+    "linter": "biome",
+    "docker": true,
+    "ci": true,
+    "gitHooks": true,
+    "openapi": true,
+    "packageManager": "pnpm"
+  }
+}
+````

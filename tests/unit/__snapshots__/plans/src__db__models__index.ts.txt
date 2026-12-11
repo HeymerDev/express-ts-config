@@ -1,0 +1,21 @@
+# src/db/models/index.ts
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=sequelize
+
+````
+import type { ModelCtor } from 'sequelize-typescript';
+// express-ts-config:model-imports
+
+/**
+ * Every model of the app. A model that is not here is not registered.
+ * Declare the type of each column (`@Column(DataType.STRING)`): the dev server does not
+ * emit decorator metadata, so types cannot be inferred from the TypeScript types.
+ */
+export const models: ModelCtor[] = [
+  // express-ts-config:models
+];
+````

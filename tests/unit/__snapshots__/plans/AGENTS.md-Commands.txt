@@ -1,0 +1,20 @@
+# AGENTS.md > Commands
+
+1 variant(s)
+
+## Variant 1 (160 of 160)
+
+When: every combination
+
+````
+## Commands
+
+- `pnpm dev`: start the server with reload on changes.
+- `pnpm test`: run the tests (Vitest).
+- `pnpm typecheck`: type-check with `tsc`.
+- `pnpm build`: compile to `dist/`.
+- `pnpm start`: run the compiled server.
+- `pnpm g module <name>`: add a module (`pnpm g module order-items`). Use it instead of creating the files by hand.
+
+Run `pnpm typecheck` and `pnpm test` before considering a change done.
+````

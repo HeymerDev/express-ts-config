@@ -1,0 +1,61 @@
+# Plans of the 160 combinations
+
+(plan steps): 14 variant(s), in every combination
+.dockerignore: 2 variant(s), in docker=true
+.env.example: 6 variant(s), in every combination
+.express-ts-config.json: 160 variant(s), in every combination
+.gitattributes: 1 variant(s), in every combination
+.github/workflows/ci.yml: 4 variant(s), in ci=true
+.gitignore: 2 variant(s), in every combination
+.prettierignore: 2 variant(s), in linter=eslint-prettier
+.prettierrc: 1 variant(s), in linter=eslint-prettier
+AGENTS.md > (sections): 80 variant(s), in every combination
+AGENTS.md > (top): 1 variant(s), in every combination
+AGENTS.md > API docs (OpenAPI): 2 variant(s), in openapi=true
+AGENTS.md > Architecture: 1 variant(s), in every combination
+AGENTS.md > Commands: 1 variant(s), in every combination
+AGENTS.md > Continuous integration: 3 variant(s), in ci=true
+AGENTS.md > Conventions: 1 variant(s), in every combination
+AGENTS.md > Database (Drizzle + PostgreSQL): 1 variant(s), in orm=drizzle
+AGENTS.md > Database (Mongoose + MongoDB): 1 variant(s), in orm=mongoose
+AGENTS.md > Database (Prisma + PostgreSQL): 1 variant(s), in orm=prisma
+AGENTS.md > Database (Sequelize + PostgreSQL): 1 variant(s), in orm=sequelize
+AGENTS.md > Docker: 3 variant(s), in docker=true
+AGENTS.md > Git hooks: 2 variant(s), in gitHooks=true
+AGENTS.md > Linting and formatting: 4 variant(s), in every combination
+CLAUDE.md: 1 variant(s), in every combination
+Dockerfile: 2 variant(s), in docker=true
+biome.json: 2 variant(s), in linter=biome
+docker-compose.yml: 2 variant(s), in orm=prisma|drizzle|sequelize|mongoose docker=true
+drizzle.config.ts: 1 variant(s), in orm=drizzle
+eslint.config.js: 2 variant(s), in linter=eslint-prettier
+lefthook.yml: 2 variant(s), in gitHooks=true
+package.json: 40 variant(s), in every combination
+pnpm-workspace.yaml: 8 variant(s), in every combination
+prisma.config.ts: 1 variant(s), in orm=prisma
+prisma/schema.prisma: 1 variant(s), in orm=prisma
+src/app.ts: 2 variant(s), in every combination
+src/config/env.ts: 4 variant(s), in every combination
+src/core/error-handler.ts: 1 variant(s), in every combination
+src/core/errors.ts: 1 variant(s), in every combination
+src/core/lifecycle.ts: 2 variant(s), in every combination
+src/core/logger.ts: 1 variant(s), in every combination
+src/core/security.ts: 1 variant(s), in every combination
+src/core/validate.ts: 1 variant(s), in every combination
+src/db/client.ts: 4 variant(s), in orm=prisma|drizzle|sequelize|mongoose
+src/db/migrate.ts: 1 variant(s), in orm=sequelize
+src/db/models/index.ts: 1 variant(s), in orm=sequelize
+src/db/schema.ts: 1 variant(s), in orm=drizzle
+src/docs/docs.router.ts: 1 variant(s), in openapi=true
+src/docs/docs.test.ts: 1 variant(s), in openapi=true
+src/docs/openapi.ts: 1 variant(s), in openapi=true
+src/modules/health/health.docs.ts: 1 variant(s), in openapi=true
+src/modules/health/health.routes.ts: 1 variant(s), in every combination
+src/modules/health/health.schemas.ts: 1 variant(s), in every combination
+src/modules/health/health.test.ts: 1 variant(s), in every combination
+src/modules/index.ts: 1 variant(s), in every combination
+src/server.ts: 1 variant(s), in every combination
+src/test/app.ts: 3 variant(s), in every combination
+tsconfig.build.json: 1 variant(s), in every combination
+tsconfig.json: 2 variant(s), in every combination
+vitest.config.ts: 1 variant(s), in every combination

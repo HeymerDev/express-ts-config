@@ -1,0 +1,53 @@
+# docker-compose.yml
+
+2 variant(s)
+
+## Variant 1 (48 of 160)
+
+When: orm=prisma|drizzle|sequelize docker=true
+
+````
+# Local database for development. Start it with: docker compose up -d
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: my_api
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d my_api']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
+````
+
+## Variant 2 (16 of 160)
+
+When: orm=mongoose docker=true
+
+````
+# Local database for development. Start it with: docker compose up -d
+services:
+  db:
+    image: mongo:8
+    ports:
+      - '27017:27017'
+    volumes:
+      - db-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.runCommand({ ping: 1 })']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
+````

@@ -1,0 +1,17 @@
+# vitest.config.ts
+
+1 variant(s)
+
+## Variant 1 (160 of 160)
+
+When: every combination
+
+````
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
+});
+````

@@ -1,0 +1,32 @@
+# lefthook.yml
+
+2 variant(s)
+
+## Variant 1 (40 of 160)
+
+When: linter=eslint-prettier gitHooks=true
+
+````
+# Git hooks: https://lefthook.dev
+# Installed with the dependencies. Skip them once with: git commit --no-verify
+pre-commit:
+  jobs:
+    - name: eslint
+      glob: '*.{js,ts}'
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+    - name: prettier
+      run: pnpm exec prettier --check --ignore-unknown {staged_files}
+````
+
+## Variant 2 (40 of 160)
+
+When: linter=biome gitHooks=true
+
+````
+# Git hooks: https://lefthook.dev
+# Installed with the dependencies. Skip them once with: git commit --no-verify
+pre-commit:
+  jobs:
+    - name: biome
+      run: pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+````

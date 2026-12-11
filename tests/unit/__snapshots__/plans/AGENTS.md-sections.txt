@@ -1,0 +1,1107 @@
+# AGENTS.md > (sections)
+
+80 variant(s)
+
+## Variant 1 (2 of 160)
+
+When: orm=prisma docker=false ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 2 (2 of 160)
+
+When: orm=prisma docker=false ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 3 (2 of 160)
+
+When: orm=prisma docker=false ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 4 (2 of 160)
+
+When: orm=prisma docker=false ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 5 (2 of 160)
+
+When: orm=prisma docker=false ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 6 (2 of 160)
+
+When: orm=prisma docker=false ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 7 (2 of 160)
+
+When: orm=prisma docker=false ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 8 (2 of 160)
+
+When: orm=prisma docker=false ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 9 (2 of 160)
+
+When: orm=prisma docker=true ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 10 (2 of 160)
+
+When: orm=prisma docker=true ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 11 (2 of 160)
+
+When: orm=prisma docker=true ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 12 (2 of 160)
+
+When: orm=prisma docker=true ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 13 (2 of 160)
+
+When: orm=prisma docker=true ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 14 (2 of 160)
+
+When: orm=prisma docker=true ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 15 (2 of 160)
+
+When: orm=prisma docker=true ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 16 (2 of 160)
+
+When: orm=prisma docker=true ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Prisma + PostgreSQL)
+````
+
+## Variant 17 (2 of 160)
+
+When: orm=drizzle docker=false ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 18 (2 of 160)
+
+When: orm=drizzle docker=false ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 19 (2 of 160)
+
+When: orm=drizzle docker=false ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 20 (2 of 160)
+
+When: orm=drizzle docker=false ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 21 (2 of 160)
+
+When: orm=drizzle docker=false ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 22 (2 of 160)
+
+When: orm=drizzle docker=false ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 23 (2 of 160)
+
+When: orm=drizzle docker=false ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 24 (2 of 160)
+
+When: orm=drizzle docker=false ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 25 (2 of 160)
+
+When: orm=drizzle docker=true ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 26 (2 of 160)
+
+When: orm=drizzle docker=true ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 27 (2 of 160)
+
+When: orm=drizzle docker=true ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 28 (2 of 160)
+
+When: orm=drizzle docker=true ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 29 (2 of 160)
+
+When: orm=drizzle docker=true ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 30 (2 of 160)
+
+When: orm=drizzle docker=true ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 31 (2 of 160)
+
+When: orm=drizzle docker=true ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 32 (2 of 160)
+
+When: orm=drizzle docker=true ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Drizzle + PostgreSQL)
+````
+
+## Variant 33 (2 of 160)
+
+When: orm=sequelize docker=false ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 34 (2 of 160)
+
+When: orm=sequelize docker=false ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 35 (2 of 160)
+
+When: orm=sequelize docker=false ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 36 (2 of 160)
+
+When: orm=sequelize docker=false ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 37 (2 of 160)
+
+When: orm=sequelize docker=false ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 38 (2 of 160)
+
+When: orm=sequelize docker=false ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 39 (2 of 160)
+
+When: orm=sequelize docker=false ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 40 (2 of 160)
+
+When: orm=sequelize docker=false ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 41 (2 of 160)
+
+When: orm=sequelize docker=true ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 42 (2 of 160)
+
+When: orm=sequelize docker=true ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 43 (2 of 160)
+
+When: orm=sequelize docker=true ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 44 (2 of 160)
+
+When: orm=sequelize docker=true ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 45 (2 of 160)
+
+When: orm=sequelize docker=true ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 46 (2 of 160)
+
+When: orm=sequelize docker=true ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 47 (2 of 160)
+
+When: orm=sequelize docker=true ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 48 (2 of 160)
+
+When: orm=sequelize docker=true ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Sequelize + PostgreSQL)
+````
+
+## Variant 49 (2 of 160)
+
+When: orm=mongoose docker=false ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 50 (2 of 160)
+
+When: orm=mongoose docker=false ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 51 (2 of 160)
+
+When: orm=mongoose docker=false ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 52 (2 of 160)
+
+When: orm=mongoose docker=false ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 53 (2 of 160)
+
+When: orm=mongoose docker=false ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 54 (2 of 160)
+
+When: orm=mongoose docker=false ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 55 (2 of 160)
+
+When: orm=mongoose docker=false ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 56 (2 of 160)
+
+When: orm=mongoose docker=false ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 57 (2 of 160)
+
+When: orm=mongoose docker=true ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 58 (2 of 160)
+
+When: orm=mongoose docker=true ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 59 (2 of 160)
+
+When: orm=mongoose docker=true ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 60 (2 of 160)
+
+When: orm=mongoose docker=true ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 61 (2 of 160)
+
+When: orm=mongoose docker=true ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 62 (2 of 160)
+
+When: orm=mongoose docker=true ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 63 (2 of 160)
+
+When: orm=mongoose docker=true ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 64 (2 of 160)
+
+When: orm=mongoose docker=true ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+## Database (Mongoose + MongoDB)
+````
+
+## Variant 65 (2 of 160)
+
+When: orm=none docker=false ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+````
+
+## Variant 66 (2 of 160)
+
+When: orm=none docker=false ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## API docs (OpenAPI)
+````
+
+## Variant 67 (2 of 160)
+
+When: orm=none docker=false ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+````
+
+## Variant 68 (2 of 160)
+
+When: orm=none docker=false ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Git hooks
+## API docs (OpenAPI)
+````
+
+## Variant 69 (2 of 160)
+
+When: orm=none docker=false ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+````
+
+## Variant 70 (2 of 160)
+
+When: orm=none docker=false ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## API docs (OpenAPI)
+````
+
+## Variant 71 (2 of 160)
+
+When: orm=none docker=false ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+````
+
+## Variant 72 (2 of 160)
+
+When: orm=none docker=false ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+````
+
+## Variant 73 (2 of 160)
+
+When: orm=none docker=true ci=false gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+````
+
+## Variant 74 (2 of 160)
+
+When: orm=none docker=true ci=false gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## API docs (OpenAPI)
+````
+
+## Variant 75 (2 of 160)
+
+When: orm=none docker=true ci=false gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+````
+
+## Variant 76 (2 of 160)
+
+When: orm=none docker=true ci=false gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Git hooks
+## API docs (OpenAPI)
+````
+
+## Variant 77 (2 of 160)
+
+When: orm=none docker=true ci=true gitHooks=false openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+````
+
+## Variant 78 (2 of 160)
+
+When: orm=none docker=true ci=true gitHooks=false openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## API docs (OpenAPI)
+````
+
+## Variant 79 (2 of 160)
+
+When: orm=none docker=true ci=true gitHooks=true openapi=false
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+````
+
+## Variant 80 (2 of 160)
+
+When: orm=none docker=true ci=true gitHooks=true openapi=true
+
+````
+## Commands
+## Architecture
+## Conventions
+## Linting and formatting
+## Docker
+## Continuous integration
+## Git hooks
+## API docs (OpenAPI)
+````

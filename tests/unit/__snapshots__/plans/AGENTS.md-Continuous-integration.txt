@@ -1,0 +1,50 @@
+# AGENTS.md > Continuous integration
+
+3 variant(s)
+
+## Variant 1 (64 of 160)
+
+When: orm=prisma|drizzle|sequelize|mongoose ci=true
+
+````
+## Continuous integration
+
+- `.github/workflows/ci.yml` runs install, typecheck, lint, test and build on Node.js 22, 24, 26 for every push to `main` and every pull request.
+- The workflow starts a database service that matches `testEnv` in `src/test/app.ts`, so integration tests can connect to it.
+- Keep it green: run the same commands locally before pushing.
+````
+
+## Variant 2 (4 of 160)
+
+When: orm=none ci=true gitHooks=false openapi=false
+
+````
+## Continuous integration
+
+- `.github/workflows/ci.yml` runs install, typecheck, lint, test and build on Node.js 22, 24, 26 for every push to `main` and every pull request.
+- Keep it green: run the same commands locally before pushing.
+
+<!-- express-ts-config:agents-sections -->
+````
+
+## Variant 3 (12 of 160)
+
+When: orm=none linter=eslint-prettier docker=false ci=true gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=false ci=true gitHooks=false openapi=true
+  orm=none linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=none linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+## Continuous integration
+
+- `.github/workflows/ci.yml` runs install, typecheck, lint, test and build on Node.js 22, 24, 26 for every push to `main` and every pull request.
+- Keep it green: run the same commands locally before pushing.
+````

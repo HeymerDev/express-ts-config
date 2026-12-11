@@ -1,3 +1,4 @@
+import { editJson } from '../../engine/json.js';
 import { deps } from '../../versions.js';
 import { pieceFiles } from '../template-files.js';
 import type { Piece } from '../types.js';
@@ -19,6 +20,27 @@ export const drizzlePiece: Piece = {
   }),
   env: (ctx) => databaseEnv(postgresUrls(ctx)),
   anchors: (ctx) => databaseAnchors(postgresUrls(ctx)),
+  // drizzle-kit rewrites drizzle/meta/*.json in its own format on every `db:generate`,
+  // so the migrations stay out of the formatter. They are committed, unlike gitignored output.
+  edits: (ctx) =>
+    ctx.answers.linter === 'biome'
+      ? [
+          {
+            file: 'biome.json',
+            update: (content) =>
+              editJson(content, (biome) => {
+                const files = biome.files as { includes: string[] };
+                files.includes.push('!**/drizzle');
+              }),
+          },
+        ]
+      : [
+          {
+            file: '.prettierignore',
+            update: (content) =>
+              `${content.trimEnd()}\n# Migrations written by drizzle-kit\ndrizzle/\n`,
+          },
+        ],
   agentsDoc: ({ vars }) =>
     [
       '## Database (Drizzle + PostgreSQL)',

@@ -1,0 +1,26 @@
+# prisma/schema.prisma
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=prisma
+
+````
+// Prisma schema: https://pris.ly/d/prisma-schema
+// After changing it, run "pnpm db:migrate" to create a migration and then
+// "pnpm db:generate" to update the client in src/generated/prisma/.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// express-ts-config:models
+````

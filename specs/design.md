@@ -368,7 +368,7 @@ Todas las piezas ORM aportan lo mismo:
 | ORM | Archivos | Scripts | Notas |
 |---|---|---|---|
 | Prisma 7 | `prisma/schema.prisma`, `prisma.config.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:deploy`, `db:studio` | Generador `prisma-client` con salida en `src/generated/prisma/` (ignorada en git y en ESLint) y adaptador `@prisma/adapter-pg`. `prisma generate` en los pasos finales (§5.7). La URL va en `prisma.config.ts`, que carga `.env`. |
-| Drizzle | `drizzle.config.ts`, `src/db/schema.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | Driver `pg`; migraciones en `drizzle/`. |
+| Drizzle | `drizzle.config.ts`, `src/db/schema.ts`, `src/db/client.ts` | `db:generate`, `db:migrate`, `db:studio` | Driver `pg`; migraciones en `drizzle/`, fuera del formateador (`.prettierignore` o `files.includes` de Biome) porque `drizzle-kit` reescribe `drizzle/meta/*.json` con su propio formato. |
 | Sequelize | `src/db/client.ts`, `src/db/models/index.ts`, `src/db/migrate.ts` | `db:migrate`, `db:migrate:undo` (umzug) | `sequelize-typescript` sobre Sequelize 6. Los modelos se registran en una lista explícita (cargar por ruta no funciona con ESM). Solo `experimentalDecorators`, y solo con esta pieza; sin `emitDecoratorMetadata`, porque `tsx` no emite metadatos y así desarrollo y producción se comportan igual. Por eso las columnas llevan siempre tipo explícito (`@Column(DataType.STRING)`, R7.5). Las migraciones se registran sin extensión, para que valgan igual desde `src/` (`.ts`) y desde `dist/` (`.js`). |
 | Mongoose | `src/db/client.ts` | — | Sin migraciones. `serverSelectionTimeoutMS` de 5 s, para no esperar 30 s si la base no responde. |
 
@@ -523,6 +523,23 @@ Combinaciones: 5 ORMs × 2 linters × 2⁴ (docker, ci, hooks, openapi) = 160. L
 Las 10 combinaciones están en `tests/e2e/combinations.e2e.test.ts` y corren con `E2E_FULL=1`; el proyecto mínimo, en `create.e2e.test.ts`.
 
 Matriz del CI del CLI: Ubuntu, Windows y macOS × Node 22 y 24 para unitarias y snapshot; E2E completo en Ubuntu; E2E mínimo en Windows. Los E2E con base de datos usan servicios de GitHub Actions (Postgres, MongoDB) y además prueban `generate module`.
+
+### 12.1 Decisiones de implementación (tarea 11)
+
+- **Snapshots (`tests/unit/plans.test.ts`):** genera el plan de las 160 combinaciones (`pnpm`, versión fija `1.0.0`) y guarda un snapshot por archivo en `tests/unit/__snapshots__/plans/`, con cada contenido distinto una sola vez y la condición que lo produce (`orm=none openapi=true`). `AGENTS.md` se guarda por sección (`## `), más el orden de sus secciones, porque junta una sección por pieza. Los pasos que no son archivos (variables de entorno, `afterInstall`, siguientes pasos) van en `(plan steps)`. `index.txt` lista cada archivo y cuándo aparece. Se actualizan con `pnpm test -u`; un test falla si queda el snapshot de un archivo que ya no se genera.
+- **Cuándo corre cada E2E:**
+
+| E2E | Push y PR | Diario y manual |
+|---|---|---|
+| Proyecto mínimo + `generate module` (`create`) | Ubuntu y Windows | Ubuntu y Windows |
+| Cada ORM contra su base, con un módulo generado (`orms`) | Ubuntu | Ubuntu |
+| Presets, sin red (`network`), tiempo de generación (`performance`), linters | Ubuntu y Windows | Ubuntu y Windows |
+| 10 combinaciones ORM × linter con módulos (`combinations`) | — | Ubuntu |
+| Imagen Docker (`docker`) | — | Ubuntu |
+
+- **Bases en los E2E:** cada ORM usa una base propia con nombre aleatorio, creada y borrada por el test (`tests/e2e/databases.ts`, con `pg` como devDependency del repo del CLI; MongoDB se borra con el `mongoose` del proyecto). Así Prisma no encuentra tablas de otro ORM y las pruebas se pueden repetir. Tras `generate module` se ejecuta la migración del ORM y se prueba el CRUD contra la base.
+- **Tiempo de generación (NF3):** `performance.e2e.test.ts` mide el CLI compilado de punta a punta (arranque de Node, plantillas, escritura y `git init`, sin instalar) con todas las piezas, para cada ORM, y falla si pasa de 5 s. Hoy tarda entre 0,6 y 0,9 s.
+- **Sin red (R15.1):** `network.e2e.test.ts` ejecuta el CLI con un módulo precargado (`node --import`) que registra y bloquea toda conexión, consulta DNS y `fetch`. Crear cada ORM con todas las piezas, `generate module`, `preset list`, `--help` y `--version` no hacen ningún intento; con `--preset <url>` el único intento es esa URL. Un caso de control comprueba que el bloqueo detecta el acceso.
 
 ## 13. Trazabilidad
 

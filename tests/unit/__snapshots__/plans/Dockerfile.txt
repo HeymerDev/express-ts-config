@@ -1,0 +1,92 @@
+# Dockerfile
+
+2 variant(s)
+
+## Variant 1 (16 of 160)
+
+When: orm=prisma docker=true
+
+````
+# Production image. Build: docker build -t my-api .
+# Run with the variables of .env: docker run --env-file .env -p 3000:3000 <image>
+
+ARG NODE_VERSION=26
+
+FROM node:${NODE_VERSION}-slim AS base
+WORKDIR /app
+RUN npm install --global pnpm@11
+
+# Every dependency, to compile
+FROM base AS deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# TypeScript compiled to dist/
+FROM deps AS build
+COPY . .
+RUN pnpm db:generate
+# express-ts-config:docker-build
+RUN pnpm build
+
+# Production dependencies only
+FROM base AS prod-deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --prod
+
+# Final image: production dependencies and compiled code, run by the non-root "node" user
+FROM node:${NODE_VERSION}-slim
+ENV NODE_ENV=production
+ENV PORT=3000
+WORKDIR /app
+COPY --chown=node:node package.json ./
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "-e", "fetch('http://localhost:' + (process.env.PORT ?? 3000) + '/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+CMD ["node", "dist/server.js"]
+````
+
+## Variant 2 (64 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none docker=true
+
+````
+# Production image. Build: docker build -t my-api .
+# Run with the variables of .env: docker run --env-file .env -p 3000:3000 <image>
+
+ARG NODE_VERSION=26
+
+FROM node:${NODE_VERSION}-slim AS base
+WORKDIR /app
+RUN npm install --global pnpm@11
+
+# Every dependency, to compile
+FROM base AS deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# TypeScript compiled to dist/
+FROM deps AS build
+COPY . .
+# express-ts-config:docker-build
+RUN pnpm build
+
+# Production dependencies only
+FROM base AS prod-deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --prod
+
+# Final image: production dependencies and compiled code, run by the non-root "node" user
+FROM node:${NODE_VERSION}-slim
+ENV NODE_ENV=production
+ENV PORT=3000
+WORKDIR /app
+COPY --chown=node:node package.json ./
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "-e", "fetch('http://localhost:' + (process.env.PORT ?? 3000) + '/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+CMD ["node", "dist/server.js"]
+````

@@ -1,0 +1,46 @@
+# .dockerignore
+
+2 variant(s)
+
+## Variant 1 (16 of 160)
+
+When: orm=prisma docker=true
+
+````
+# Left out of the Docker build context
+node_modules
+dist
+coverage
+*.log
+.git
+.github
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+docker-compose.yml
+src/generated
+# express-ts-config:dockerignore
+````
+
+## Variant 2 (64 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none docker=true
+
+````
+# Left out of the Docker build context
+node_modules
+dist
+coverage
+*.log
+.git
+.github
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+docker-compose.yml
+# express-ts-config:dockerignore
+````

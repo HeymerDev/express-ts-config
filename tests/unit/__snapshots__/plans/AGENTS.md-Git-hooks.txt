@@ -1,0 +1,100 @@
+# AGENTS.md > Git hooks
+
+2 variant(s)
+
+## Variant 1 (72 of 160)
+
+When: orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=prisma linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=prisma linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=prisma linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=prisma linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=prisma linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=drizzle linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=drizzle linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=sequelize linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=sequelize linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=mongoose linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=mongoose linter=biome docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=false ci=false gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=false ci=false gitHooks=true openapi=true
+  orm=none linter=biome docker=false ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+## Git hooks
+
+- Before each commit, Lefthook checks the staged files with the linter (`lefthook.yml`). If it fails, fix the problems (`pnpm format` fixes the formatting) and commit again.
+- The hooks are installed with the dependencies. If they are missing, run `pnpm exec lefthook install`.
+- Do not skip them with `--no-verify` to get a change in.
+````
+
+## Variant 2 (8 of 160)
+
+When: orm=none gitHooks=true openapi=false
+
+````
+## Git hooks
+
+- Before each commit, Lefthook checks the staged files with the linter (`lefthook.yml`). If it fails, fix the problems (`pnpm format` fixes the formatting) and commit again.
+- The hooks are installed with the dependencies. If they are missing, run `pnpm exec lefthook install`.
+- Do not skip them with `--no-verify` to get a change in.
+
+<!-- express-ts-config:agents-sections -->
+````

@@ -1,0 +1,21 @@
+# prisma.config.ts
+
+1 variant(s)
+
+## Variant 1 (32 of 160)
+
+When: orm=prisma
+
+````
+import { existsSync } from 'node:fs';
+import { defineConfig } from 'prisma/config';
+
+// The Prisma CLI does not read .env by itself. Variables already set in the environment win.
+if (existsSync('.env')) process.loadEnvFile();
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { path: 'prisma/migrations' },
+  datasource: { url: process.env.DATABASE_URL ?? '' },
+});
+````

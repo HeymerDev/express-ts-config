@@ -1,0 +1,55 @@
+# AGENTS.md > Docker
+
+3 variant(s)
+
+## Variant 1 (64 of 160)
+
+When: orm=prisma|drizzle|sequelize|mongoose docker=true
+
+````
+## Docker
+
+- `Dockerfile` builds the production image: it compiles in one stage and the final image only has the production dependencies and `dist/`. It runs as the non-root `node` user.
+- Pass the environment at run time (`docker run --env-file .env ...`); `.env` is never copied into the image.
+- `docker compose up -d` starts the local database that `DATABASE_URL` in `.env.example` points to. `docker compose down` stops it; add `-v` to delete its data.
+- When you add files the build does not need, list them in `.dockerignore`.
+````
+
+## Variant 2 (2 of 160)
+
+When: orm=none docker=true ci=false gitHooks=false openapi=false
+
+````
+## Docker
+
+- `Dockerfile` builds the production image: it compiles in one stage and the final image only has the production dependencies and `dist/`. It runs as the non-root `node` user.
+- Pass the environment at run time (`docker run --env-file .env ...`); `.env` is never copied into the image.
+- When you add files the build does not need, list them in `.dockerignore`.
+
+<!-- express-ts-config:agents-sections -->
+````
+
+## Variant 3 (14 of 160)
+
+When: orm=none linter=eslint-prettier docker=true ci=false gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=false
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=eslint-prettier docker=true ci=true gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=false gitHooks=false openapi=true
+  orm=none linter=biome docker=true ci=false gitHooks=true openapi=false
+  orm=none linter=biome docker=true ci=false gitHooks=true openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=false openapi=false
+  orm=none linter=biome docker=true ci=true gitHooks=false openapi=true
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=false
+  orm=none linter=biome docker=true ci=true gitHooks=true openapi=true
+
+````
+## Docker
+
+- `Dockerfile` builds the production image: it compiles in one stage and the final image only has the production dependencies and `dist/`. It runs as the non-root `node` user.
+- Pass the environment at run time (`docker run --env-file .env ...`); `.env` is never copied into the image.
+- When you add files the build does not need, list them in `.dockerignore`.
+````

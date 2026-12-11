@@ -1,0 +1,13 @@
+# AGENTS.md > (top)
+
+1 variant(s)
+
+## Variant 1 (160 of 160)
+
+When: every combination
+
+````
+# my-api
+
+REST API built with Express 5 and TypeScript (strict, ES modules).
+````

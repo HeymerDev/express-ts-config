@@ -1,0 +1,115 @@
+# pnpm-workspace.yaml
+
+8 variant(s)
+
+## Variant 1 (8 of 160)
+
+When: orm=prisma gitHooks=false openapi=false
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  '@prisma/engines': true
+  prisma: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 2 (8 of 160)
+
+When: orm=prisma gitHooks=false openapi=true
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  '@scarf/scarf': false
+  '@prisma/engines': true
+  prisma: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 3 (8 of 160)
+
+When: orm=prisma gitHooks=true openapi=false
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  '@prisma/engines': true
+  prisma: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 4 (8 of 160)
+
+When: orm=prisma gitHooks=true openapi=true
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  '@scarf/scarf': false
+  '@prisma/engines': true
+  prisma: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 5 (32 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none gitHooks=false openapi=false
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 6 (32 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none gitHooks=false openapi=true
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  '@scarf/scarf': false
+  # express-ts-config:allow-builds
+````
+
+## Variant 7 (32 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none gitHooks=true openapi=false
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  # express-ts-config:allow-builds
+````
+
+## Variant 8 (32 of 160)
+
+When: orm=drizzle|sequelize|mongoose|none gitHooks=true openapi=true
+
+````
+# pnpm settings: https://pnpm.io/settings
+# Dependencies allowed to run install scripts. pnpm blocks the others and fails the install.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  '@scarf/scarf': false
+  # express-ts-config:allow-builds
+````

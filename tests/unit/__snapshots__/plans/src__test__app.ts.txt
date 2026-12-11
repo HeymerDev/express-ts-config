@@ -1,0 +1,86 @@
+# src/test/app.ts
+
+3 variant(s)
+
+## Variant 1 (96 of 160)
+
+When: orm=prisma|drizzle|sequelize
+
+````
+import type { Express } from 'express';
+import { type AppDeps, createApp } from '../app.js';
+import { parseEnv } from '../config/env.js';
+import { createLogger } from '../core/logger.js';
+
+/** A valid environment for tests, with silent logs. Not loaded from `.env`. */
+export const testEnv = parseEnv({
+  NODE_ENV: 'test',
+  LOG_LEVEL: 'silent',
+  CORS_ORIGIN: '*',
+  DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/test',
+  // express-ts-config:test-env
+});
+
+/**
+ * The app as tests use it. Resources (the database, ...) are not started.
+ * Pass `modules` to mount only some modules, for example with an in-memory repository.
+ */
+export function createTestApp(options: Pick<AppDeps, 'modules'> = {}): Express {
+  return createApp({ env: testEnv, logger: createLogger(testEnv), ...options });
+}
+````
+
+## Variant 2 (32 of 160)
+
+When: orm=mongoose
+
+````
+import type { Express } from 'express';
+import { type AppDeps, createApp } from '../app.js';
+import { parseEnv } from '../config/env.js';
+import { createLogger } from '../core/logger.js';
+
+/** A valid environment for tests, with silent logs. Not loaded from `.env`. */
+export const testEnv = parseEnv({
+  NODE_ENV: 'test',
+  LOG_LEVEL: 'silent',
+  CORS_ORIGIN: '*',
+  DATABASE_URL: 'mongodb://localhost:27017/test',
+  // express-ts-config:test-env
+});
+
+/**
+ * The app as tests use it. Resources (the database, ...) are not started.
+ * Pass `modules` to mount only some modules, for example with an in-memory repository.
+ */
+export function createTestApp(options: Pick<AppDeps, 'modules'> = {}): Express {
+  return createApp({ env: testEnv, logger: createLogger(testEnv), ...options });
+}
+````
+
+## Variant 3 (32 of 160)
+
+When: orm=none
+
+````
+import type { Express } from 'express';
+import { type AppDeps, createApp } from '../app.js';
+import { parseEnv } from '../config/env.js';
+import { createLogger } from '../core/logger.js';
+
+/** A valid environment for tests, with silent logs. Not loaded from `.env`. */
+export const testEnv = parseEnv({
+  NODE_ENV: 'test',
+  LOG_LEVEL: 'silent',
+  CORS_ORIGIN: '*',
+  // express-ts-config:test-env
+});
+
+/**
+ * The app as tests use it. Resources (the database, ...) are not started.
+ * Pass `modules` to mount only some modules, for example with an in-memory repository.
+ */
+export function createTestApp(options: Pick<AppDeps, 'modules'> = {}): Express {
+  return createApp({ env: testEnv, logger: createLogger(testEnv), ...options });
+}
+````

@@ -56,6 +56,10 @@ describe.skipIf(!ENABLED)('create: Docker', () => {
       ],
       root,
     );
+    // The CLI devDependency points to the local tarball (global-setup.ts), which does not
+    // exist inside `docker build`. Once the CLI is on npm the image installs it like any
+    // other package; until then the image is built without it.
+    await execOk('pnpm', ['remove', 'create-express-ts-config'], { cwd: project });
     // CI already uses the database ports, so the database is reached through the
     // compose network instead of a published port.
     await writeFile(

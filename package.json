@@ -1,6 +1,6 @@
 {
   "name": "@heymerdev/create-express-ts",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "CLI to scaffold production-ready Express + TypeScript APIs in one command.",
   "keywords": [
     "express",

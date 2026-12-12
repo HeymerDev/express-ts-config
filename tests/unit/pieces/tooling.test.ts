@@ -127,7 +127,7 @@ describe('CI piece (R9.2, task 7.2)', () => {
 
   it.each([
     ['npm', 'cache: npm', 'npm ci'],
-    ['pnpm', 'uses: pnpm/action-setup@v4', 'pnpm install --frozen-lockfile'],
+    ['pnpm', 'uses: pnpm/action-setup@v6', 'pnpm install --frozen-lockfile'],
     ['yarn', 'corepack install --global yarn@4', 'yarn install --immutable'],
     ['bun', 'uses: oven-sh/setup-bun@v2', 'bun install --frozen-lockfile'],
   ] as const)('uses %s', async (packageManager, setup, install) => {

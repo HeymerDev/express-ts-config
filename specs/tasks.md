@@ -75,7 +75,7 @@ _Listo cuando:_ un plan de prueba se escribe en disco, y si falla a mitad no que
 ### 4. Plantilla base y `create`
 - [ ] 4.1 `templates/base/`: `server.ts`, `app.ts`, `config/env.ts`, `core/` (errors, error-handler, validate, logger, security, lifecycle), módulo `health` con su test, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts`, `_gitignore`, `_env.example`, `.gitattributes`, con todos los marcadores de anclaje.
 - [ ] 4.2 Apagado ordenado con salida forzada a los 10 s, y `/health` que responde 503 si un check falla.
-- [ ] 4.3 Archivo de metadatos `.<cli>.json` (`project/meta.ts`).
+- [ ] 4.3 Archivo de metadatos `.express-ts-config.json` (`project/meta.ts`).
 - [ ] 4.4 `AGENTS.md` base y `CLAUDE.md` con `@AGENTS.md`.
 - [ ] 4.5 `prompts/create.ts`: preguntas en el orden de R2.1, resumen y confirmación, cancelación limpia.
 - [ ] 4.6 `commands/create.ts`: resolver → validar → plan → escribir → pasos finales (`.env`, `git init`, instalar con reintento sugerido) → siguientes pasos. Códigos de salida de §11.
@@ -138,7 +138,7 @@ _Listo cuando (H2):_ las 11 combinaciones E2E de §12 pasan.
 _Cubre:_ R5, R15.1 · §7
 
 ### 10. `generate module`
-- [ ] 10.1 Buscar `.<cli>.json` subiendo carpetas; error fuera de un proyecto generado.
+- [ ] 10.1 Buscar `.express-ts-config.json` subiendo carpetas; error fuera de un proyecto generado.
 - [ ] 10.2 Validar el nombre y derivar sus variantes (`products`, `Products`, `product`).
 - [ ] 10.3 `templates/module/none/` (repositorio en memoria marcado como pendiente) y una carpeta por ORM.
 - [ ] 10.4 Inserción en los anclajes de `modules/index.ts` y en los del ORM (modelo o tabla).
@@ -175,7 +175,7 @@ _Cubre:_ D1 · NF5, NF7
 
 ### 13. `add <pieza>`
 - [ ] 13.1 `commands/add.ts`: leer metadatos, salir si la pieza ya está, avisar si hay cambios sin commit, mostrar archivos a crear y modificar, confirmar.
-- [ ] 13.2 Aplicar la pieza con el mismo motor, fusionar `package.json`, actualizar `.<cli>.json` y ofrecer instalar.
+- [ ] 13.2 Aplicar la pieza con el mismo motor, fusionar `package.json`, actualizar `.express-ts-config.json` y ofrecer instalar.
 - [ ] 13.3 E2E: crear un proyecto mínimo y agregar cada pieza una por una; el resultado debe ser equivalente a haberla elegido al crear.
 
 _Cubre:_ R12 · §9

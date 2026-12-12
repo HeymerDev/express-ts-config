@@ -6,10 +6,10 @@ function table(rows: readonly (readonly [string, string])[]): string[] {
   return rows.map(([left, right]) => `  ${left.padEnd(width)}${right}`);
 }
 
-export function helpText(m: Messages, bin: string, version: string): string {
+export function helpText(m: Messages, bin: string, version: string, name = bin): string {
   const h = m.help;
   return [
-    `${bin} v${version}`,
+    `${name} v${version}`,
     '',
     m.description,
     '',

@@ -363,8 +363,8 @@ describe('the CLI in the generated project (D2)', () => {
     const dir = await createProject('none', []);
     const pkg = JSON.parse(await read(dir, 'package.json'));
 
-    expect(pkg.scripts.g).toBe('create-express-ts-config generate');
-    expect(pkg.devDependencies['create-express-ts-config']).toMatch(/^\d+\.\d+\.\d+/);
+    expect(pkg.scripts.g).toBe('create-express-ts generate');
+    expect(pkg.devDependencies['@heymerdev/create-express-ts']).toMatch(/^\d+\.\d+\.\d+/);
   });
 
   it(`uses ${CLI_SPEC_ENV} for the CLI's own E2E tests`, async () => {
@@ -372,6 +372,6 @@ describe('the CLI in the generated project (D2)', () => {
     expect(await cli.exec(['api', '-y', '--no-git', '--no-install'])).toBe(EXIT_OK);
 
     const pkg = JSON.parse(await read(path.join(cwd, 'api'), 'package.json'));
-    expect(pkg.devDependencies['create-express-ts-config']).toBe('file:../cli.tgz');
+    expect(pkg.devDependencies['@heymerdev/create-express-ts']).toBe('file:../cli.tgz');
   });
 });

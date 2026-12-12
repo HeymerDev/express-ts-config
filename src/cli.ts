@@ -36,10 +36,15 @@ export interface RunOptions {
 }
 
 export const version: string = pkg.version;
-export const bin: string = pkg.name;
+export const packageName: string = pkg.name;
+/**
+ * How the usage texts run the CLI. The package is scoped, so its name is not a command;
+ * `npx` works anywhere and, inside a generated project, runs the version pinned there (D2).
+ */
+export const bin = `npx ${packageName}`;
 
 /** JSON Schema of the preset format, published with the package (design §7.1). */
-export const presetSchemaUrl = `https://unpkg.com/${bin}@${version.split('.')[0]}/schema/preset.json`;
+export const presetSchemaUrl = `https://unpkg.com/${packageName}@${version.split('.')[0]}/schema/preset.json`;
 
 /** First arguments that run a subcommand instead of creating a project. */
 const PRESET_COMMAND = 'preset';
@@ -96,7 +101,7 @@ export async function run(argv: readonly string[], options: RunOptions = {}): Pr
     return EXIT_OK;
   }
   if (result.flags.help) {
-    io.stdout(helpText(m, bin, version));
+    io.stdout(helpText(m, bin, version, packageName));
     return EXIT_OK;
   }
 

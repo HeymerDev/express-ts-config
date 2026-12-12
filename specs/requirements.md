@@ -233,7 +233,7 @@ Formato de criterios: EARS (CUANDO / MIENTRAS / SI / DONDE … EL SISTEMA DEBER�
 
 | # | Decisión | Propuesta |
 |---|---|---|
-| D1 | Nombre del paquete en npm | Debe empezar por `create-` para funcionar con `pnpm create`. `create-express-ts` está ocupado; propuesta: `@<tu-usuario-npm>/create-express-ts`, o un nombre propio que verifiquemos libre. |
+| D1 | Nombre del paquete en npm | **Resuelta:** `@heymerdev/create-express-ts` (`npm create @heymerdev/express-ts`). `create-express-ts` estaba ocupado. |
 | D2 | Nombre del binario para `generate` / `add` dentro del proyecto | El mismo paquete, ejecutado con `pnpm dlx` / `npx`, o un script en `package.json` del proyecto generado. Se decide en `design.md`. |
 | D3 | Runner de tests | Vitest fijo en el MVP (sin elegir Jest). |
 | D4 | Migración a Sequelize v7 | Cuando salga versión estable, ya que trae los decoradores incluidos. |

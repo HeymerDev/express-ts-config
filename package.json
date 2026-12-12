@@ -1,23 +1,45 @@
 {
-  "name": "create-express-ts-config",
+  "name": "@heymerdev/create-express-ts",
   "version": "0.0.0",
-  "private": true,
   "description": "CLI to scaffold production-ready Express + TypeScript APIs in one command.",
+  "keywords": [
+    "express",
+    "typescript",
+    "cli",
+    "scaffold",
+    "generator",
+    "create",
+    "api",
+    "prisma",
+    "drizzle",
+    "sequelize",
+    "mongoose",
+    "biome",
+    "eslint",
+    "openapi"
+  ],
   "license": "MIT",
   "author": "HeymerDev",
+  "homepage": "https://github.com/HeymerDev/express-ts-config#readme",
+  "bugs": {
+    "url": "https://github.com/HeymerDev/express-ts-config/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HeymerDev/express-ts-config.git"
   },
   "type": "module",
   "bin": {
-    "create-express-ts-config": "./dist/index.js"
+    "create-express-ts": "./dist/index.js"
   },
   "files": [
     "dist",
     "schema",
     "templates"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
@@ -30,10 +52,13 @@
     "format": "biome check --write .",
     "schema": "unrun scripts/preset-schema.ts",
     "test": "vitest run",
-    "test:e2e": "tsdown && vitest run -c vitest.e2e.config.ts"
+    "test:e2e": "tsdown && vitest run -c vitest.e2e.config.ts",
+    "changeset": "changeset",
+    "prepack": "tsdown"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1",

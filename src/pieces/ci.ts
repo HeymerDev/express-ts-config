@@ -19,7 +19,7 @@ function expression(value: string): string {
 /** Steps that make the package manager available, before `actions/setup-node`. */
 const SETUP: Record<PackageManager, string[]> = {
   npm: [],
-  pnpm: ['- uses: pnpm/action-setup@v4', '  with:', `    version: ${TOOLS.pnpm}`],
+  pnpm: ['- uses: pnpm/action-setup@v6', '  with:', `    version: ${TOOLS.pnpm}`],
   yarn: [],
   bun: ['- uses: oven-sh/setup-bun@v2', '  with:', `    bun-version: ${TOOLS.bun}`],
 };

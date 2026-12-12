@@ -4,7 +4,13 @@
 > Basado en: `requirements.md` (aprobado)
 > Siguiente documento: `tasks.md`
 
-En este documento `<cli>` es el nombre provisional del paquete (decisión D1 de `requirements.md`).
+Nombres (decisión D1 de `requirements.md`):
+
+| Qué | Nombre |
+|---|---|
+| Paquete de npm | `@heymerdev/create-express-ts`. Se usa con `npm create @heymerdev/express-ts`, `pnpm create @heymerdev/express-ts` o `npx @heymerdev/create-express-ts`. |
+| Comando (`bin`) | `create-express-ts`: el que ejecuta el script `g` de los proyectos generados (D2). |
+| Identificador interno (`CLI_ID` en `src/brand.ts`) | `express-ts-config`, como el repositorio: prefijo de los marcadores, archivo `.express-ts-config.json`, carpeta de presets y variables `EXPRESS_TS_CONFIG_*`. |
 
 ## 1. Visión general
 
@@ -200,11 +206,11 @@ Los archivos de la base tienen comentarios marcadores en los lugares donde las p
 // src/modules/index.ts
 import type { Router } from 'express';
 import { healthRouter } from './health/health.routes.js';
-// <cli>:module-imports
+// express-ts-config:module-imports
 
 export const modules: Array<[path: string, router: Router]> = [
   ['/health', healthRouter],
-  // <cli>:module-routes
+  // express-ts-config:module-routes
 ];
 ```
 
@@ -271,11 +277,11 @@ No se hace commit inicial: el usuario decide.
 
 ### 5.8 Metadatos del proyecto
 
-El proyecto generado incluye `.<cli>.json`:
+El proyecto generado incluye `.express-ts-config.json`:
 
 ```json
 {
-  "$schema": "https://unpkg.com/<cli>@<versión>/schema/project.json",
+  "$schema": "https://unpkg.com/@heymerdev/create-express-ts@<versión>/schema/project.json",
   "cliVersion": "1.0.0",
   "answers": { "orm": "prisma", "linter": "biome", "docker": true, "...": "..." }
 }
@@ -311,7 +317,7 @@ mi-api/
 │        └─ health.test.ts
 ├─ .env.example
 ├─ .gitignore
-├─ .<cli>.json
+├─ .express-ts-config.json
 ├─ AGENTS.md
 ├─ CLAUDE.md
 ├─ package.json
@@ -374,7 +380,7 @@ Todas las piezas ORM aportan lo mismo:
 
 Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json` base, así el typecheck y ESLint los cubren sin que cada pieza toque el `tsconfig`.
 
-`generate module` con ORM crea además el modelo o la tabla del módulo en el lugar que corresponde a cada ORM (por ejemplo, un `model` en `schema.prisma` mediante un anclaje `<cli>:models`).
+`generate module` con ORM crea además el modelo o la tabla del módulo en el lugar que corresponde a cada ORM (por ejemplo, un `model` en `schema.prisma` mediante un anclaje `express-ts-config:models`).
 
 ### 6.5 Otras piezas
 
@@ -397,7 +403,7 @@ Los archivos `*.config.ts` de la raíz están en el `include` del `tsconfig.json
 
 ```json
 {
-  "$schema": "https://unpkg.com/<cli>@1/schema/preset.json",
+  "$schema": "https://unpkg.com/@heymerdev/create-express-ts@1/schema/preset.json",
   "version": 1,
   "answers": {
     "orm": "prisma",
@@ -423,13 +429,13 @@ Al guardar las respuestas de un `create` (R5.1) se guardan **todas menos `projec
 
 | SO | Carpeta |
 |---|---|
-| Windows | `%APPDATA%\<cli>\presets\` |
-| macOS | `~/Library/Application Support/<cli>/presets/` |
-| Linux | `$XDG_CONFIG_HOME/<cli>/presets/` o `~/.config/<cli>/presets/` |
+| Windows | `%APPDATA%\express-ts-config\presets\` |
+| macOS | `~/Library/Application Support/express-ts-config/presets/` |
+| Linux | `$XDG_CONFIG_HOME/express-ts-config/presets/` o `~/.config/express-ts-config/presets/` |
 
 Un archivo por preset: `<nombre>.json`. Nombres válidos: minúsculas, números y guiones simples, hasta 64 caracteres. Así el nombre es siempre un nombre de archivo seguro (`../x` se rechaza).
 
-Comandos (R5.6): `<cli> preset list`, `preset show <nombre>` (muestra el archivo tal cual y, si no es válido, dice qué falla) y `preset remove <nombre>`. Como `preset` es el primer argumento que activa el subcomando, no se puede crear un proyecto llamado `preset` pasándolo como nombre.
+Comandos (R5.6): `npx @heymerdev/create-express-ts preset list`, `preset show <nombre>` (muestra el archivo tal cual y, si no es válido, dice qué falla) y `preset remove <nombre>`. Como `preset` es el primer argumento que activa el subcomando, no se puede crear un proyecto llamado `preset` pasándolo como nombre.
 
 ### 7.3 Presets por URL
 
@@ -446,7 +452,7 @@ pnpm g module products     # script "g" del proyecto generado
 ```
 
 Pasos:
-1. Buscar `.<cli>.json` subiendo desde la carpeta actual; si no existe, error (R11.5).
+1. Buscar `.express-ts-config.json` subiendo desde la carpeta actual; si no existe, error (R11.5).
 2. Validar el nombre (kebab-case) y derivar las variantes (`products`, `Products`, `product`).
 3. Si `src/modules/<nombre>/` existe, detenerse (R11.4).
 4. Armar el plan con `templates/module/<orm>/` y las inserciones en los anclajes.
@@ -478,18 +484,18 @@ Pasos:
 El proyecto generado incluye el CLI como `devDependency` con versión fija y un script:
 
 ```json
-"scripts": { "g": "<cli> generate" }
+"scripts": { "g": "create-express-ts generate" }
 ```
 
-Motivo: las plantillas de módulos tienen que corresponder a la versión del CLI que creó el proyecto. Con `npx <cli>@latest` un proyecto viejo podría recibir código de una plantilla nueva incompatible.
+Motivo: las plantillas de módulos tienen que corresponder a la versión del CLI que creó el proyecto. Con `npx @heymerdev/create-express-ts@latest` un proyecto viejo podría recibir código de una plantilla nueva incompatible.
 
 ## 9. `add` (v1.1, R12)
 
 Mismo flujo que §8, aplicando una `Piece` sobre el proyecto existente:
-1. Leer `.<cli>.json`; si la pieza ya está en `answers`, decirlo y salir (R12.2).
+1. Leer `.express-ts-config.json`; si la pieza ya está en `answers`, decirlo y salir (R12.2).
 2. Si `git status --porcelain` no está vacío, advertir y pedir confirmación (R12.3).
 3. Armar el plan y mostrar los archivos a crear y modificar (R12.4).
-4. Escribir, fusionar `package.json`, actualizar `.<cli>.json` y ofrecer instalar.
+4. Escribir, fusionar `package.json`, actualizar `.express-ts-config.json` y ofrecer instalar.
 
 ## 10. Idioma (R14)
 
@@ -502,7 +508,7 @@ Mismo flujo que §8, aplicando una `Piece` sobre el proyecto existente:
 |---|---|
 | 0 | Todo bien. |
 | 1 | Error de uso: flag inválido, nombre inválido, faltan flags sin terminal interactiva. |
-| 2 | La carpeta destino no está vacía (sin `--force`). |
+| 2 | La carpeta destino no está vacía (sin `--force`), o el módulo de `generate module` ya existe. |
 | 3 | Error durante la generación (ya se hizo rollback). |
 | 130 | Cancelado por el usuario (Ctrl+C). |
 
@@ -573,11 +579,29 @@ Matriz del CI del CLI: Ubuntu, Windows y macOS × Node 22 y 24 para unitarias y 
 | Diferencias de rutas y fin de línea en Windows | Rutas con `node:path`, `.gitattributes` con `* text=auto eol=lf` en el proyecto generado y en el repositorio del CLI, CI en Windows. |
 | Tiempos largos de instalación en E2E | Caché del gestor en CI; E2E completo solo diario. |
 
-## 15. Decisiones que quedan abiertas
+## 15. Publicación (tarea 12)
+
+- **Versiones y changelog con Changesets 3** (`@changesets/cli`, `.changeset/config.json` con `access: public`). Cada cambio que se publica lleva un archivo en `.changeset/` (`pnpm changeset`) con el tipo de cambio (patch, minor, major) y la nota del changelog.
+- **Workflow `release.yml`**, basado en el ejemplo de *trusted publishing* de Changesets, con un job por paso para que solo el de publicar tenga `id-token: write`:
+  - Hay changesets pendientes en `main` → abre o actualiza el pull request "Version Packages", que sube la versión y escribe `CHANGELOG.md`.
+  - Se fusiona ese pull request → empaqueta y publica en npm.
+- **Trusted publishing (OIDC):** npm confía en ese workflow, así que no hay tokens guardados en GitHub, y npm agrega la *provenance* (de qué commit y workflow salió el paquete). Necesita Node 22.14+ y npm 11.5.1+ (el workflow usa Node 24), y que `repository.url` de `package.json` coincida con el repositorio.
+- **El paquete tiene que existir antes de configurar el trusted publisher**, así que la primera publicación es manual, de `0.0.0`. Esa versión sirve además para probar el paquete publicado (12.4) antes de la 1.0.0.
+- `prepack` compila el CLI, así `npm publish` o `pnpm pack` nunca empaquetan sin `dist/`. El paquete pesa unos 60 KB (NF5).
+
+Pasos para publicar la 1.0.0:
+
+1. Publicar `0.0.0` a mano desde `main` actualizado: `npm login` y luego `npm publish` (el `publishConfig` ya lo hace público).
+2. En npmjs.com, en la configuración del paquete, agregar el trusted publisher: GitHub Actions, dueño `HeymerDev`, repositorio `express-ts-config`, workflow `release.yml`. La configuración vence si no se publica con ella en 2 días, así que conviene hacerlo justo antes del paso 5.
+3. En GitHub, *Settings → Actions → General*: activar "Allow GitHub Actions to create and approve pull requests".
+4. Probar `0.0.0` con `npm`, `pnpm`, `yarn` y `bun create` en un entorno limpio (12.4).
+5. Fusionar el pull request "Version Packages" que abrió el workflow con `.changeset/first-stable-release.md` (major: `0.0.0` → `1.0.0`). El workflow publica la 1.0.0 (12.5). Antes, quitar del README la nota de "todavía no está publicado".
+
+## 16. Decisiones que quedan abiertas
 
 | # | Decisión | Estado |
 |---|---|---|
-| D1 | Nombre del paquete | Pendiente del usuario. Bloquea publicar, no implementar. |
+| D1 | Nombre del paquete | Resuelta: `@heymerdev/create-express-ts` (ver el inicio de este documento). |
 | D2 | Cómo se ejecuta `generate` | Resuelta en §8: devDependency fija + script `g`. |
 | D3 | Runner de tests | Vitest (resuelta). |
 | D4 | Sequelize 7 | Cuando salga estable. |

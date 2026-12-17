@@ -528,7 +528,7 @@ Combinaciones: 5 ORMs × 2 linters × 2⁴ (docker, ci, hooks, openapi) = 160. L
 
 Las 10 combinaciones están en `tests/e2e/combinations.e2e.test.ts` y corren con `E2E_FULL=1`; el proyecto mínimo, en `create.e2e.test.ts`.
 
-Matriz del CI del CLI: Ubuntu, Windows y macOS × Node 22 y 24 para unitarias y snapshot; E2E completo en Ubuntu; E2E mínimo en Windows. Los E2E con base de datos usan servicios de GitHub Actions (Postgres, MongoDB) y además prueban `generate module`.
+Matriz del CI del CLI: Ubuntu y Windows × Node 22 y 24, y macOS con Node 24 (GitHub tiene pocas máquinas macOS y a veces no asigna ninguna), para unitarias y snapshot; E2E completo en Ubuntu; E2E mínimo en Windows. Los E2E con base de datos usan servicios de GitHub Actions (Postgres, MongoDB) y además prueban `generate module`.
 
 ### 12.1 Decisiones de implementación (tarea 11)
 

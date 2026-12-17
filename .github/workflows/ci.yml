@@ -25,6 +25,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [22, 24]
+        # GitHub is short of macOS runners, so macOS runs once; Ubuntu and Windows cover Node 22.
+        exclude:
+          - os: macos-latest
+            node: 22
     steps:
       - uses: actions/checkout@v5
 

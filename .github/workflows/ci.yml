@@ -23,12 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # No macOS: GitHub kept assigning no macOS runner, so the job was cancelled every
+        # day. The only macOS-specific code (the presets folder) has a unit test.
+        os: [ubuntu-latest, windows-latest]
         node: [22, 24]
-        # GitHub is short of macOS runners, so macOS runs once; Ubuntu and Windows cover Node 22.
-        exclude:
-          - os: macos-latest
-            node: 22
     steps:
       - uses: actions/checkout@v5
 

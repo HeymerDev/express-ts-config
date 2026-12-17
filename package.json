@@ -30,7 +30,7 @@
   },
   "type": "module",
   "bin": {
-    "create-express-ts": "./dist/index.js"
+    "create-express-ts": "dist/index.js"
   },
   "files": [
     "dist",

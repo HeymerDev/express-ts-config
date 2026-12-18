@@ -1,15 +1,43 @@
-# express-ts-config
+<div align="center">
 
-[![CI](https://github.com/HeymerDev/express-ts-config/actions/workflows/ci.yml/badge.svg)](https://github.com/HeymerDev/express-ts-config/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<a href="https://github.com/HeymerDev/express-ts-config">
+  <img src="https://raw.githubusercontent.com/HeymerDev/express-ts-config/main/.github/assets/banner.png" alt="express-ts-config: Express + TypeScript, your way" width="100%">
+</a>
 
-**English** · [Español](README.es.md)
+<h3>Scaffold production-ready Express + TypeScript APIs in one command.</h3>
 
-CLI to scaffold production-ready Express + TypeScript APIs in one command. Choose your ORM, linter and tooling piece by piece, save your setup as a preset, and generate modules as your project grows.
+<p>Choose your ORM, linter and tooling piece by piece, save your setup as a preset,<br>and generate modules as your project grows.</p>
 
-> **Status:** not published on npm yet. Version 1.0.0 is coming soon.
+<p>
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/npm/v/@heymerdev/create-express-ts?style=flat-square&color=8b5cf6&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/npm/dm/@heymerdev/create-express-ts?style=flat-square&color=3178c6" alt="Downloads per month"></a>
+  <a href="https://npm-stat.com/charts.html?package=%40heymerdev%2Fcreate-express-ts"><img src="https://img.shields.io/npm/dt/@heymerdev/create-express-ts?style=flat-square&color=3178c6" alt="Total downloads"></a>
+  <a href="https://github.com/HeymerDev/express-ts-config/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HeymerDev/express-ts-config/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/node/v/@heymerdev/create-express-ts?style=flat-square&color=417e38" alt="Node version"></a>
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/npm/unpacked-size/@heymerdev/create-express-ts?style=flat-square&label=size" alt="Package size"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/@heymerdev/create-express-ts?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict">
+  <a href="https://github.com/HeymerDev/express-ts-config/stargazers"><img src="https://img.shields.io/github/stars/HeymerDev/express-ts-config?style=flat-square&logo=github&color=e3b341" alt="GitHub stars"></a>
+</p>
 
-## Quick start
+<p>
+  <a href="#-quick-start"><b>Quick start</b></a> ·
+  <a href="#-what-you-choose"><b>Options</b></a> ·
+  <a href="#-generate-modules"><b>Modules</b></a> ·
+  <a href="#-presets"><b>Presets</b></a> ·
+  <a href="#-how-it-compares"><b>Comparison</b></a> ·
+  <a href="README.es.md"><b>Español</b></a>
+</p>
+
+</div>
+
+> 🧪 **Preview release:** `0.0.0` is on npm to be tested before the stable `1.0.0`. If something breaks or is missing, please [open an issue](https://github.com/HeymerDev/express-ts-config/issues).
+
+## 💡 Why it exists
+
+Every new Express + TypeScript project started the same way: configuring everything by hand. The generators out there came with a linter or a folder structure already chosen. This CLI lets you **choose each piece**, generates code you can read and own, and keeps helping after day one with `generate module`.
+
+## 🚀 Quick start
 
 ```bash
 npm create @heymerdev/express-ts@latest my-api
@@ -18,7 +46,11 @@ yarn create @heymerdev/express-ts my-api
 bun create @heymerdev/express-ts my-api
 ```
 
-It asks a few questions, shows a summary and creates the project. It uses the package manager you ran it with (or the one in `--package-manager`).
+It asks a few questions, shows a summary and creates the project, using the package manager you ran it with (or the one in `--package-manager`).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HeymerDev/express-ts-config/main/.github/assets/demo.png" alt="Creating a project and generating a module in the terminal" width="100%">
+</p>
 
 Without questions, for scripts and CI:
 
@@ -30,34 +62,36 @@ With `npm create`, put the flags after `--`: `npm create @heymerdev/express-ts@l
 
 Requires Node.js 22.13 or later.
 
-## What you choose
+## 🧩 What you choose
 
 Each piece is independent: any combination works, and all 160 are tested.
 
-| Question                                           | Flag               | Options                                                                     | Default with `--yes` |
-| -------------------------------------------------- | ------------------ | --------------------------------------------------------------------------- | -------------------- |
-| ORM                                                | `--orm`            | `prisma`, `drizzle`, `sequelize` (PostgreSQL), `mongoose` (MongoDB), `none` | `none`               |
-| Linter and formatter                               | `--linter`         | `eslint-prettier`, `biome`                                                  | `eslint-prettier`    |
-| Dockerfile and docker-compose                      | `--[no-]docker`    |                                                                             | yes                  |
-| GitHub Actions workflow                            | `--[no-]ci`        |                                                                             | yes                  |
-| Git hooks (lint before each commit, with Lefthook) | `--[no-]git-hooks` |                                                                             | yes                  |
-| OpenAPI docs with Swagger UI at `/docs`            | `--[no-]openapi`   |                                                                             | no                   |
-| Initialize a git repository                        | `--[no-]git`       |                                                                             | yes                  |
-| Install dependencies                               | `--[no-]install`   |                                                                             | yes                  |
+| Question                                              | Flag               | Options                                                                     | Default with `--yes` |
+| ----------------------------------------------------- | ------------------ | --------------------------------------------------------------------------- | -------------------- |
+| 🗄️ ORM                                                | `--orm`            | `prisma`, `drizzle`, `sequelize` (PostgreSQL), `mongoose` (MongoDB), `none` | `none`               |
+| 🧹 Linter and formatter                               | `--linter`         | `eslint-prettier`, `biome`                                                  | `eslint-prettier`    |
+| 🐳 Dockerfile and docker-compose                      | `--[no-]docker`    |                                                                             | yes                  |
+| ⚙️ GitHub Actions workflow                            | `--[no-]ci`        |                                                                             | yes                  |
+| 🪝 Git hooks (lint before each commit, with Lefthook) | `--[no-]git-hooks` |                                                                             | yes                  |
+| 📄 OpenAPI docs with Swagger UI at `/docs`            | `--[no-]openapi`   |                                                                             | no                   |
+| 🌱 Initialize a git repository                        | `--[no-]git`       |                                                                             | yes                  |
+| 📦 Install dependencies                               | `--[no-]install`   |                                                                             | yes                  |
 
 Other flags: `--package-manager <npm|pnpm|yarn|bun>`, `--preset <name|url>`, `--trust-preset`, `--force` (write into a folder that is not empty), `--lang <es|en>` and `--help`.
 
-## What every project includes
+## ✨ What every project includes
 
-- **Express 5 and TypeScript** in strict mode with ES modules (`nodenext`). `tsx` in development, `tsc` for the build.
-- **Environment variables validated with Zod** at startup: the server refuses to start with a clear message when one is missing or invalid. `.env.example` lists them all.
-- **Security:** `helmet`, CORS and rate limiting, configured through the environment.
-- **Logs with pino** (pretty in development, JSON in production) and a request ID on each request.
-- **Errors:** error classes (`NotFoundError`, `ValidationError`...) and one JSON shape for every error response. Internal details are never sent in production.
-- **Validation** of `params`, `query` and `body` with Zod schemas.
-- **Lifecycle:** resources like the database start before listening, are checked by `GET /health` and close in order on `SIGTERM`/`SIGINT`.
-- **Tests with Vitest and Supertest**, already passing.
-- **`AGENTS.md`** (and `CLAUDE.md` pointing to it) with the commands, architecture and conventions, so AI coding agents follow the same rules.
+|                               |                                                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| ⚡ **Express 5 + TypeScript** | Strict mode, ES modules (`nodenext`), `tsx` in development and `tsc` for the build                                          |
+| 🔐 **Validated environment**  | Variables checked with Zod at startup; the server refuses to start with a clear message when one is missing                 |
+| 🛡️ **Security**               | `helmet`, CORS and rate limiting, configured through the environment                                                        |
+| 📝 **Logs**                   | pino, readable in development and JSON in production, with a request ID on each request                                     |
+| 🚨 **Errors**                 | Error classes (`NotFoundError`, `ValidationError`...) and one JSON shape for every error; no internal details in production |
+| ✅ **Validation**             | `params`, `query` and `body` validated with Zod schemas                                                                     |
+| 🔄 **Lifecycle**              | Resources like the database start before listening, are checked by `GET /health` and close in order on `SIGTERM`            |
+| 🧪 **Tests**                  | Vitest and Supertest, already passing                                                                                       |
+| 🤖 **AI-ready**               | `AGENTS.md` (and `CLAUDE.md`) with the commands, architecture and conventions, so coding agents follow the same rules       |
 
 Depending on your answers:
 
@@ -72,7 +106,8 @@ Depending on your answers:
 | Git hooks | `lefthook.yml` that lints the staged files                                                                                                  |
 | OpenAPI   | OpenAPI 3.1 document built from the Zod schemas, Swagger UI at `/docs` (off in production unless `OPENAPI_ENABLED=true`)                    |
 
-### Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
@@ -88,7 +123,9 @@ src/
    └─ health/       # One folder per feature
 ```
 
-## Generate modules
+</details>
+
+## 🧱 Generate modules
 
 Inside a project created by the CLI:
 
@@ -108,7 +145,7 @@ It creates `src/modules/products/` with routes, controller, service, repository,
 
 The project pins the CLI version that created it as a dev dependency, so modules always match the templates of your project.
 
-## Presets
+## 💾 Presets
 
 At the end of an interactive run, the CLI offers to save your answers as a preset. Reuse it with:
 
@@ -130,6 +167,9 @@ npx @heymerdev/create-express-ts preset show work
 npx @heymerdev/create-express-ts preset remove work
 ```
 
+<details>
+<summary><b>Where presets live and their format</b></summary>
+
 They are JSON files in `%APPDATA%\express-ts-config\presets\` (Windows), `~/Library/Application Support/express-ts-config/presets/` (macOS) or `~/.config/express-ts-config/presets/` (Linux), with a [JSON Schema](schema/preset.json) for editor completion:
 
 ```json
@@ -140,7 +180,9 @@ They are JSON files in `%APPDATA%\express-ts-config\presets\` (Windows), `~/Libr
 }
 ```
 
-## Exit codes
+</details>
+
+## 🔢 Exit codes
 
 | Code | Meaning                                                                                |
 | ---- | -------------------------------------------------------------------------------------- |
@@ -150,11 +192,11 @@ They are JSON files in `%APPDATA%\express-ts-config\presets\` (Windows), `~/Libr
 | 3    | Generation failed. Whatever was written has been rolled back.                          |
 | 130  | Cancelled.                                                                             |
 
-## Privacy
+## 🔒 Privacy
 
 The CLI sends no telemetry. It only uses the network to install dependencies and to download a preset from a URL you give. Projects with OpenAPI turn off the Scarf analytics of `swagger-ui-express`.
 
-## How it compares
+## 🆚 How it compares
 
 A comparison with other Express generators, based on their READMEs in December 2026:
 
@@ -173,9 +215,33 @@ A comparison with other Express generators, based on their READMEs in December 2
 
 — means not offered or not documented. Each one has its strengths: express-generator includes view engines, and typescript-express-starter lets you choose the bundler and the test runner.
 
-## Development
+## 🧭 Roadmap
 
-The project follows spec-driven development (documents in Spanish): [requirements](specs/requirements.md), [design](specs/design.md) and [tasks](specs/tasks.md).
+- [x] `0.0.0`: preview release on npm
+- [ ] `1.0.0`: first stable release, published from CI with npm provenance
+- [ ] `add <piece>`: add Docker, CI, OpenAPI... to an existing project
+- [ ] MySQL and SQLite for the SQL ORMs
+
+## 📈 Stats
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/npm/dw/@heymerdev/create-express-ts?style=for-the-badge&label=downloads%2Fweek&color=3178c6" alt="Downloads per week"></a>
+  <a href="https://www.npmjs.com/package/@heymerdev/create-express-ts"><img src="https://img.shields.io/npm/dm/@heymerdev/create-express-ts?style=for-the-badge&label=downloads%2Fmonth&color=6d5dfc" alt="Downloads per month"></a>
+  <a href="https://npm-stat.com/charts.html?package=%40heymerdev%2Fcreate-express-ts"><img src="https://img.shields.io/npm/dt/@heymerdev/create-express-ts?style=for-the-badge&label=total%20downloads&color=a855f7" alt="Total downloads"></a>
+</p>
+
+<p align="center">
+  <a href="https://star-history.com/#HeymerDev/express-ts-config&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HeymerDev/express-ts-config&type=Date&theme=dark">
+      <img src="https://api.star-history.com/svg?repos=HeymerDev/express-ts-config&type=Date" alt="Star history" width="600">
+    </picture>
+  </a>
+</p>
+
+## 🤝 Contributing
+
+Issues and ideas are welcome. The project follows spec-driven development (documents in Spanish): [requirements](specs/requirements.md), [design](specs/design.md) and [tasks](specs/tasks.md).
 
 Requires Node.js 22 or later and pnpm.
 
@@ -195,9 +261,14 @@ node dist/index.js --help
 | `pnpm test`      | Unit tests, and the plan snapshots of all 160 combinations (`-u` to update them) |
 | `pnpm test:e2e`  | Build the CLI, generate projects, install them and run their checks              |
 | `pnpm schema`    | Regenerate `schema/preset.json`                                                  |
+| `pnpm changeset` | Describe a change for the next release (see [design §15](specs/design.md))       |
 
 The E2E tests that need a database use `E2E_POSTGRES_URL` and `E2E_MONGO_URL`, and are skipped without them. `E2E_FULL=1` runs the 10 ORM × linter combinations, and `E2E_DOCKER=1` builds the generated Docker image.
 
-## License
+## 📄 License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © HeymerDev
+
+<div align="center">
+  <sub>If it saves you time, a ⭐ on GitHub helps a lot.</sub>
+</div>

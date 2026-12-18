@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>express-ts-config demo</title>
+<!--
+  Source of demo.png and demo.es.png (1280x600): real CLI output, without the install logs.
+  Render like banner.html, adding ?lang=es for Spanish.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 600px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(700px 500px at 0% 0%, rgba(49, 120, 198, 0.5), transparent 62%),
+      radial-gradient(700px 600px at 100% 100%, rgba(139, 92, 246, 0.42), transparent 60%),
+      linear-gradient(160deg, #0b1020 0%, #0f1530 55%, #120d2a 100%);
+    display: grid; place-items: center;
+  }
+  .term {
+    width: 1140px; border-radius: 16px; overflow: hidden;
+    background: #0d1117; border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  }
+  .bar {
+    height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px;
+    background: #161b22; border-bottom: 1px solid #30363d;
+  }
+  .bar span { width: 13px; height: 13px; border-radius: 50%; }
+  .bar span:nth-child(1) { background: #ff5f57; }
+  .bar span:nth-child(2) { background: #febc2e; }
+  .bar span:nth-child(3) { background: #28c840; }
+  .bar b { margin-left: 14px; font-size: 14px; font-weight: 500; color: #9198a1; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  pre {
+    padding: 24px 28px 28px;
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+    font-size: 17px; line-height: 1.62; color: #e6edf3; white-space: pre;
+  }
+  pre + pre { border-left: 1px solid #21262d; }
+  .p { color: #7ee787; }
+  .c { color: #79c0ff; }
+  .f { color: #d2a8ff; }
+  .ok { color: #3fb950; }
+  .dim { color: #8b949e; }
+  .add { color: #3fb950; }
+  .mod { color: #d29922; }
+  .h { font-weight: 700; }
+  .cmd { display: block; padding: 18px 28px; border-bottom: 1px solid #21262d; font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; font-size: 17px; color: #e6edf3; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="bar"><span></span><span></span><span></span><b>~/projects</b></div>
+    <span class="cmd"><span class="p">$</span> <span class="c">pnpm create @heymerdev/express-ts</span> <span data-i18n="app">my-api</span> <span class="f">--orm prisma --linter biome --openapi</span></span>
+    <div class="cols">
+<pre><span class="h" data-i18n="title">New Express + TypeScript project</span>
+<span class="ok">✔</span> <span data-i18n="files">38 files created</span>
+<span class="ok">✔</span> <span data-i18n="env">.env created from .env.example</span>
+<span class="dim" data-i18n="deps">Installing dependencies (pnpm install)...</span>
+
+<span class="dim" data-i18n="next">Next steps:</span>
+  cd <span data-i18n="app2">my-api</span>
+  docker compose up -d
+  pnpm dev
+
+<span class="ok h" data-i18n="done">Project created</span></pre>
+<pre><span class="p">$</span> <span class="c">pnpm g module</span> products
+<span class="h" data-i18n="module">Module products created in src/modules/products/</span>
+
+<span class="dim" data-i18n="created">Created:</span>
+<span class="add">  + products.routes.ts</span>
+<span class="add">  + products.controller.ts</span>
+<span class="add">  + products.service.ts</span>
+<span class="add">  + products.repository.ts</span>
+<span class="add">  + products.schemas.ts</span>
+<span class="add">  + products.test.ts</span>
+<span class="dim" data-i18n="modified">Modified:</span>
+<span class="mod">  ~ src/modules/index.ts</span>
+<span class="mod">  ~ prisma/schema.prisma</span></pre>
+    </div>
+  </div>
+  <script>
+    const es = {
+      app: 'mi-api',
+      app2: 'mi-api',
+      title: 'Nuevo proyecto Express + TypeScript',
+      files: '38 archivos creados',
+      env: '.env creado a partir de .env.example',
+      deps: 'Instalando dependencias (pnpm install)...',
+      next: 'Siguientes pasos:',
+      done: 'Proyecto creado',
+      module: 'Módulo products creado en src/modules/products/',
+      created: 'Creados:',
+      modified: 'Modificados:',
+    };
+    if (new URLSearchParams(location.search).get('lang') === 'es') {
+      document.documentElement.lang = 'es';
+      document.querySelector('.bar b').textContent = '~/proyectos';
+      for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = es[el.dataset.i18n];
+    }
+  </script>
+</body>
+</html>

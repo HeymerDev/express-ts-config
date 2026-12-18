@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>express-ts-config banner</title>
+<!--
+  Source of banner.png and banner.es.png (1280x640, also used as the GitHub social preview).
+  Render at 2x with headless Edge or Chrome, adding ?lang=es for Spanish:
+  msedge --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1280,640
+         --screenshot=banner.png file:///.../banner.html
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    color: #e6edf3;
+    position: relative;
+    background:
+      radial-gradient(700px 520px at 0% 0%, rgba(49, 120, 198, 0.55), transparent 62%),
+      radial-gradient(700px 600px at 100% 100%, rgba(139, 92, 246, 0.45), transparent 60%),
+      radial-gradient(500px 400px at 100% 0%, rgba(34, 211, 238, 0.16), transparent 60%),
+      linear-gradient(160deg, #0b1020 0%, #0f1530 55%, #120d2a 100%);
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+  }
+
+  .left { position: absolute; left: 76px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: linear-gradient(135deg, #3178c6 0%, #6d5dfc 60%, #a855f7 100%);
+    display: grid; place-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 800; font-size: 22px; color: #fff;
+  }
+  .name { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .name small { display: block; font-size: 14px; font-weight: 500; color: #9aa6b8; letter-spacing: 0.02em; margin-top: 1px; }
+
+  h1 { margin-top: 34px; font-size: 62px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
+  h1 .grad {
+    background: linear-gradient(90deg, #5aa2ff 0%, #8b7bff 55%, #c084fc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tag { margin-top: 20px; font-size: 20px; line-height: 1.45; color: #b4bfcf; max-width: 540px; }
+
+  .cmd {
+    margin-top: 34px; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 14px 20px; border-radius: 12px;
+    background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(255,255,255,0.14);
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; font-size: 19px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  }
+  .cmd .p { color: #7ee787; }
+  .cmd .c { color: #79c0ff; }
+
+  /* Configurator card */
+  .card {
+    position: absolute; right: 70px; top: 86px; width: 450px;
+    border-radius: 18px; padding: 24px 24px 22px;
+    background: rgba(13, 17, 23, 0.82);
+    border: 1px solid rgba(255,255,255,0.13);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  }
+  .card .head { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .card .head span { width: 11px; height: 11px; border-radius: 50%; }
+  .card .head span:nth-child(1) { background: #ff5f57; }
+  .card .head span:nth-child(2) { background: #febc2e; }
+  .card .head span:nth-child(3) { background: #28c840; }
+  .card .head b { margin-left: 8px; font-size: 13px; font-weight: 600; color: #8b949e; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .row + .row { margin-top: 17px; }
+  .label { font-size: 13px; font-weight: 700; color: #8b949e; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 9px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    padding: 7px 12px; border-radius: 9px; font-size: 15.5px; font-weight: 600;
+    color: #9aa6b8; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+  }
+  .opt.on {
+    color: #fff; border-color: rgba(139, 123, 255, 0.75);
+    background: linear-gradient(135deg, rgba(49,120,198,0.45), rgba(139,92,246,0.45));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; }
+  .tg { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600; color: #d5deea; }
+  .tg i {
+    width: 36px; height: 20px; border-radius: 999px; position: relative; flex: none;
+    background: linear-gradient(135deg, #3178c6, #8b5cf6);
+  }
+  .tg i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .tg.off { color: #8b949e; }
+  .tg.off i { background: rgba(255,255,255,0.14); }
+  .tg.off i::after { right: auto; left: 3px; background: #9aa6b8; }
+  .done {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px; font-size: 15px; color: #b4bfcf;
+  }
+  .done .check { color: #3fb950; font-size: 17px; font-weight: 700; }
+  .done code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e6edf3; }
+</style>
+</head>
+<body>
+  <section class="left">
+    <div class="brand">
+      <div class="mark">ts</div>
+      <div class="name">express-ts-config<small data-i18n="sub">CLI · open source</small></div>
+    </div>
+    <h1>Express + TypeScript,<br><span class="grad" data-i18n="way">your way.</span></h1>
+    <p class="tag" data-i18n="tag">Production-ready APIs in one command. Pick every piece, save presets and generate modules as your project grows.</p>
+    <div class="cmd"><span class="p">$</span><span class="c">npm create @heymerdev/express-ts</span></div>
+  </section>
+
+  <aside class="card">
+    <div class="head"><span></span><span></span><span></span><b data-i18n="card">Your project</b></div>
+    <div class="row">
+      <div class="label">ORM</div>
+      <div class="opts">
+        <span class="opt on">Prisma</span><span class="opt">Drizzle</span><span class="opt">Sequelize</span><span class="opt">Mongoose</span><span class="opt" data-i18n="none">None</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">Linter</div>
+      <div class="opts"><span class="opt">ESLint + Prettier</span><span class="opt on">Biome</span></div>
+    </div>
+    <div class="row">
+      <div class="label" data-i18n="extras">Extras</div>
+      <div class="toggles">
+        <span class="tg"><i></i>Docker</span>
+        <span class="tg"><i></i>GitHub Actions</span>
+        <span class="tg"><i></i>Git hooks</span>
+        <span class="tg"><i></i>OpenAPI</span>
+      </div>
+    </div>
+    <div class="done"><span class="check">✔</span><span data-i18n="done">Ready:</span><code>pnpm dev</code></div>
+  </aside>
+
+  <script>
+    const es = {
+      sub: 'CLI · código abierto',
+      way: 'a tu manera.',
+      tag: 'APIs listas para producción con un solo comando. Elige cada pieza, guarda presets y genera módulos a medida que crece tu proyecto.',
+      card: 'Tu proyecto',
+      none: 'Ninguno',
+      extras: 'Extras',
+      done: 'Listo:',
+    };
+    if (new URLSearchParams(location.search).get('lang') === 'es') {
+      document.documentElement.lang = 'es';
+      for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = es[el.dataset.i18n];
+    }
+  </script>
+</body>
+</html>

@@ -13,7 +13,7 @@ When: orm=prisma linter=eslint-prettier gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -73,7 +73,7 @@ When: orm=prisma linter=eslint-prettier gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -139,7 +139,7 @@ When: orm=prisma linter=eslint-prettier gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -200,7 +200,7 @@ When: orm=prisma linter=eslint-prettier gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -267,7 +267,7 @@ When: orm=prisma linter=biome gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -322,7 +322,7 @@ When: orm=prisma linter=biome gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -383,7 +383,7 @@ When: orm=prisma linter=biome gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -439,7 +439,7 @@ When: orm=prisma linter=biome gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -501,7 +501,7 @@ When: orm=drizzle linter=eslint-prettier gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -561,7 +561,7 @@ When: orm=drizzle linter=eslint-prettier gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -627,7 +627,7 @@ When: orm=drizzle linter=eslint-prettier gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -688,7 +688,7 @@ When: orm=drizzle linter=eslint-prettier gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -755,7 +755,7 @@ When: orm=drizzle linter=biome gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -810,7 +810,7 @@ When: orm=drizzle linter=biome gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -871,7 +871,7 @@ When: orm=drizzle linter=biome gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -927,7 +927,7 @@ When: orm=drizzle linter=biome gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -989,7 +989,7 @@ When: orm=sequelize linter=eslint-prettier gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1050,7 +1050,7 @@ When: orm=sequelize linter=eslint-prettier gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1117,7 +1117,7 @@ When: orm=sequelize linter=eslint-prettier gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1179,7 +1179,7 @@ When: orm=sequelize linter=eslint-prettier gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1247,7 +1247,7 @@ When: orm=sequelize linter=biome gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1303,7 +1303,7 @@ When: orm=sequelize linter=biome gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1365,7 +1365,7 @@ When: orm=sequelize linter=biome gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1422,7 +1422,7 @@ When: orm=sequelize linter=biome gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1485,7 +1485,7 @@ When: orm=mongoose linter=eslint-prettier gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1539,7 +1539,7 @@ When: orm=mongoose linter=eslint-prettier gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1599,7 +1599,7 @@ When: orm=mongoose linter=eslint-prettier gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1654,7 +1654,7 @@ When: orm=mongoose linter=eslint-prettier gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1715,7 +1715,7 @@ When: orm=mongoose linter=biome gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1764,7 +1764,7 @@ When: orm=mongoose linter=biome gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1819,7 +1819,7 @@ When: orm=mongoose linter=biome gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1869,7 +1869,7 @@ When: orm=mongoose linter=biome gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1925,7 +1925,7 @@ When: orm=none linter=eslint-prettier gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -1978,7 +1978,7 @@ When: orm=none linter=eslint-prettier gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2037,7 +2037,7 @@ When: orm=none linter=eslint-prettier gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2091,7 +2091,7 @@ When: orm=none linter=eslint-prettier gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2151,7 +2151,7 @@ When: orm=none linter=biome gitHooks=false openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2199,7 +2199,7 @@ When: orm=none linter=biome gitHooks=false openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2253,7 +2253,7 @@ When: orm=none linter=biome gitHooks=true openapi=false
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -2302,7 +2302,7 @@ When: orm=none linter=biome gitHooks=true openapi=true
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",

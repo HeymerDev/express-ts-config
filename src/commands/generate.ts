@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { META_FILE } from '../brand.js';
@@ -24,10 +24,31 @@ export interface GenerateDeps {
 }
 
 /** The project's own formatter, from its `node_modules`, on the given files only. */
-function formatter(linter: Linter): { binary: string; args: string[] } {
+function formatter(linter: Linter): { pkg: string; binary: string; args: string[] } {
   return linter === 'biome'
-    ? { binary: 'biome', args: ['check', '--write'] }
-    : { binary: 'prettier', args: ['--write'] };
+    ? { pkg: '@biomejs/biome', binary: 'biome', args: ['check', '--write'] }
+    : { pkg: 'prettier', binary: 'prettier', args: ['--write'] };
+}
+
+/**
+ * Script of a package's binary, relative to the project (`node_modules/prettier/bin/prettier.cjs`),
+ * or undefined when the package is not installed. It runs with `node`, because the shims in
+ * `node_modules/.bin` differ between package managers (bun on Windows only creates `.exe`).
+ */
+export async function packageBinScript(
+  root: string,
+  pkg: string,
+  binary: string,
+): Promise<string | undefined> {
+  const dir = path.join('node_modules', ...pkg.split('/'));
+  let manifest: { bin?: string | Record<string, string> };
+  try {
+    manifest = JSON.parse(await readFile(path.join(root, dir, 'package.json'), 'utf8'));
+  } catch {
+    return undefined;
+  }
+  const script = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin?.[binary];
+  return script === undefined ? undefined : path.join(dir, script);
 }
 
 /** `generate module <name> [--singular <name>]` (R11, design §8). */
@@ -136,11 +157,13 @@ export async function generateCommand(
   // Names change line lengths, so the files are formatted with the project's own tools.
   const tool = formatter(answers.linter);
   const files = [...created, ...modified].filter((file) => !file.endsWith('.prisma'));
-  const binary = path.join('node_modules', '.bin', tool.binary);
+  const script = await packageBinScript(project.root, tool.pkg, tool.binary);
   const formatted =
-    existsSync(path.join(project.root, binary)) &&
-    (await deps.run(binary, [...tool.args, ...files], { cwd: project.root, stdio: 'ignore' })) ===
-      0;
+    script !== undefined &&
+    (await deps.run('node', [script, ...tool.args, ...files], {
+      cwd: project.root,
+      stdio: 'ignore',
+    })) === 0;
   if (!formatted) {
     const command = `${execPrefix(pm)} ${tool.binary} ${tool.args.join(' ')} ${files.join(' ')}`;
     io.stderr(`${m.generate.formatFailed(command)}\n`);

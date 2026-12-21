@@ -58,9 +58,9 @@ Without questions, for scripts and CI:
 npx @heymerdev/create-express-ts my-api --orm prisma --linter biome --openapi --yes
 ```
 
-With `npm create`, put the flags after `--`: `npm create @heymerdev/express-ts@latest my-api -- --orm prisma --yes`.
+With `npm create`, put the flags after `--`: `npm create @heymerdev/express-ts@latest my-api -- --orm prisma --yes`. In PowerShell, quote it (`'--'`), because PowerShell drops a bare `--` before it reaches npm.
 
-Requires Node.js 22.13 or later.
+Requires Node.js 22.18 or later.
 
 ## 🧩 What you choose
 

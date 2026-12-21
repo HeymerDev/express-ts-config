@@ -344,16 +344,37 @@ describe('generate module', () => {
     expect(existsSync(path.join(dir, 'src/modules/products'))).toBe(false);
   });
 
-  it('formats the new files with the project linter when it is installed', async () => {
+  /** Installs a fake package with a `bin`, and no `node_modules/.bin`, like bun on Windows. */
+  async function fakePackage(dir: string, pkg: string, bin: string | Record<string, string>) {
+    const pkgDir = path.join(dir, 'node_modules', ...pkg.split('/'));
+    await mkdir(pkgDir, { recursive: true });
+    await writeFile(path.join(pkgDir, 'package.json'), JSON.stringify({ name: pkg, bin }));
+  }
+
+  it('formats the new files with Biome from its package, whatever the package manager', async () => {
     const dir = await createProject('none', ['--linter', 'biome']);
-    await mkdir(path.join(dir, 'node_modules', '.bin'), { recursive: true });
-    await writeFile(path.join(dir, 'node_modules', '.bin', 'biome'), '');
+    await fakePackage(dir, '@biomejs/biome', { biome: 'bin/biome' });
     const { cli, done } = generate(dir, ['module', 'products']);
 
     expect(await done).toBe(EXIT_OK);
-    const format = cli.commands.find((command) => command.includes('biome'));
+    const script = path.join('node_modules', '@biomejs', 'biome', 'bin', 'biome');
+    const format = cli.commands.find((command) => command.startsWith(`node ${script} `));
     expect(format).toContain('check --write src/modules/products/products.controller.ts');
     expect(format).toContain('src/modules/index.ts');
+    expect(cli.stderr()).toBe('');
+  });
+
+  it('formats the new files with Prettier, whose bin is a single path', async () => {
+    const dir = await createProject('none', []);
+    await fakePackage(dir, 'prettier', './bin/prettier.cjs');
+    const { cli, done } = generate(dir, ['module', 'products']);
+
+    expect(await done).toBe(EXIT_OK);
+    const script = path.join('node_modules', 'prettier', 'bin', 'prettier.cjs');
+    expect(cli.commands).toContainEqual(expect.stringMatching(/--write src\/modules\/products\//));
+    expect(cli.commands.some((command) => command.startsWith(`node ${script} --write `))).toBe(
+      true,
+    );
     expect(cli.stderr()).toBe('');
   });
 });

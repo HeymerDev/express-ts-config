@@ -31,8 +31,6 @@
 
 </div>
 
-> 🧪 **Versión de prueba:** la `0.0.0` está en npm para probarla antes de la versión estable `1.0.0`. Si algo falla o te falta algo, [abre un issue](https://github.com/HeymerDev/express-ts-config/issues).
-
 ## 💡 Por qué existe
 
 Cada proyecto nuevo de Express + TypeScript empezaba igual: configurando todo a mano. Los generadores que existían ya traían un linter o una estructura de carpetas elegidos. Este CLI te deja **elegir cada pieza**, genera código que puedes leer y que es tuyo, y te sigue ayudando después del primer día con `generate module`.
@@ -218,7 +216,7 @@ Comparación con otros generadores de Express, según sus README en diciembre de
 ## 🧭 Hoja de ruta
 
 - [x] `0.0.0`: versión de prueba en npm
-- [ ] `1.0.0`: primera versión estable, publicada desde CI con la _provenance_ de npm
+- [x] `1.0.0`: primera versión estable, publicada desde CI con la _provenance_ de npm
 - [ ] `add <pieza>`: agregar Docker, CI, OpenAPI... a un proyecto existente
 - [ ] MySQL y SQLite para los ORMs de SQL
 

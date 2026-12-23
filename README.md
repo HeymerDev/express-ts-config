@@ -31,8 +31,6 @@
 
 </div>
 
-> 🧪 **Preview release:** `0.0.0` is on npm to be tested before the stable `1.0.0`. If something breaks or is missing, please [open an issue](https://github.com/HeymerDev/express-ts-config/issues).
-
 ## 💡 Why it exists
 
 Every new Express + TypeScript project started the same way: configuring everything by hand. The generators out there came with a linter or a folder structure already chosen. This CLI lets you **choose each piece**, generates code you can read and own, and keeps helping after day one with `generate module`.
@@ -218,7 +216,7 @@ A comparison with other Express generators, based on their READMEs in December 2
 ## 🧭 Roadmap
 
 - [x] `0.0.0`: preview release on npm
-- [ ] `1.0.0`: first stable release, published from CI with npm provenance
+- [x] `1.0.0`: first stable release, published from CI with npm provenance
 - [ ] `add <piece>`: add Docker, CI, OpenAPI... to an existing project
 - [ ] MySQL and SQLite for the SQL ORMs
 
